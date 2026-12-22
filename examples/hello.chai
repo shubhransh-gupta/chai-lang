@@ -1,0 +1,79 @@
+// Chai — Everyday Hinglish Programming Language
+// Run with: node src/cli.js run examples/hello.chai
+
+pakka naam: Text = "Shubhransh"
+badlo umar: Int = 24
+badlo nickname: Text? = khali
+
+// Nil coalescing (Swift-style ??)
+pakka display = nickname ?? "Dost"
+likho("Namaste \(display)! Chai mein swagat hai.")
+
+// Functions with named parameters & return type
+kaam badhao(naam: Text, umar: Int) -> Text {
+    wapas "\(naam) ki umar \(umar) saal hai"
+}
+
+likho(badhao(naam: naam, umar: umar))
+
+// Control flow (agar / warna / aur / ya)
+agar umar >= 18 aur naam != "" {
+    likho("Bilkul ready ho code likhne ke liye!")
+} warna {
+    likho("Abhi thoda wait karo bhai.")
+}
+
+// Switch (dekh / jab / baaki)
+dekh umar {
+    jab 18 {
+        likho("Just 18!")
+    }
+    jab 24 {
+        likho("Prime coding age!")
+    }
+    baaki {
+        likho("Mast age hai: \(umar)")
+    }
+}
+
+// Loops (har..mein) & ranges
+pakka chaiSpots = ["Tapri", "Chaayos", "Third Wave"]
+har jagah mein chaiSpots {
+    likho("Chai peene chalein: \(jagah)")
+}
+
+badlo total = 0
+har i mein 1...5 {
+    total += i
+}
+likho("1 se 5 ka jod: \(total)")
+
+// Struct / Model (Swift struct -> Kotlin data class -> JS object)
+model ChaiOrder {
+    pakka flavour: Text
+    badlo cups: Int
+
+    kaam bill() -> Int {
+        wapas khud.cups * 20
+    }
+}
+
+pakka order = ChaiOrder(flavour: "Masala", cups: 3)
+likho("\(order.cups) \(order.flavour) chai = Rs. \(order.bill())")
+
+// Enum (chunaav)
+chunaav OrderStatus {
+    jab pending
+    jab banRahaHai
+    jab ready
+}
+
+// Error handling (koshish / pakdo / pheko)
+koshish {
+    agar order.cups > 10 {
+        pheko "Itni saari chai ek saath nahi ban sakti!"
+    }
+    likho("Order confirm ho gaya!")
+} pakdo(err) {
+    likho("Problem aayi: \(err)")
+}

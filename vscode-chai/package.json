@@ -1,0 +1,38 @@
+{
+  "name": "chai-lang",
+  "displayName": "Chai Language (.chai)",
+  "description": "Syntax highlighting, snippets, and editor support for Chai — the Swift-inspired Hinglish programming language.",
+  "version": "0.1.0",
+  "publisher": "chai-lang",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "chai",
+        "aliases": ["Chai", "chai"],
+        "extensions": [".chai"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "chai",
+        "scopeName": "source.chai",
+        "path": "./syntaxes/chai.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "chai",
+        "path": "./snippets/chai.json"
+      }
+    ]
+  }
+}

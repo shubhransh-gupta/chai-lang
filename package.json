@@ -1,0 +1,26 @@
+{
+  "name": "chai-lang",
+  "version": "0.1.0",
+  "description": "Chai (.chai) — A compiled, Swift-inspired, everyday Hinglish programming language with ARC, GCD, Concurrency, Optionals, and Declarative UI for iOS, Android, Web, and Backend.",
+  "type": "module",
+  "bin": {
+    "chai": "./src/cli.js"
+  },
+  "scripts": {
+    "test": "node --test tests/chai.test.js",
+    "chai": "node ./src/cli.js"
+  },
+  "keywords": [
+    "chai",
+    "hinglish",
+    "hindi",
+    "programming-language",
+    "compiler",
+    "swift",
+    "kotlin",
+    "arc",
+    "concurrency",
+    "india"
+  ],
+  "license": "MIT"
+}

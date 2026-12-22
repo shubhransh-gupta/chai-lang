@@ -1,0 +1,16 @@
+// Backend API Server in Chai
+// Run with: node src/cli.js run examples/api-server.chai
+
+server(3000) {
+    rasta GET "/hello"(req) {
+        wapas ["message": "Namaste Duniya! Yeh Chai backend hai."]
+    }
+
+    rasta GET "/chai"(req) {
+        wapas [
+            "flavour": "Masala Chai",
+            "price": 20,
+            "status": "ready"
+        ]
+    }
+}

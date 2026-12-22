@@ -1,0 +1,56 @@
+{
+  "Pakka (let)": {
+    "prefix": "pakka",
+    "body": ["pakka ${1:naam}: ${2:Text} = ${3:\"value\"}"],
+    "description": "Immutable constant (Swift let)"
+  },
+  "Badlo (var)": {
+    "prefix": "badlo",
+    "body": ["badlo ${1:count}: ${2:Int} = ${3:0}"],
+    "description": "Mutable variable (Swift var)"
+  },
+  "Kaam (function)": {
+    "prefix": "kaam",
+    "body": ["kaam ${1:naam}(${2:param: Text}) -> ${3:Text} {", "\t$0", "}"],
+    "description": "Function declaration"
+  },
+  "Saath Kaam (async func)": {
+    "prefix": "skaam",
+    "body": ["saath kaam ${1:fetchData}() -> ${2:Text} {", "\t$0", "}"],
+    "description": "Async function (Swift async func)"
+  },
+  "Model (struct)": {
+    "prefix": "model",
+    "body": ["model ${1:Order} {", "\tpakka ${2:naam}: ${3:Text}", "}"],
+    "description": "Value-type struct"
+  },
+  "Parda (UI screen)": {
+    "prefix": "parda",
+    "body": [
+      "parda ${1:HomeScreen} {",
+      "\tbadlo count: Int = 0",
+      "",
+      "\tdikhao {",
+      "\t\tuparNeeche {",
+      "\t\t\ttext(\"Chai: \\\\(count)\")",
+      "\t\t\tbutton(\"Aur Chai!\") {",
+      "\t\t\t\tcount = count + 1",
+      "\t\t\t}",
+      "\t\t}",
+      "\t}",
+      "}"
+    ],
+    "description": "Declarative cross-platform UI screen"
+  },
+  "Server (HTTP backend)": {
+    "prefix": "server",
+    "body": [
+      "server(${1:3000}) {",
+      "\trasta GET \"${2:/hello}\"(req) {",
+      "\t\twapas [\"message\": \"Namaste from Chai!\"]",
+      "\t}",
+      "}"
+    ],
+    "description": "Node.js HTTP server block"
+  }
+}

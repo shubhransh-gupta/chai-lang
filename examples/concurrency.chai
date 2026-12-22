@@ -1,0 +1,41 @@
+// Chai (.chai) — Native ARC, Defer, Guard & Concurrency Demo
+// Compile to native binary: node src/cli.js compile examples/concurrency.chai -o dist/concurrency
+
+class Cup {
+    pakka naam: Text
+    kamzor badlo owner: Person? = khali
+
+    shuru(naam: Text) {
+        khud.naam = naam
+    }
+}
+
+class Person {
+    pakka naam: Text
+    badlo cup: Cup? = khali
+
+    shuru(naam: Text) {
+        khud.naam = naam
+    }
+}
+
+kaam serveChai(cups: Int) {
+    aakhir {
+        likho("Counter saaf ho gaya! (aakhir/defer)")
+    }
+
+    pakkaDekh cups > 0 warna {
+        likho("Kam se kam 1 cup order karo bhai!")
+        wapas
+    }
+
+    likho("\(cups) garma-garam Masala Chai ready hai!")
+}
+
+serveChai(cups: 2)
+serveChai(cups: 0)
+
+// Structured Concurrency (saath / intezar -> Swift async / await)
+saath kaam fetchMenu() -> Text {
+    wapas "Masala Chai, Adrak Chai, Cutting Chai"
+}
