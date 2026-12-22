@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chai WASM (wasm32) Demo</title>
+  <style>
+    body { background: #140e0a; color: #f7efe6; font-family: -apple-system, sans-serif; display: grid; place-items: center; min-height: 100vh; margin: 0; }
+    .card { background: #1e1510; border: 1px solid rgba(244,189,130,0.18); border-radius: 14px; padding: 28px; text-align: center; }
+    button { background: #e07b39; color: #140e0a; border: none; border-radius: 8px; padding: 10px 20px; font-weight: 600; cursor: pointer; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Chai WASM Engine (wasm32)</h2>
+    <p id="out">Loading chai_wasm.wasm...</p>
+    <button id="btn">Ek aur Chai!</button>
+  </div>
+  <script type="module">
+    const { instance } = await WebAssembly.instantiateStreaming(
+      fetch('./target/wasm32-unknown-unknown/release/chai_wasm.wasm')
+    );
+    const { chai_bill, chai_fib, chai_signal_get, chai_signal_set } = instance.exports;
+    const render = () => {
+      const cups = chai_signal_get(0);
+      const bill = chai_bill(cups, 20n);
+      document.getElementById('out').textContent =
+        `Cups: ${cups} | Bill: Rs. ${bill} | fib(35): ${chai_fib(35n)}`;
+    };
+    document.getElementById('btn').onclick = () => {
+      chai_signal_set(0, chai_signal_get(0) + 1n);
+      render();
+    };
+    render();
+  </script>
+</body>
+</html>
