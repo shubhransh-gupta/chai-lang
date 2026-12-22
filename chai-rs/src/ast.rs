@@ -35,6 +35,7 @@ pub struct SwitchCase {
     pub body: Vec<Stmt>,
 }
 
+#[allow(dead_code)]
 #[derive(Debug, Clone)]
 pub struct RouteDecl {
     pub method: String,
@@ -101,6 +102,7 @@ pub enum Stmt {
     },
     Server {
         port: Expr,
+        #[allow(dead_code)]
         routes: Vec<RouteDecl>,
     },
     If {
