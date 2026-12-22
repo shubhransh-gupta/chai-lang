@@ -1,5 +1,6 @@
 node_modules/
 dist/
 chai-rs/target/
+.chai-cache/
 .DS_Store
 *.vsix

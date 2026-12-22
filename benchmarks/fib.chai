@@ -1,0 +1,12 @@
+// Benchmark: Recursive Fibonacci(35)
+// Run via: ./benchmarks/run.sh
+
+kaam fib(n: Int) -> Int {
+    agar n <= 1 {
+        wapas n
+    }
+    wapas fib(n: n - 1) + fib(n: n - 2)
+}
+
+pakka result = fib(n: 35)
+likho("fib(35) = \(result)")

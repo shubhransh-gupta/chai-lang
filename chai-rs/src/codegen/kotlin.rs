@@ -14,6 +14,24 @@ pub fn generate_kotlin(program: &Program) -> String {
         g.line("import androidx.compose.runtime.*");
         g.line("");
     }
+    g.line("// --- Chai Native Platform APIs (Lifecycle, Pub/Sub, Concurrency, Storage) ---");
+    g.line("interface AppLifecycleDelegate {");
+    g.line("    fun appShuruHua() {}");
+    g.line("    fun appActiveHua() {}");
+    g.line("    fun appBackgroundGaya() {}");
+    g.line("    fun appBandHua() {}");
+    g.line("    fun memoryKamHai() {}");
+    g.line("}");
+    g.line("class ChaiPublisher<T> {");
+    g.line("    private val subscribers = mutableListOf<(T) -> Unit>()");
+    g.line("    fun suno(handler: (T) -> Unit) { subscribers.add(handler) }");
+    g.line("    fun bhejo(value: T) { subscribers.forEach { it(value) } }");
+    g.line("    fun subscriberCount(): Int = subscribers.size");
+    g.line("}");
+    g.line("private val chaiStorage = mutableMapOf<String, String>()");
+    g.line("fun rakhoData(key: String, value: String) { chaiStorage[key] = value }");
+    g.line("fun laoData(key: String): String? = chaiStorage[key]");
+    g.line("");
 
     let mut decls = Vec::new();
     let mut top = Vec::new();

@@ -15,6 +15,40 @@ pub fn generate_swift(program: &Program) -> String {
     if has_ui {
         g.line("import SwiftUI");
     }
+    g.line("");
+    g.line("// --- Chai Native Platform APIs (Lifecycle, Pub/Sub, GCD, Storage) ---");
+    g.line("protocol AppLifecycleDelegate: AnyObject {");
+    g.line("    func appShuruHua()");
+    g.line("    func appActiveHua()");
+    g.line("    func appBackgroundGaya()");
+    g.line("    func appBandHua()");
+    g.line("    func memoryKamHai()");
+    g.line("}");
+    g.line("extension AppLifecycleDelegate {");
+    g.line("    func appShuruHua() {}");
+    g.line("    func appActiveHua() {}");
+    g.line("    func appBackgroundGaya() {}");
+    g.line("    func appBandHua() {}");
+    g.line("    func memoryKamHai() {}");
+    g.line("}");
+    g.line("final class ChaiPublisher<T> {");
+    g.line("    private var subscribers: [(T) -> Void] = []");
+    g.line("    func suno(_ handler: @escaping (T) -> Void) { subscribers.append(handler) }");
+    g.line("    func bhejo(_ value: T) { for sub in subscribers { sub(value) } }");
+    g.line("    func subscriberCount() -> Int { subscribers.count }");
+    g.line("}");
+    g.line("func backgroundMein(_ work: @escaping () -> Void) {");
+    g.line("    DispatchQueue.global(qos: .userInitiated).async(execute: work)");
+    g.line("}");
+    g.line("func mainMein(_ work: @escaping () -> Void) {");
+    g.line("    DispatchQueue.main.async(execute: work)");
+    g.line("}");
+    g.line("func rakhoData(key: String, value: String) {");
+    g.line("    UserDefaults.standard.set(value, forKey: key)");
+    g.line("}");
+    g.line("func laoData(key: String) -> String? {");
+    g.line("    UserDefaults.standard.string(forKey: key)");
+    g.line("}");
     if has_throw {
         g.line("");
         g.line("struct ChaiError: Error, CustomStringConvertible {");
