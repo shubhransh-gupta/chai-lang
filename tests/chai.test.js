@@ -238,3 +238,37 @@ test('ChaiServer handles routes, params, middleware, security headers & 404s', a
     await app.bandKaro();
   }
 });
+
+test('ChaiServer supports JSON-RPC 2.0, Request ID, metrics & rate limiting', async () => {
+  const app = new ChaiServer({ port: 0 })
+    .rateLimit({ max: 5, windowMs: 10_000 })
+    .rpc('chai.bill', ({ cups = 1, price = 20 }) => ({ total: cups * price }))
+    .enableRPC('/rpc')
+    .enableMetrics('/metrics');
+
+  await app.chaluKaro();
+  try {
+    const rpcRes = await fetch(`http://127.0.0.1:${app.port}/rpc`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', method: 'chai.bill', params: { cups: 3 }, id: 42 }),
+    });
+    assert.equal(rpcRes.status, 200);
+    assert.ok(rpcRes.headers.get('x-request-id'));
+    assert.deepEqual(await rpcRes.json(), { jsonrpc: '2.0', result: { total: 60 }, id: 42 });
+
+    const missing = await fetch(`http://127.0.0.1:${app.port}/rpc`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', method: 'unknown.fn', id: 7 }),
+    });
+    assert.equal(missing.status, 404);
+
+    const metricsRes = await fetch(`http://127.0.0.1:${app.port}/metrics`);
+    const metrics = await metricsRes.json();
+    assert.ok(metrics.requests >= 3);
+    assert.deepEqual(metrics.rpcMethods, ['chai.bill']);
+  } finally {
+    await app.bandKaro();
+  }
+});
