@@ -5,26 +5,30 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { execFileSync } from 'node:child_process';
 import { compile } from './index.js';
+import { runAgentSpec } from './agent/runner.js';
+import { scaffoldProject } from './templates.js';
 
 const args = process.argv.slice(2);
 const command = args[0];
 
 function printHelp() {
   console.log(`
-Chai v0.1.0 — A Compiled, Swift-Inspired, Everyday Hinglish Language ☕
-Native ARC • GCD & Concurrency • Optionals • Declarative UI • Web • iOS • Android • Backend
+Chai v0.2.0 — Compiled Everyday Hinglish Language
+ARC • GCD & Concurrency • Optionals • Declarative UI • Agent .md Specs • iOS • Android • Web • Backend
 
 Usage:
   chai run <file.chai>                              Run a Chai file directly
-  chai compile <file.chai> [-o <binary>]            Compile to a native binary via Swift/LLVM
+  chai compile <file.chai> [-o <binary>]            Compile to a native binary
   chai build <file.chai> --target <t> [-o <out>]    Compile to target language
+  chai agent <spec.md> [-o <dir>]                   Generate .chai & targets from a feature .md spec
+  chai init <ios|android> <dir> [file.chai]         Scaffold a runnable iOS or Android app project
   chai check <file.chai>                            Syntax-check a Chai file
   chai help                                         Show this help
 
 Targets (--target / -t):
-  native    Native machine-code binary (real ARC, GCD, Swift Concurrency)
-  swift     Swift & SwiftUI (iOS / macOS)
-  kotlin    Kotlin & Jetpack Compose (Android)
+  native    Native machine-code binary (real ARC, GCD, concurrency)
+  swift     SwiftUI / iOS source code
+  kotlin    Jetpack Compose / Android source code
   html      Standalone interactive HTML page
   js        JavaScript (Node.js / Browser)
   backend   Node.js HTTP server (for server / rasta blocks)
@@ -33,9 +37,9 @@ Targets (--target / -t):
 Examples:
   chai run examples/hello.chai
   chai compile examples/concurrency.chai -o dist/concurrency
-  chai build examples/chai-counter.chai -t swift -o dist/ChaiCounter.swift
-  chai build examples/chai-counter.chai -t kotlin -o dist/ChaiCounter.kt
-  chai build examples/chai-counter.chai -t html -o dist/chai-counter.html
+  chai agent specs/profile-screen.md -o generated/profile
+  chai init ios samples/ios-chai-counter examples/chai-counter.chai
+  chai init android samples/android-chai-counter examples/chai-counter.chai
 `);
 }
 
@@ -77,6 +81,32 @@ function compileNative(source, filePath, outPath) {
 try {
   if (!command || command === 'help' || command === '--help' || command === '-h') {
     printHelp();
+    process.exit(0);
+  }
+
+  if (command === 'agent') {
+    const specFile = args[1];
+    if (!specFile) {
+      console.error('Error: Please provide a .md spec file path.');
+      process.exit(1);
+    }
+    const outDir = getFlag(['--out', '-o']) ?? 'generated';
+    const { spec, written } = await runAgentSpec(specFile, outDir);
+    console.log(`Agent completed [${spec.classification}] "${spec.title}" ->`);
+    for (const f of written) console.log(`  - ${f}`);
+    process.exit(0);
+  }
+
+  if (command === 'init') {
+    const platform = args[1];
+    const dir = args[2];
+    const chaiFile = args[3] ?? null;
+    if (!platform || !dir) {
+      console.error('Usage: chai init <ios|android> <dir> [file.chai]');
+      process.exit(1);
+    }
+    const res = scaffoldProject(platform, dir, chaiFile);
+    console.log(`Ban gaya! ${res.platform.toUpperCase()} app scaffolded at ${res.dir} (screen: ${res.screen})`);
     process.exit(0);
   }
 

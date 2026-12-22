@@ -1,0 +1,45 @@
+name: "Chai Compiler & Agent Action"
+description: "Compile .chai programs to native binaries, SwiftUI, Jetpack Compose, HTML, or run agent-friendly .md feature specs."
+author: "shubhransh-gupta"
+
+branding:
+  icon: "coffee"
+  color: "orange"
+
+inputs:
+  file:
+    description: "Path to a .chai file or .md agent spec file"
+    required: true
+  target:
+    description: "Target output (swift, kotlin, html, js, backend, native, or agent)"
+    required: false
+    default: "html"
+  out:
+    description: "Output file or directory path"
+    required: false
+    default: "dist"
+  gemini_api_key:
+    description: "Optional Gemini API key for AI-assisted .md spec generation"
+    required: false
+    default: ""
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: "22"
+
+    - name: Run Chai CLI
+      shell: bash
+      env:
+        GEMINI_API_KEY: ${{ inputs.gemini_api_key }}
+      run: |
+        if [[ "${{ inputs.target }}" == "agent" ]]; then
+          node "${{ github.action_path }}/src/cli.js" agent "${{ inputs.file }}" -o "${{ inputs.out }}"
+        elif [[ "${{ inputs.target }}" == "native" ]]; then
+          node "${{ github.action_path }}/src/cli.js" compile "${{ inputs.file }}" -o "${{ inputs.out }}"
+        else
+          node "${{ github.action_path }}/src/cli.js" build "${{ inputs.file }}" -t "${{ inputs.target }}" -o "${{ inputs.out }}"
+        fi

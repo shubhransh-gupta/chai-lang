@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chai (.chai) — The Hinglish Compiled Programming Language</title>
+  <title>Chai (.chai) — The Compiled Hinglish Programming Language</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -41,7 +41,7 @@
     .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
     .nav-links a:hover { color: var(--cream); }
 
-    .hero { padding: 88px 0 64px; text-align: center; }
+    .hero { padding: 80px 0 56px; text-align: center; }
     .eyebrow {
       display: inline-block; font-size: 12px; font-weight: 600;
       letter-spacing: 0.1em; text-transform: uppercase;
@@ -56,10 +56,7 @@
       max-width: 820px; margin: 0 auto 24px;
     }
     h1 em { color: var(--chai); font-style: italic; }
-    .subtitle {
-      color: var(--muted); font-size: 18px; max-width: 620px;
-      margin: 0 auto 36px;
-    }
+    .subtitle { color: var(--muted); font-size: 18px; max-width: 640px; margin: 0 auto 36px; }
     .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
     .btn {
       padding: 13px 26px; border-radius: 10px; font-size: 15px; font-weight: 600;
@@ -95,20 +92,19 @@
     .st { color: #9bc19a; }
     .cm { color: #6e5c4c; }
 
-    .features { padding: 80px 0; border-top: 1px solid var(--border); }
-    .features h2 {
+    .features, .samples { padding: 72px 0; border-top: 1px solid var(--border); }
+    .features h2, .samples h2 {
       font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 40px; font-weight: 400; text-align: center; margin-bottom: 48px;
+      font-size: 40px; font-weight: 400; text-align: center; margin-bottom: 44px;
     }
-    .grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px;
-    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
     .card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 14px; padding: 26px;
     }
     .card h3 { font-size: 17px; color: var(--cream); margin-bottom: 8px; }
     .card p { font-size: 14.5px; color: var(--muted); }
+    .card a { color: var(--chai); text-decoration: none; font-size: 14px; font-weight: 600; display: inline-block; margin-top: 12px; }
     .card code {
       font-family: 'JetBrains Mono', monospace; font-size: 12.5px;
       color: var(--cardamom); background: rgba(212, 163, 89, 0.1);
@@ -127,28 +123,30 @@
     <nav>
       <div class="logo">Chai <span>.chai</span></div>
       <div class="nav-links">
+        <a href="docs.html">Docs</a>
+        <a href="#samples">Samples</a>
         <a href="#features">Features</a>
         <a href="https://github.com/shubhransh-gupta/chai-lang">GitHub</a>
-        <a href="https://github.com/shubhransh-gupta/chai-lang/blob/main/docs/LANGUAGE_GUIDE.md">Docs</a>
       </div>
     </nav>
 
     <section class="hero">
-      <div class="eyebrow">Made for India &bull; Native Speed &bull; Zero Friction</div>
+      <div class="eyebrow">Made for India &bull; Native Speed &bull; Agent-Friendly</div>
       <h1>Write code the way you <em>actually</em> speak.</h1>
       <p class="subtitle">
-        Chai is a compiled, Swift-inspired programming language in everyday Hinglish — with real ARC, GCD, Concurrency, Optionals, and Declarative UI for iOS, Android, Web, and Backend.
+        Chai blends the best of modern iOS and Android development into everyday Hinglish — compiled natively with ARC, concurrency, declarative UI, and built-in <code>.md</code> agent workflows.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/shubhransh-gupta/chai-lang">Get Started on GitHub</a>
-        <a class="btn btn-secondary" href="#features">Explore Features</a>
+        <a class="btn btn-primary" href="docs.html">Read the Docs</a>
+        <a class="btn btn-secondary" href="https://github.com/shubhransh-gupta/chai-lang">View on GitHub</a>
       </div>
 
       <div class="code-showcase">
         <div class="code-tabs">
           <button class="tab active" onclick="showTab('chai', this)">counter.chai</button>
-          <button class="tab" onclick="showTab('swift', this)">ChaiCounter.swift</button>
-          <button class="tab" onclick="showTab('kotlin', this)">ChaiCounter.kt</button>
+          <button class="tab" onclick="showTab('md', this)">profile-screen.md (Agent)</button>
+          <button class="tab" onclick="showTab('ios', this)">iOS Output</button>
+          <button class="tab" onclick="showTab('android', this)">Android Output</button>
         </div>
         <pre id="code-chai"><span class="cm">// Write once in everyday Hinglish</span>
 <span class="kw">parda</span> <span class="tp">ChaiCounter</span> {
@@ -164,7 +162,21 @@
         }
     }
 }</pre>
-        <pre id="code-swift" style="display:none"><span class="kw">import</span> <span class="tp">SwiftUI</span>
+        <pre id="code-md" style="display:none"><span class="cm">---</span>
+<span class="kw">title:</span> Profile Screen
+<span class="kw">classification:</span> ui
+<span class="kw">targets:</span> [swift, kotlin, html]
+<span class="cm">---</span>
+
+# Profile Screen
+## Fields
+- naam: <span class="tp">Text</span> = <span class="st">"Shubhransh"</span>
+- chaiCups: <span class="tp">Int</span> = 42
+
+## Actions
+- Ek aur Chai
+- Share Profile</pre>
+        <pre id="code-ios" style="display:none"><span class="kw">import</span> <span class="tp">SwiftUI</span>
 
 <span class="kw">struct</span> <span class="tp">ChaiCounter</span>: <span class="tp">View</span> {
     @State <span class="kw">private var</span> cups: <span class="tp">Int</span> = 0
@@ -178,7 +190,7 @@
         }
     }
 }</pre>
-        <pre id="code-kotlin" style="display:none">@Composable
+        <pre id="code-android" style="display:none">@Composable
 <span class="kw">fun</span> <span class="tp">ChaiCounter</span>() {
     <span class="kw">var</span> cups <span class="kw">by</span> remember { mutableStateOf(0) }
     <span class="tp">Column</span> {
@@ -192,44 +204,60 @@
       </div>
     </section>
 
+    <section class="samples" id="samples">
+      <h2>Runnable iOS &amp; Android Samples</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>iOS Sample Project</h3>
+          <p>Scaffolded with <code>chai init ios</code>. Ready to open <code>Package.swift</code> in Xcode and run immediately on Simulator or iPhone.</p>
+          <a href="https://github.com/shubhransh-gupta/chai-lang/tree/main/samples/ios-chai-counter">Open iOS Sample &rarr;</a>
+        </div>
+        <div class="card">
+          <h3>Android Sample Project</h3>
+          <p>Scaffolded with <code>chai init android</code>. Includes Gradle, Compose, Manifest, and <code>MainActivity.kt</code> ready for Android Studio.</p>
+          <a href="https://github.com/shubhransh-gupta/chai-lang/tree/main/samples/android-chai-counter">Open Android Sample &rarr;</a>
+        </div>
+      </div>
+    </section>
+
     <section class="features" id="features">
-      <h2>Everything Swift offers. Spoken in Hinglish.</h2>
+      <h2>One language. Every platform.</h2>
       <div class="grid">
         <div class="card">
           <h3>Compiled Native Speed</h3>
-          <p><code>chai compile</code> builds directly to optimized native machine code via Swift/LLVM — fast startup, tiny footprint, zero runtime bloat.</p>
+          <p><code>chai compile</code> builds directly to optimized native machine code with fast startup and minimal footprint.</p>
         </div>
         <div class="card">
-          <h3>Real ARC Memory Management</h3>
-          <p>Automatic Reference Counting out of the box with <code>kamzor</code> (<code>weak</code>), <code>binaMalik</code> (<code>unowned</code>), and <code>aakhir</code> (<code>defer</code> cleanup).</p>
+          <h3>ARC &amp; Safe Cleanup</h3>
+          <p>Automatic Reference Counting with <code>kamzor</code> (weak), <code>binaMalik</code> (unowned), and <code>aakhir</code> (defer).</p>
         </div>
         <div class="card">
-          <h3>GCD &amp; Concurrency</h3>
-          <p>Structured async/await with <code>saath kaam</code> and <code>intezar</code>, backed by Apple Dispatch / GCD for rock-solid multithreading.</p>
+          <h3>Concurrency &amp; GCD</h3>
+          <p>Structured async/await using <code>saath kaam</code> and <code>intezar</code> alongside Dispatch/GCD support.</p>
         </div>
         <div class="card">
-          <h3>Optionals &amp; Safety</h3>
-          <p>Null-safe by design with <code>Text?</code>, <code>khali</code>, nil-coalescing <code>??</code>, optional chaining <code>?.</code>, and <code>pakkaDekh</code> (<code>guard</code>).</p>
+          <h3>Agent-Friendly <code>.md</code> Specs</h3>
+          <p>Feed classified feature Markdown files to <code>chai agent</code> to generate code across every platform automatically.</p>
         </div>
         <div class="card">
-          <h3>Declarative UI Everywhere</h3>
-          <p>Define screens with <code>parda</code> and <code>dikhao</code> to emit native SwiftUI (iOS), Jetpack Compose (Android), and interactive HTML (Web).</p>
+          <h3>Optionals &amp; Guard Safety</h3>
+          <p>Null-safe by default with <code>Text?</code>, <code>khali</code>, <code>??</code>, <code>?.</code>, and <code>pakkaDekh</code>.</p>
         </div>
         <div class="card">
-          <h3>VS Code Extension Included</h3>
-          <p>Syntax highlighting for <code>.chai</code> files, auto-closing pairs, and Hinglish snippets included in <code>vscode-chai/</code>.</p>
+          <h3>VS Code &amp; GitHub Plugins</h3>
+          <p>Includes both a VS Code extension (<code>vscode-chai/</code>) and a GitHub Marketplace action (<code>action.yml</code>).</p>
         </div>
       </div>
     </section>
 
     <footer>
-      <p>Built with ☕ by <a href="https://github.com/shubhransh-gupta">Shubhransh Gupta</a> &bull; Open Source MIT License</p>
+      <p>Built by <a href="https://github.com/shubhransh-gupta">Shubhransh Gupta</a> &bull; <a href="docs.html">Documentation</a> &bull; Open Source MIT License</p>
     </footer>
   </div>
 
   <script>
     function showTab(name, btn) {
-      ['chai', 'swift', 'kotlin'].forEach(t => {
+      ['chai', 'md', 'ios', 'android'].forEach(t => {
         document.getElementById('code-' + t).style.display = t === name ? 'block' : 'none';
       });
       document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));

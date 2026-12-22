@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chai Docs — Learn .chai in 5 Minutes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #140e0a;
+      --surface: #1e1510;
+      --border: rgba(244, 189, 130, 0.14);
+      --text: #f7efe6;
+      --muted: #b8a390;
+      --chai: #e07b39;
+      --cardamom: #d4a359;
+      --cream: #fff4e6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 0; border-bottom: 1px solid var(--border);
+    }
+    .logo { font-family: 'Instrument Serif', Georgia, serif; font-size: 26px; color: var(--cream); text-decoration: none; }
+    .logo span { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--chai); margin-left: 6px; }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+    .nav-links a:hover, .nav-links a.active { color: var(--cream); }
+
+    .layout { display: grid; grid-template-columns: 220px 1fr; gap: 40px; padding: 40px 0 80px; }
+    @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } }
+
+    aside { position: sticky; top: 24px; align-self: start; }
+    aside h4 { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cardamom); margin-bottom: 12px; }
+    aside a { display: block; color: var(--muted); text-decoration: none; font-size: 14px; padding: 6px 0; }
+    aside a:hover { color: var(--cream); }
+
+    main section { margin-bottom: 52px; scroll-margin-top: 24px; }
+    h1 { font-family: 'Instrument Serif', Georgia, serif; font-size: 46px; font-weight: 400; color: var(--cream); margin-bottom: 12px; }
+    h2 { font-family: 'Instrument Serif', Georgia, serif; font-size: 32px; font-weight: 400; color: var(--cream); margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    p { color: var(--muted); margin-bottom: 14px; }
+    pre {
+      background: #0d0906; border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px 20px; overflow-x: auto; margin: 14px 0 20px;
+      font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #f3e6d8;
+    }
+    code {
+      font-family: 'JetBrains Mono', monospace; font-size: 12.5px;
+      color: var(--cardamom); background: rgba(212, 163, 89, 0.1);
+      padding: 2px 6px; border-radius: 4px;
+    }
+    pre code { background: none; padding: 0; color: inherit; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0 22px; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { color: var(--cardamom); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .sample-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 20px; margin-bottom: 16px;
+    }
+    .sample-card h3 { color: var(--cream); font-size: 17px; margin-bottom: 6px; }
+    .sample-card a { color: var(--chai); text-decoration: none; font-size: 14px; font-weight: 500; }
+    footer { padding: 28px 0; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a class="logo" href="index.html">Chai<span>.chai</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="docs.html" class="active">Docs</a>
+        <a href="https://github.com/shubhransh-gupta/chai-lang">GitHub</a>
+      </div>
+    </nav>
+
+    <div class="layout">
+      <aside>
+        <h4>Documentation</h4>
+        <a href="#start">Quick Start</a>
+        <a href="#keywords">Hinglish Keywords</a>
+        <a href="#memory">ARC &amp; Concurrency</a>
+        <a href="#ui">Declarative UI</a>
+        <a href="#samples">iOS &amp; Android Samples</a>
+        <a href="#agents">Agent .md Specs</a>
+        <a href="#plugins">Plugins &amp; Marketplace</a>
+      </aside>
+
+      <main>
+        <section id="start">
+          <h1>Chai Documentation</h1>
+          <p>No GitHub knowledge needed. Everything to write, compile, and ship your first <code>.chai</code> app on iOS, Android, Web, and Backend is right here.</p>
+          <pre><code># Run any .chai program immediately
+node src/cli.js run examples/hello.chai
+
+# Compile to an optimized native binary
+node src/cli.js compile examples/concurrency.chai -o dist/concurrency
+./dist/concurrency
+
+# Scaffold a real iOS or Android app project
+node src/cli.js init ios     my-ios-app     examples/chai-counter.chai
+node src/cli.js init android my-android-app examples/chai-counter.chai</code></pre>
+        </section>
+
+        <section id="keywords">
+          <h2>Everyday Hinglish Keywords</h2>
+          <table>
+            <thead>
+              <tr><th>Keyword</th><th>Meaning</th><th>Example</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>pakka</code></td><td>Constant (immutable)</td><td><code>pakka naam: Text = "Aarav"</code></td></tr>
+              <tr><td><code>badlo</code></td><td>Variable (mutable)</td><td><code>badlo cups: Int = 0</code></td></tr>
+              <tr><td><code>kaam</code> / <code>wapas</code></td><td>Function / return</td><td><code>kaam add(a: Int) -&gt; Int { wapas a + 1 }</code></td></tr>
+              <tr><td><code>saath kaam</code> / <code>intezar</code></td><td>Async function / await</td><td><code>saath kaam fetch() -&gt; Text</code></td></tr>
+              <tr><td><code>kamzor</code> / <code>binaMalik</code></td><td>ARC weak / unowned</td><td><code>kamzor badlo owner: Person? = khali</code></td></tr>
+              <tr><td><code>aakhir</code></td><td>Cleanup before exit (defer)</td><td><code>aakhir { likho("Saaf!") }</code></td></tr>
+              <tr><td><code>pakkaDekh</code></td><td>Early-exit safety check (guard)</td><td><code>pakkaDekh cups &gt; 0 warna { wapas }</code></td></tr>
+              <tr><td><code>agar</code> / <code>warna</code></td><td>If / else</td><td><code>agar cups &gt; 0 { ... } warna { ... }</code></td></tr>
+              <tr><td><code>dekh</code> / <code>jab</code> / <code>baaki</code></td><td>Switch / case / default</td><td><code>dekh state { jab ready { ... } }</code></td></tr>
+              <tr><td><code>har x mein list</code></td><td>For-in loop</td><td><code>har i mein 1...5 { likho(i) }</code></td></tr>
+              <tr><td><code>model</code> / <code>class</code></td><td>Value type / ARC class</td><td><code>model ChaiOrder { pakka cups: Int }</code></td></tr>
+              <tr><td><code>chunaav</code> / <code>niyam</code></td><td>Enum / protocol</td><td><code>chunaav Status { jab ready }</code></td></tr>
+              <tr><td><code>koshish</code> / <code>pakdo</code> / <code>pheko</code></td><td>Try / catch / throw</td><td><code>koshish { ... } pakdo(err) { ... }</code></td></tr>
+              <tr><td><code>parda</code> / <code>dikhao</code></td><td>UI screen / layout body</td><td><code>parda Home { dikhao { ... } }</code></td></tr>
+              <tr><td><code>server</code> / <code>rasta</code></td><td>HTTP server / route</td><td><code>rasta GET "/hello"(req) { ... }</code></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="memory">
+          <h2>ARC, Memory &amp; Concurrency</h2>
+          <p>When compiled natively with <code>chai compile</code>, Chai uses Automatic Reference Counting (ARC) to keep memory clean without heavy garbage-collection pauses. Use <code>kamzor</code> (weak) and <code>binaMalik</code> (unowned) to break reference cycles, <code>aakhir</code> for guaranteed cleanup, and <code>saath kaam</code> / <code>intezar</code> for concurrent work.</p>
+          <pre><code>class Cup {
+    pakka naam: Text
+    kamzor badlo owner: Person? = khali
+}
+
+kaam serve(cups: Int) {
+    aakhir { likho("Counter saaf ho gaya!") }
+    pakkaDekh cups &gt; 0 warna { wapas }
+    likho("\(cups) Masala Chai ready!")
+}</code></pre>
+        </section>
+
+        <section id="ui">
+          <h2>Declarative UI (iOS, Android &amp; Web)</h2>
+          <p>Write a screen once with <code>parda</code> and <code>dikhao</code>. Chai compiles it to native iOS UI, Android Jetpack Compose, or an interactive HTML page.</p>
+          <pre><code>parda ChaiCounter {
+    badlo cups: Int = 0
+    dikhao {
+        uparNeeche {
+            text("Chai Counter: \(cups) cup")
+            aajuBaju {
+                button("Ek aur Chai!") { cups = cups + 1 }
+                button("Reset") { cups = 0 }
+            }
+        }
+    }
+}</code></pre>
+        </section>
+
+        <section id="samples">
+          <h2>Ready-to-Run iOS &amp; Android Samples</h2>
+          <div class="sample-card">
+            <h3>iOS Sample App (Xcode / SwiftUI)</h3>
+            <p>Includes <code>Package.swift</code>, <code>ChaiApp.swift</code>, and the compiled <code>ChaiCounter.swift</code> view. Open <code>Package.swift</code> in Xcode and press Cmd + R.</p>
+            <a href="https://github.com/shubhransh-gupta/chai-lang/tree/main/samples/ios-chai-counter">Browse samples/ios-chai-counter on GitHub &rarr;</a>
+          </div>
+          <div class="sample-card">
+            <h3>Android Sample App (Android Studio / Jetpack Compose)</h3>
+            <p>Includes <code>settings.gradle.kts</code>, <code>app/build.gradle.kts</code>, <code>AndroidManifest.xml</code>, <code>MainActivity.kt</code>, and <code>ChaiCounter.kt</code>. Open the folder in Android Studio and hit Run.</p>
+            <a href="https://github.com/shubhransh-gupta/chai-lang/tree/main/samples/android-chai-counter">Browse samples/android-chai-counter on GitHub &rarr;</a>
+          </div>
+        </section>
+
+        <section id="agents">
+          <h2>Agent-Friendly <code>.md</code> Feature Specs</h2>
+          <p>Chai treats Markdown specs as first-class inputs. Classify any feature (<code>ui</code>, <code>backend</code>, <code>feature</code>, or <code>model</code>) inside a <code>.md</code> file and let Chai's agent runner generate the <code>.chai</code> source and all platform targets automatically (enhanced with Gemini AI when <code>GEMINI_API_KEY</code> is set).</p>
+          <pre><code>---
+title: Profile Screen
+classification: ui
+targets: [swift, kotlin, html]
+---
+
+# Profile Screen
+## Fields
+- naam: Text = "Shubhransh"
+- chaiCups: Int = 42
+
+## Actions
+- Ek aur Chai
+- Share Profile</code></pre>
+          <pre><code>node src/cli.js agent specs/profile-screen.md -o generated/profile</code></pre>
+        </section>
+
+        <section id="plugins">
+          <h2>VS Code &amp; GitHub Marketplace Plugins</h2>
+          <p><strong>VS Code Extension:</strong> Located in <code>vscode-chai/</code> with syntax highlighting for <code>.chai</code>, bracket matching, and snippets. Package with <code>vsce package</code>.</p>
+          <p><strong>GitHub Action:</strong> Drop this into any repository's workflow using <code>shubhransh-gupta/chai-lang@main</code>:</p>
+          <pre><code>- uses: shubhransh-gupta/chai-lang@main
+  with:
+    file: specs/profile-screen.md
+    target: agent
+    out: generated/profile
+    gemini_api_key: ${{ secrets.GEMINI_API_KEY }}</code></pre>
+        </section>
+      </main>
+    </div>
+
+    <footer>
+      Chai (.chai) &bull; Open Source MIT License &bull; Built by Shubhransh Gupta
+    </footer>
+  </div>
+</body>
+</html>

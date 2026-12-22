@@ -153,3 +153,34 @@ test('api-server.chai parses and compiles to Node HTTP server', () => {
   assert.match(js, /\/hello/);
   assert.match(js, /\/chai/);
 });
+
+test('agent .md spec plugin generates valid .chai and platform outputs', () => {
+  const outDir = path.resolve('/tmp/chai_agent_test');
+  fs.rmSync(outDir, { recursive: true, force: true });
+  execFileSync('node', ['src/cli.js', 'agent', 'specs/profile-screen.md', '-o', outDir], { encoding: 'utf8' });
+  assert.ok(fs.existsSync(path.join(outDir, 'profile-screen.chai')));
+  assert.ok(fs.existsSync(path.join(outDir, 'ProfileScreen.swift')));
+  assert.ok(fs.existsSync(path.join(outDir, 'ProfileScreen.kt')));
+  assert.ok(fs.existsSync(path.join(outDir, 'ProfileScreen.html')));
+  fs.rmSync(outDir, { recursive: true, force: true });
+});
+
+test('init scaffolds runnable iOS and Android sample projects', () => {
+  const iosDir = path.resolve('/tmp/chai_ios_test');
+  const androidDir = path.resolve('/tmp/chai_android_test');
+  fs.rmSync(iosDir, { recursive: true, force: true });
+  fs.rmSync(androidDir, { recursive: true, force: true });
+
+  execFileSync('node', ['src/cli.js', 'init', 'ios', iosDir, 'examples/chai-counter.chai'], { encoding: 'utf8' });
+  assert.ok(fs.existsSync(path.join(iosDir, 'Package.swift')));
+  assert.ok(fs.existsSync(path.join(iosDir, 'Sources/ChaiApp/ChaiApp.swift')));
+  assert.ok(fs.existsSync(path.join(iosDir, 'Sources/ChaiApp/ChaiCounter.swift')));
+
+  execFileSync('node', ['src/cli.js', 'init', 'android', androidDir, 'examples/chai-counter.chai'], { encoding: 'utf8' });
+  assert.ok(fs.existsSync(path.join(androidDir, 'settings.gradle.kts')));
+  assert.ok(fs.existsSync(path.join(androidDir, 'app/build.gradle.kts')));
+  assert.ok(fs.existsSync(path.join(androidDir, 'app/src/main/java/dev/chai/app/MainActivity.kt')));
+
+  fs.rmSync(iosDir, { recursive: true, force: true });
+  fs.rmSync(androidDir, { recursive: true, force: true });
+});
