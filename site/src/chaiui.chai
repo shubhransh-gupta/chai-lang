@@ -1,0 +1,92 @@
+// ChaiUI Complete API Reference — Written 100% in Chai (.chai)!
+// Compiles directly to site/chaiui.html via: npm run build:site
+
+parda ChaiUIPage {
+    badlo tab: Int = 1
+    badlo titleText: Text = "Layout & Structure Primitives"
+    badlo descText: Text = "Build responsive layouts across Web, iOS SwiftUI, and Android Jetpack Compose with everyday Hinglish."
+    badlo snippet: Text = "container {\n    navbar(\"Chai\", \".chai\") { link(\"Home\", \"index.html\") }\n    hero {\n        badge(\"v0.5.0\")\n        title(\"Ek garma-garam UI\")\n    }\n    section {\n        grid {\n            card { heading(\"Fast\"); text(\"Native speed.\") }\n        }\n    }\n}"
+
+    dikhao {
+        container {
+            navbar("Chai", ".chai") {
+                link("Home", "index.html")
+                link("Playground", "playground.html")
+                link("Docs", "docs.html")
+                link("ChaiUI", "chaiui.html")
+                link("Deep Dive", "deep-dive.html")
+                link("GitHub", "https://github.com/shubhransh-gupta/chai-lang")
+            }
+
+            hero {
+                badge("Compiled from site/src/chaiui.chai • 40+ Cross-Platform APIs")
+                title("ChaiUI Framework")
+                subtitle("One declarative Hinglish UI kit targeting iOS (SwiftUI), Android (Jetpack Compose), and Web with zero platform rewrites.")
+            }
+
+            section {
+                heading("Component Categories")
+                codeWindow {
+                    tabRow {
+                        tabButton("Layout", tab == 1) {
+                            tab = 1
+                            titleText = "Layout & Structure Primitives"
+                            descText = "Build responsive layouts across Web, iOS SwiftUI, and Android Jetpack Compose with everyday Hinglish."
+                            snippet = "container {\n    navbar(\"Chai\", \".chai\") { link(\"Home\", \"index.html\") }\n    hero {\n        badge(\"v0.5.0\")\n        title(\"Ek garma-garam UI\")\n    }\n    section {\n        grid {\n            card { heading(\"Fast\"); text(\"Native speed.\") }\n        }\n    }\n}"
+                        }
+                        tabButton("Forms & Controls", tab == 2) {
+                            tab = 2
+                            titleText = "Interactive Controls & State"
+                            descText = "Buttons, toggles, pickers, sliders, sheets, and reactive tab controls share one unified model."
+                            snippet = "badlo cups: Int = 1\n\nuparNeeche {\n    text(\"Order: \\(cups) cup\")\n    aajuBaju {\n        button(\"Ek aur Chai!\") { cups = cups + 1 }\n        button(\"Reset\") { cups = 0 }\n    }\n}"
+                        }
+                        tabButton("Navigation (ChaiYatra)", tab == 3) {
+                            tab = 3
+                            titleText = "Navigation Stack with ChaiYatra"
+                            descText = "Push screens with aage(), pop with peeche(), and subscribe to route changes with suno()."
+                            snippet = "yatra.aage(\"/menu\")\nyatra.aage(\"/checkout\")\nyatra.peeche()\nyatra.suno { route in likho(\"Current: \\(route)\") }"
+                        }
+                        tabButton("3D (ChaiDrishya)", tab == 4) {
+                            tab = 4
+                            titleText = "Opt-in 3D Graphics (ChaiDrishya)"
+                            descText = "Zero-cost when unused. Create lightweight 3D scenes, cameras, and animated meshes for modern apps."
+                            snippet = "pakka scene = drishyaBanao()\nscene.jodo(dabbaMesh(\"kulhad\", 1.2))\nscene.ghumaao(\"kulhad\", 0.2, 0.4)"
+                        }
+                    }
+                    card {
+                        heading(titleText)
+                        text(descText)
+                    }
+                    codeBlock(snippet)
+                }
+            }
+
+            section {
+                heading("Platform Frameworks")
+                grid {
+                    card {
+                        heading("Apple / SwiftUI")
+                        text("frameworks/apple/ChaiUI/ — Native Swift Package exporting ChaiUI and ChaiUIKit.")
+                    }
+                    card {
+                        heading("Android / Compose")
+                        text("frameworks/android/chaiui/ — Jetpack Compose ChaiUI.kt and ChaiUIKit.kt.")
+                    }
+                    card {
+                        heading("Web / ChaiUI & 3D")
+                        text("frameworks/web/ — Zero-dependency chaiui.js, chaiui-kit.js, and opt-in chaidrishya.js.")
+                    }
+                }
+            }
+
+            footer {
+                text("Built by Shubhransh Gupta • Compiled from site/src/chaiui.chai • MIT License")
+                aajuBaju {
+                    link("Home", "index.html")
+                    link("Source: site/src/chaiui.chai", "https://github.com/shubhransh-gupta/chai-lang/blob/release/site/src/chaiui.chai")
+                    link("Deep Dive", "deep-dive.html")
+                }
+            }
+        }
+    }
+}
