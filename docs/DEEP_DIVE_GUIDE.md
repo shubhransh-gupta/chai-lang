@@ -203,3 +203,18 @@ npm install @shubhransh-gupta/chai-lang
 | **Pooled `chaiserver-rs`** | `CHAI_WORKERS` + `keep-alive` | Bounded `ThreadPool`, HTTP/1.1 `keep-alive` & `TCP_NODELAY`. |
 
 See full details in [`docs/CHAI_2040_FEATURES.md`](CHAI_2040_FEATURES.md) and [`docs/HINGLISH_API_MAP.md`](HINGLISH_API_MAP.md).
+
+---
+
+## 9. Rust SDK & Native FFI Ecosystem
+
+Because **`chai-rs`**, **`chaiserver-rs`**, and **`chai-wasm`** are standard Rust crates, developers can integrate **any Rust crate from crates.io** or any C/C++ library over `extern "C"` FFI directly:
+
+| Category | Standard Rust SDKs | How Chai Integrates |
+| --- | --- | --- |
+| **Databases & Cache** | `sqlx`, `rusqlite`, `diesel`, `redis` | Add to `chaiserver-rs/Cargo.toml` and expose via `rasta` / `bulao` (RPC) |
+| **Networking & gRPC** | `tokio`, `reqwest`, `tonic`, `serde_json` | Power async I/O, binary RPC, and streaming `dhaar` endpoints |
+| **Payments & Cloud** | `async-stripe`, `aws-sdk-*`, `jsonwebtoken`, `argon2` | Wrap inside Rust functions exposed to `.chai` via Hinglish API names |
+| **AI / Local ML** | `ort` (ONNX Runtime), `candle-core`, `qdrant-client` | Runs on-device or edge alongside `urjaChalaao` scheduling |
+| **Observability** | `tracing`, `opentelemetry` | Attach straight to `/ginti` and `X-Request-Id` middleware |
+| **Mobile & Native FFI** | C ABI (`extern "C"`) | Compile shared Chai + SDK logic into `.xcframework` (iOS), `.so` (Android JNI), or `.wasm` (Web) |

@@ -67,6 +67,7 @@
         <a href="#android">Android Deep Dive</a>
         <a href="#packages">GitHub Packages</a>
         <a href="#chai-2040">Chai 2040 &amp; .md</a>
+        <a href="#rust-sdks">Rust SDKs &amp; FFI</a>
       </aside>
       <main>
         <section id="glossary">
@@ -153,6 +154,22 @@ npm install @shubhransh-gupta/chai-lang</code></pre>
               <tr><td><strong>Shared Distributed State</strong></td><td><code>saanjhaModel({ name, fields })</code></td><td>Generates <code>.chai</code> model, RPC, offline cache &amp; live SSE stream from one spec.</td></tr>
               <tr><td><strong>Voice-to-<code>.md</code> Compiler</strong></td><td><code>vaaniSeMd(transcript)</code></td><td>Turns spoken Hinglish/English into a typed Markdown spec.</td></tr>
               <tr><td><strong>Pooled <code>chaiserver-rs</code></strong></td><td><code>CHAI_WORKERS</code> / keep-alive</td><td>Bounded worker thread pool, HTTP/1.1 <code>keep-alive</code> &amp; <code>TCP_NODELAY</code>.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="rust-sdks">
+          <h2>Rust SDK &amp; Native FFI Ecosystem</h2>
+          <p>Because <code>chai-rs</code>, <code>chaiserver-rs</code>, and <code>chai-wasm</code> are standard Rust crates, you can plug in <strong>any Rust SDK from crates.io</strong> or any C/C++ library via <code>extern "C"</code> FFI:</p>
+          <table>
+            <thead><tr><th>Category</th><th>Standard Rust SDKs</th><th>How Chai Integrates</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Databases &amp; Cache</strong></td><td><code>sqlx</code>, <code>rusqlite</code>, <code>diesel</code>, <code>redis</code></td><td>Add to <code>chaiserver-rs/Cargo.toml</code> and expose via <code>rasta</code> / <code>bulao</code>.</td></tr>
+              <tr><td><strong>Networking &amp; gRPC</strong></td><td><code>tokio</code>, <code>reqwest</code>, <code>tonic</code>, <code>serde_json</code></td><td>Power async I/O, binary RPC &amp; live <code>dhaar</code> streams.</td></tr>
+              <tr><td><strong>Payments &amp; Cloud</strong></td><td><code>async-stripe</code>, <code>aws-sdk-*</code>, <code>jsonwebtoken</code>, <code>argon2</code></td><td>Wrap in Rust functions and expose with Hinglish API names.</td></tr>
+              <tr><td><strong>AI / Local ML</strong></td><td><code>ort</code> (ONNX), <code>candle-core</code>, <code>qdrant-client</code></td><td>Run on-device or edge alongside <code>urjaChalaao</code>.</td></tr>
+              <tr><td><strong>Observability</strong></td><td><code>tracing</code>, <code>opentelemetry</code></td><td>Attach straight to <code>/ginti</code> &amp; <code>X-Request-Id</code>.</td></tr>
+              <tr><td><strong>Mobile &amp; Native FFI</strong></td><td>C ABI (<code>extern "C"</code>)</td><td>Ship shared logic as <code>.xcframework</code> (iOS), <code>.so</code> (Android JNI), or <code>.wasm</code> (Web).</td></tr>
             </tbody>
           </table>
         </section>
