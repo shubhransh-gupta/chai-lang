@@ -1,47 +1,49 @@
 // Chai Live Docs App — Written 100% in Chai (.chai)!
 // Compiled directly into site/chai-live-docs.html by Chai's own compiler:
-//   node src/cli.js build site/chai-docs-app.chai -t html -o site/chai-live-docs.html
+//   npm run build:site
 
 parda ChaiLiveDocs {
-    badlo page: Int = 1
+    badlo heading: Text = "1. Variables & Optionals"
+    badlo line1: Text = "pakka naam: Text = \"Shubhransh\"  (constant)"
+    badlo line2: Text = "badlo cups: Int = 2  (mutable)"
+    badlo line3: Text = "badlo nick: Text? = khali  (optional with ??)"
 
     dikhao {
         uparNeeche {
             text("Chai (.chai) — Interactive Live Docs")
-            text("This entire page was compiled from site/chai-docs-app.chai!")
+            text("This entire page was written & compiled from site/chai-docs-app.chai!")
             aajuBaju {
-                button("1. Variables") { page = 1 }
-                button("2. ARC & Safety") { page = 2 }
-                button("3. ChaiUI") { page = 3 }
-                button("4. Backend") { page = 4 }
+                button("1. Variables") {
+                    heading = "1. Variables & Optionals"
+                    line1 = "pakka naam: Text = \"Shubhransh\"  (constant)"
+                    line2 = "badlo cups: Int = 2  (mutable)"
+                    line3 = "badlo nick: Text? = khali  (optional with ??)"
+                }
+                button("2. ARC & Safety") {
+                    heading = "2. ARC, Defer & Guard"
+                    line1 = "kamzor badlo owner: Person? = khali  (ARC weak)"
+                    line2 = "aakhir { likho(\"Counter saaf!\") }  (defer cleanup)"
+                    line3 = "pakkaDekh cups > 0 warna { wapas }  (guard)"
+                }
+                button("3. ChaiUI") {
+                    heading = "3. ChaiUI Framework"
+                    line1 = "ChaiUparNeeche / ChaiAajuBaju / ChaiCard"
+                    line2 = "ChaiPublisher: suno() + bhejo()  (Pub/Sub)"
+                    line3 = "rakhoData() + laoData()  (Local Storage)"
+                }
+                button("4. AI & Backend") {
+                    heading = "4. Backend & Multi-Provider Agents"
+                    line1 = "server(3000) { rasta GET \"/ask\"(req) { ... } }"
+                    line2 = "Anthropic, OpenAI, OpenRouter, Gemini, Ollama/LM Studio"
+                    line3 = "Zero-key offline fallback included"
+                }
             }
-            dekh page {
-                jab 1 {
-                    uparNeeche {
-                        text("pakka naam = \"Shubhransh\"  (constant)")
-                        text("badlo cups = 2  (mutable)")
-                        text("badlo nick: Text? = khali  (optional)")
-                    }
-                }
-                jab 2 {
-                    uparNeeche {
-                        text("kamzor badlo owner: Person? = khali  (ARC weak)")
-                        text("aakhir { likho(\"Counter saaf!\") }  (defer cleanup)")
-                        text("pakkaDekh cups > 0 warna { wapas }  (guard)")
-                    }
-                }
-                jab 3 {
-                    uparNeeche {
-                        text("ChaiUparNeeche / ChaiAajuBaju / ChaiCard")
-                        text("ChaiPublisher: suno() + bhejo() (Pub/Sub)")
-                        text("rakhoData() + laoData() (Local Storage)")
-                    }
-                }
-                baaki {
-                    uparNeeche {
-                        text("server(3000) { rasta GET \"/ask\"(req) { ... } }")
-                        text("Use Anthropic, OpenAI, OpenRouter, Gemini, or local models!")
-                    }
+            dabba {
+                uparNeeche {
+                    text(heading)
+                    text(line1)
+                    text(line2)
+                    text(line3)
                 }
             }
         }
