@@ -24,12 +24,12 @@ This guide explains **every framework, every API, and every technical term** in 
 | **`aakhir` (`defer`)** | Code guaranteed to run right before a function finishes — even if it returns early. Great for closing files or cleaning up state. |
 | **`pakkaDekh` (`guard`)** | A safety check at the top of a function: if a condition is false, exit early immediately. |
 | **Optional (`Text?` / `khali`)** | A box that either holds a value or is intentionally empty (`khali`). Prevents surprise null-pointer crashes. |
-| **GCD (Grand Central Dispatch)** | Apple's built-in thread pool system. Lets you push slow work to a background thread (`backgroundMein`) and update UI on the main thread (`mainMein`). |
-| **Pub/Sub (`ChaiPublisher`)** | Publish/Subscribe messaging: one sender broadcasts (`bhejo`) an event and many listeners (`suno`) react simultaneously. |
+| **GCD (Grand Central Dispatch)** | Apple's built-in thread pool system. Lets you push slow work to a background thread (`peecheChalaao`) and update UI on the main thread (`mukhyaMeinChalaao`). |
+| **Pub/Sub (`ChaiPrasar`)** | Publish/Subscribe messaging: one sender broadcasts (`bhejo`) an event and many listeners (`suno`) react simultaneously. |
 | **Middleware (`pehle`)** | Functions that run *before* every backend route handler — used for logging, auth checks, CORS, and rate limiting. |
 | **CORS** | Browser security rule controlling which websites are allowed to call your backend API. |
-| **Rate Limiting (`rateLimit`)** | Caps how many requests one client can send in a time window (returns HTTP `429 Too Many Requests`). |
-| **SSE (Server-Sent Events)** | A one-way live HTTP stream from server to browser/client (`app.stream(...)`) for real-time updates like order status or token streaming. |
+| **Rate Limiting (`seemaaLagao`)** | Caps how many requests one client can send in a time window (returns HTTP `429 Too Many Requests`). |
+| **SSE (Server-Sent Events)** | A one-way live HTTP stream from server to browser/client (`app.dhaar(...)`) for real-time updates like order status or token streaming. |
 | **JSON-RPC 2.0** | A lightweight remote-procedure-call protocol over HTTP POST where clients call named functions (`"method": "chai.bill"`) instead of REST URLs. |
 | **CSP (Content Security Policy)** | A browser security policy meta tag that restricts what scripts/resources a webpage can load, reducing XSS risks. |
 | **Request ID (`X-Request-Id`)** | A unique UUID attached to every HTTP response so you can trace any single request in logs. |
@@ -43,12 +43,12 @@ This guide explains **every framework, every API, and every technical term** in 
 ### All Web APIs
 - `ChaiUparNeeche(children, spacing)` — vertical flexbox column.
 - `ChaiAajuBaju(children, spacing)` — horizontal flexbox row.
-- `ChaiCard(children)` — warm rounded card container (`#1e1510`).
-- `ChaiText(value)` — clean paragraph element.
-- `ChaiButton(label, onClick)` — amber action button.
-- `registerAppLifecycle(delegate)` — hooks `visibilitychange` (`appBackgroundGaya` / `appActiveHua`) and `beforeunload` (`appBandHua`).
-- `ChaiPublisher` — multi-subscriber events (`suno`, `bhejo`, `subscriberCount`).
-- `backgroundMein(work)` / `mainMein(work)` — `queueMicrotask` / `requestAnimationFrame`.
+- `ChaiDabba(children)` — warm rounded card container (`#1e1510`).
+- `ChaiShabd(value)` — clean paragraph element.
+- `ChaiDabaao(label, onClick)` — amber action button.
+- `jeevanJodo(delegate)` — hooks `visibilitychange` (`appPeecheGaya` / `appSaamneAaya`) and `beforeunload` (`appBandHua`).
+- `ChaiPrasar` — multi-subscriber events (`suno`, `bhejo`, `sunneWaleGinti`).
+- `peecheChalaao(work)` / `mukhyaMeinChalaao(work)` — `queueMicrotask` / `requestAnimationFrame`.
 - `rakhoData(key, value)` / `laoData(key)` — `localStorage` with automatic in-memory fallback.
 
 ### Direct `.chai` in Browser (Prototyping)
@@ -83,27 +83,27 @@ Every HTML page built by `chai build -t html` or `chai ship` automatically inclu
 import { ChaiServer } from './frameworks/backend/chaiserver.js';
 
 const app = new ChaiServer({ port: 3000 })
-  .cors('*')
-  .rateLimit({ max: 60, windowMs: 60_000 })
-  .enableMetrics('/metrics');
+  .sabkoAllow('*')
+  .seemaaLagao({ max: 60, windowMs: 60_000 })
+  .gintiChaluKaro('/ginti');
 
 app.pehle((req) => {
   console.log(`${req.method} ${req.path}`);
 });
 
-app.get('/health', () => ({ status: 'ok' }));
+app.laao('/health', () => ({ status: 'ok' }));
 
-app.get('/chai/:flavour', (req) => ({
+app.laao('/chai/:flavour', (req) => ({
   flavour: req.params.flavour,
   price: 20,
 }));
 
-app.stream('/live-orders', async (send) => {
+app.dhaar('/live-orders', async (send) => {
   send('status', { step: 'boiling' });
   send('status', { step: 'ready' });
 });
 
-app.get('/ask', async (req) => {
+app.laao('/ask', async (req) => {
   return app.puchho(req.query.q ?? 'Best chai for rain?');
 });
 
@@ -119,24 +119,24 @@ await app.chaluKaro();
 ### Registering Procedures
 ```js
 app
-  .rpc('chai.bill', ({ cups = 1, price = 20 }) => ({
+  .bulao('chai.bill', ({ cups = 1, price = 20 }) => ({
     cups,
     total: cups * price,
   }))
-  .rpc('order.place', async ({ flavour, cups }) => ({
+  .bulao('order.place', async ({ flavour, cups }) => ({
     id: crypto.randomUUID(),
     flavour,
     cups,
     status: 'confirmed',
   }))
-  .enableRPC('/rpc');
+  .rpcChaluKaro('/rpc');
 ```
 
 ### Standard Error Codes Returned Automatically
 | Code | Meaning | When It Happens |
 | --- | --- | --- |
 | `-32600` (`400`) | Invalid Request | Missing `jsonrpc: "2.0"` or string `method` |
-| `-32601` (`404`) | Method Not Found | Called method was never registered with `app.rpc(...)` |
+| `-32601` (`404`) | Method Not Found | Called method was never registered with `app.bulao(...)` |
 | `-32000` (`500`) | Server / Handler Error | The RPC handler threw an exception |
 
 ### Calling from `curl` or JS
@@ -155,10 +155,10 @@ curl -X POST http://127.0.0.1:3000/rpc \
 
 - **Format:** Real Swift Package (`Package.swift`, iOS 16+ / macOS 13+).
 - **Import:** `import ChaiUI`.
-- **UI Components:** `ChaiUparNeeche`, `ChaiAajuBaju`, `ChaiCard`, `ChaiText`, `ChaiButton` (all native SwiftUI `View` types).
-- **Lifecycle:** `AppLifecycleDelegate` (`appShuruHua`, `appActiveHua`, `appBackgroundGaya`, `appBandHua`, `memoryKamHai`).
+- **UI Components:** `ChaiUparNeeche`, `ChaiAajuBaju`, `ChaiDabba`, `ChaiShabd`, `ChaiDabaao` (all native SwiftUI `View` types).
+- **Lifecycle:** `AppJeevanNiyam` (`appShuruHua`, `appSaamneAaya`, `appPeecheGaya`, `appBandHua`, `memoryKamHai`).
 - **Memory:** Native Swift **ARC** — use `kamzor` (`weak`) and `binaMalik` (`unowned`) in `.chai` classes to avoid retain cycles.
-- **Concurrency:** `saath kaam` / `intezar` compile to native Swift `async` / `await`; `backgroundMein` / `mainMein` use `DispatchQueue`.
+- **Concurrency:** `saath kaam` / `intezar` compile to native Swift `async` / `await`; `peecheChalaao` / `mukhyaMeinChalaao` use `DispatchQueue`.
 - **Storage:** `rakhoData(key:value:)` / `laoData(key:)` use `UserDefaults.standard`.
 - **Sample App:** [`samples/ios-chai-counter/`](../samples/ios-chai-counter/) — written 100% in `.chai`, run `./build.sh` to generate `build/Package.swift` for Xcode.
 
@@ -168,8 +168,8 @@ curl -X POST http://127.0.0.1:3000/rpc \
 
 - **Format:** Native Kotlin & Jetpack Compose library (`package dev.chai.ui`).
 - **Import:** `import dev.chai.ui.*`.
-- **UI Components:** `ChaiUparNeeche` (`Column`), `ChaiAajuBaju` (`Row`), `ChaiCard` (`Surface` + `Column`), `ChaiText` (`Text`), `ChaiButton` (Material 3 `Button`).
-- **Lifecycle & Pub/Sub:** Identical `AppLifecycleDelegate` and `ChaiPublisher<T>` APIs.
+- **UI Components:** `ChaiUparNeeche` (`Column`), `ChaiAajuBaju` (`Row`), `ChaiDabba` (`Surface` + `Column`), `ChaiShabd` (`Text`), `ChaiDabaao` (Material 3 `Button`).
+- **Lifecycle & Pub/Sub:** Identical `AppJeevanNiyam` and `ChaiPrasar<T>` APIs.
 - **Storage:** `rakhoData(key, value)` / `laoData(key)` (ready to swap to `SharedPreferences` / DataStore).
 - **Sample App:** [`samples/android-chai-counter/`](../samples/android-chai-counter/) — written 100% in `.chai`, run `./build.sh` to generate the full Gradle project (`settings.gradle.kts`, `app/build.gradle.kts`, `AndroidManifest.xml`, `MainActivity.kt`) for Android Studio.
 
@@ -186,3 +186,20 @@ echo "@shubhransh-gupta:registry=https://npm.pkg.github.com" >> ~/.npmrc
 # Install Chai CLI + ChaiUI Web + ChaiServer
 npm install @shubhransh-gupta/chai-lang
 ```
+
+---
+
+## 8. Chai 2040, Compile-Time `.md` & Performance Upgrades
+
+| Feature | API / Command | Description |
+| --- | --- | --- |
+| **Compile-Time `.md`** | `chai md spec.md -t chai\|swift\|kotlin\|ir` | Deterministic Markdown → native compilation inside `chai-rs` (zero AI cost). |
+| **Intent-First Invariants** | `niyamCheck(md, values)` | Validates `## Invariants` rules before shipping. |
+| **Self-Healing Contracts** | `surakshitAdapter(payload, schema)` | Heals drifted API keys/types with a full `driftLog`. |
+| **Time-Travel Debugging** | `chai_ishara_itihaas_ginti()` / `chai_ishara_peeche(slot, steps)` | Lock-free 64-slot ring buffer inside `chai-wasm` (zero heap). |
+| **Energy-Aware Scheduler** | `urjaChalaao(task, opts)` | Routes `halka` / `bhaari` tasks by battery, charging & network. |
+| **Distributed State** | `saanjhaModel({ name, fields })` | Generates `.chai` model, `ChaiServer` RPC, cache & SSE stream. |
+| **Voice-to-`.md`** | `vaaniSeMd(transcript)` | Converts spoken Hinglish/English into a typed `.md` spec. |
+| **Pooled `chaiserver-rs`** | `CHAI_WORKERS` + `keep-alive` | Bounded `ThreadPool`, HTTP/1.1 `keep-alive` & `TCP_NODELAY`. |
+
+See full details in [`docs/CHAI_2040_FEATURES.md`](CHAI_2040_FEATURES.md) and [`docs/HINGLISH_API_MAP.md`](HINGLISH_API_MAP.md).
