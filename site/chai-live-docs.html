@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>chai-docs-app</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 24px;
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .badge {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ff9f6e;
+      background: rgba(255, 107, 53, 0.14);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 107, 53, 0.35);
+    }
+    #app {
+      min-width: 280px;
+      padding: 28px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+    }
+    #console {
+      width: min(640px, 100%);
+      padding: 16px;
+      border-radius: 12px;
+      background: #020617;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      color: #a7f3d0;
+      white-space: pre-wrap;
+      min-height: 48px;
+    }
+  </style>
+</head>
+<body>
+  <div class="badge">Built with Chai (.chai) — Hinglish Language</div>
+  <div id="app"></div>
+  <pre id="console"></pre>
+  <script>
+    const __consoleEl = document.getElementById('console');
+    const __logs = [];
+    globalThis.__boliPrint = (line) => {
+      __logs.push(line);
+      __consoleEl.textContent = __logs.join('\n');
+      console.log(line);
+    };
+    // Chai Runtime v0.1
+function likho(...args) {
+  if (typeof globalThis.__boliPrint === 'function') {
+    globalThis.__boliPrint(args.map(a => typeof a === 'object' && a !== null ? JSON.stringify(a) : String(a)).join(' '));
+  } else {
+    console.log(...args);
+  }
+}
+function __boliRange(start, end, inclusive) {
+  const out = [];
+  for (let i = start; inclusive ? i <= end : i < end; i++) out.push(i);
+  return out;
+}
+const __boliUI = {
+  __rerun: null,
+  __container: null,
+  setRerun(fn) { this.__rerun = fn; },
+  triggerRerun() { if (this.__rerun) this.__rerun(); },
+  root(el) { this.__container = el; return document.createDocumentFragment(); },
+  append(node) { if (this.__container && node) this.__container.appendChild(node); },
+  uparNeeche(children) {
+    const d = document.createElement('div');
+    d.style.display = 'flex'; d.style.flexDirection = 'column'; d.style.gap = '12px'; d.style.alignItems = 'center';
+    children.filter(Boolean).forEach(c => d.appendChild(c));
+    return d;
+  },
+  aajuBaju(children) {
+    const d = document.createElement('div');
+    d.style.display = 'flex'; d.style.flexDirection = 'row'; d.style.gap = '12px'; d.style.alignItems = 'center';
+    children.filter(Boolean).forEach(c => d.appendChild(c));
+    return d;
+  },
+  dabba(children) {
+    const d = document.createElement('div');
+    d.style.padding = '16px'; d.style.borderRadius = '12px'; d.style.background = 'rgba(255,255,255,0.06)';
+    children.filter(Boolean).forEach(c => d.appendChild(c));
+    return d;
+  },
+  text(content) {
+    const p = document.createElement('p');
+    p.textContent = String(content);
+    p.style.margin = '0'; p.style.fontSize = '18px';
+    return p;
+  },
+  button(label, onClick) {
+    const b = document.createElement('button');
+    b.textContent = String(label);
+    b.style.padding = '10px 20px'; b.style.borderRadius = '10px'; b.style.border = 'none';
+    b.style.background = '#ff6b35'; b.style.color = '#fff'; b.style.fontWeight = '600'; b.style.cursor = 'pointer';
+    b.addEventListener('click', onClick);
+    return b;
+  }
+};
+
+function ChaiLiveDocs(__mountEl) {
+  let page = 1;
+  function __render() {
+    const __root = __boliUI.root(__mountEl);
+    __boliUI.append(__boliUI.uparNeeche([__boliUI.text("Chai (.chai) — Interactive Live Docs"), __boliUI.text("This entire page was compiled from site/chai-docs-app.chai!"), __boliUI.aajuBaju([__boliUI.button("1. Variables", () => { page = 1; __boliUI.triggerRerun(); }), __boliUI.button("2. ARC & Safety", () => { page = 2; __boliUI.triggerRerun(); }), __boliUI.button("3. ChaiUI", () => { page = 3; __boliUI.triggerRerun(); }), __boliUI.button("4. Backend", () => { page = 4; __boliUI.triggerRerun(); })]), (() => { switch (page) {
+      case 1: {
+        uparNeeche(() => {
+          text("pakka naam = \"Shubhransh\"  (constant)");
+          text("badlo cups = 2  (mutable)");
+          text("badlo nick: Text? = khali  (optional)");
+        });
+        break;
+      }
+      case 2: {
+        uparNeeche(() => {
+          text("kamzor badlo owner: Person? = khali  (ARC weak)");
+          text("aakhir { likho(\"Counter saaf!\") }  (defer cleanup)");
+          text("pakkaDekh cups > 0 warna { wapas }  (guard)");
+        });
+        break;
+      }
+      case 3: {
+        uparNeeche(() => {
+          text("ChaiUparNeeche / ChaiAajuBaju / ChaiCard");
+          text("ChaiPublisher: suno() + bhejo() (Pub/Sub)");
+          text("rakhoData() + laoData() (Local Storage)");
+        });
+        break;
+      }
+      default: {
+        uparNeeche(() => {
+          text("server(3000) { rasta GET \"/ask\"(req) { ... } }");
+          text("Use Anthropic, OpenAI, OpenRouter, Gemini, or local models!");
+        });
+      }
+    } })()]));
+    return __root;
+  }
+  const __rerun = () => { if (__mountEl) { __mountEl.innerHTML = ''; __mountEl.appendChild(__render()); } };
+  __boliUI.setRerun(__rerun);
+  if (__mountEl) __rerun();
+  return { render: __render };
+}
+    ChaiLiveDocs(document.getElementById('app'));
+    if (__logs.length === 0) __consoleEl.style.display = 'none';
+    
+  </script>
+</body>
+</html>

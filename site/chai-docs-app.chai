@@ -1,0 +1,49 @@
+// Chai Live Docs App — Written 100% in Chai (.chai)!
+// Compiled directly into site/chai-live-docs.html by Chai's own compiler:
+//   node src/cli.js build site/chai-docs-app.chai -t html -o site/chai-live-docs.html
+
+parda ChaiLiveDocs {
+    badlo page: Int = 1
+
+    dikhao {
+        uparNeeche {
+            text("Chai (.chai) — Interactive Live Docs")
+            text("This entire page was compiled from site/chai-docs-app.chai!")
+            aajuBaju {
+                button("1. Variables") { page = 1 }
+                button("2. ARC & Safety") { page = 2 }
+                button("3. ChaiUI") { page = 3 }
+                button("4. Backend") { page = 4 }
+            }
+            dekh page {
+                jab 1 {
+                    uparNeeche {
+                        text("pakka naam = \"Shubhransh\"  (constant)")
+                        text("badlo cups = 2  (mutable)")
+                        text("badlo nick: Text? = khali  (optional)")
+                    }
+                }
+                jab 2 {
+                    uparNeeche {
+                        text("kamzor badlo owner: Person? = khali  (ARC weak)")
+                        text("aakhir { likho(\"Counter saaf!\") }  (defer cleanup)")
+                        text("pakkaDekh cups > 0 warna { wapas }  (guard)")
+                    }
+                }
+                jab 3 {
+                    uparNeeche {
+                        text("ChaiUparNeeche / ChaiAajuBaju / ChaiCard")
+                        text("ChaiPublisher: suno() + bhejo() (Pub/Sub)")
+                        text("rakhoData() + laoData() (Local Storage)")
+                    }
+                }
+                baaki {
+                    uparNeeche {
+                        text("server(3000) { rasta GET \"/ask\"(req) { ... } }")
+                        text("Use Anthropic, OpenAI, OpenRouter, Gemini, or local models!")
+                    }
+                }
+            }
+        }
+    }
+}
