@@ -1,0 +1,22 @@
+// Data models & business logic written in Chai (.chai)
+// Edit this file and run ./build.sh to regenerate the Android app!
+
+chunaav ChaiFlavour {
+    jab masala
+    jab adrak
+    jab cutting
+    jab elaichi
+}
+
+model ChaiOrder {
+    pakka flavour: Text
+    badlo cups: Int
+
+    kaam totalBill() -> Int {
+        wapas khud.cups * 20
+    }
+
+    kaam summary() -> Text {
+        wapas "\(khud.cups) cup \(khud.flavour) chai = Rs. \(khud.totalBill())"
+    }
+}

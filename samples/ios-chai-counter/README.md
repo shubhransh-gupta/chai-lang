@@ -1,8 +1,19 @@
-# ChaiCounter (iOS / SwiftUI Sample)
+# Chai Counter — iOS Sample App (`.chai`-first) ☕
 
-Generated directly from Chai (`.chai`).
+This entire sample app is written in **Chai (`.chai`)** — there are no hand-written Swift files here.
 
-## Run in Xcode
-1. Open `Package.swift` in Xcode (File → Open).
-2. Select an iOS Simulator or Mac destination.
-3. Press **Cmd + R** to run!
+```text
+samples/ios-chai-counter/
+├── chai.config.json        # Project config
+├── app/
+│   ├── Models.chai         # Data models & enums in .chai
+│   └── ChaiCounter.chai    # Declarative UI screen in .chai
+└── build.sh                # Translates .chai → Xcode/SwiftUI app in build/
+```
+
+## Build & Run
+```bash
+chmod +x build.sh
+./build.sh
+open build/Package.swift   # Press Cmd + R in Xcode
+```

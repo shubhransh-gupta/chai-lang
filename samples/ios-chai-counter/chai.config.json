@@ -1,0 +1,7 @@
+{
+  "name": "ChaiCounterIOS",
+  "platform": "ios",
+  "entry": "app/ChaiCounter.chai",
+  "models": "app/Models.chai",
+  "output": "build"
+}

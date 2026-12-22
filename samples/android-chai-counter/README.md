@@ -1,8 +1,19 @@
-# ChaiCounter (Android / Jetpack Compose Sample)
+# Chai Counter — Android Sample App (`.chai`-first) ☕
 
-Generated directly from Chai (`.chai`).
+This entire sample app is written in **Chai (`.chai`)** — there are no hand-written Kotlin files here.
 
-## Run in Android Studio
-1. Open this folder in Android Studio.
-2. Let Gradle sync.
-3. Click **Run** on an emulator or physical Android device!
+```text
+samples/android-chai-counter/
+├── chai.config.json        # Project config
+├── app/
+│   ├── Models.chai         # Data models & enums in .chai
+│   └── ChaiCounter.chai    # Declarative UI screen in .chai
+└── build.sh                # Translates .chai → Android Gradle/Compose app in build/
+```
+
+## Build & Run
+```bash
+chmod +x build.sh
+./build.sh
+# Then open ./build in Android Studio and click Run!
+```

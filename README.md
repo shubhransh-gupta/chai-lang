@@ -1,43 +1,62 @@
-# Chai
+<p align="center">
+  <img src="assets/chai-banner.svg" alt="Chai (.chai) — Warm Steaming Banner" width="100%" />
+</p>
 
-A compiled, everyday Hinglish programming language with a native **Rust compiler** (`chai-rs/`) targeting native machine code, **iOS (SwiftUI)**, **Android (Jetpack Compose)**, and **Web**.
+<p align="center">
+  <a href="https://shubhransh-gupta.github.io/chai-lang/"><img src="https://img.shields.io/badge/Website-Live_Site-e07b39?style=flat-square" alt="Website" /></a>
+  <a href="https://shubhransh-gupta.github.io/chai-lang/docs.html"><img src="https://img.shields.io/badge/Docs-Full_Guide-d4a359?style=flat-square" alt="Full Documentation" /></a>
+  <a href="chai-rs/"><img src="https://img.shields.io/badge/Compiler-Rust-1e1510?style=flat-square" alt="Rust Compiler" /></a>
+  <a href="https://github.com/shubhransh-gupta/chai-lang/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/shubhransh-gupta/chai-lang/ci.yml?style=flat-square&label=CI" alt="CI" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-22c55e?style=flat-square" alt="MIT License" /></a>
+</p>
 
-[![Website](https://img.shields.io/badge/Website-chai--lang-222?style=flat-square)](https://shubhransh-gupta.github.io/chai-lang/)
-[![Docs](https://img.shields.io/badge/Docs-Read_Online-222?style=flat-square)](https://shubhransh-gupta.github.io/chai-lang/docs.html)
-[![Rust](https://img.shields.io/badge/Compiler-Rust-222?style=flat-square)](chai-rs/)
-[![CI](https://img.shields.io/github/actions/workflow/status/shubhransh-gupta/chai-lang/ci.yml?style=flat-square&label=CI)](https://github.com/shubhransh-gupta/chai-lang/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-222?style=flat-square)](LICENSE)
+<p align="center">
+  ☕ <strong>Ek garma-garam, compiled, everyday Hinglish programming language.</strong><br/>
+  Write clean <code>.chai</code> files once — Chai's native Rust compiler builds them into <strong>native binaries</strong>, <strong>iOS (Xcode / SwiftUI)</strong>, <strong>Android (Gradle / Jetpack Compose)</strong>, and <strong>Web apps</strong>.
+</p>
+
+<p align="center">
+  <a href="https://shubhransh-gupta.github.io/chai-lang/">Website</a> &nbsp;·&nbsp;
+  <a href="https://shubhransh-gupta.github.io/chai-lang/docs.html">Full Docs</a> &nbsp;·&nbsp;
+  <a href="samples/">.chai Sample Apps</a> &nbsp;·&nbsp;
+  <a href="specs/">Agent .md Specs</a> &nbsp;·&nbsp;
+  <a href="docs/daily/INDEX.md">Daily Chai Journal</a>
+</p>
 
 ---
 
-## Architecture
+## ☕ How Chai Works
 
 ```text
-.chai source
-   │
-   ▼
-chai-rs (Rust: Lexer → Parser → AST)
-   │
-   ├── Native binary (ARC, Dispatch/GCD, async/await, defer, guard)
-   ├── iOS           (Swift / SwiftUI Xcode project)
-   ├── Android       (Kotlin / Jetpack Compose Gradle project)
-   └── Web / Backend (HTML/JS & Node HTTP with LLM helper)
+  Your App (written in .chai files)
+              │
+              ▼
+  Chai Compiler (chai-rs — written in Rust)
+              │
+   ┌──────────┼──────────┬──────────┐
+   ▼          ▼          ▼          ▼
+ Native     iOS        Android     Web / LLM
+ Binary   (Xcode)     (Gradle)      Backend
 ```
 
----
-
-## Core Language Features
-
-- **Everyday Hinglish syntax:** `pakka`, `badlo`, `kaam`, `wapas`, `agar`, `warna`, `dekh`, `jab`, `baaki`, `har .. mein`, `likho`.
-- **Memory & safety:** Automatic Reference Counting (`kamzor` weak, `binaMalik` unowned), scoped cleanup (`aakhir` / defer), early-exit guards (`pakkaDekh`), optionals (`Text?`, `khali`, `??`, `?.`).
-- **Concurrency:** `saath kaam` (`async`) and `intezar` (`await`), Dispatch/GCD support on native targets.
-- **Declarative UI:** Write a `parda` screen once, generate SwiftUI, Jetpack Compose, or HTML.
-- **Agent-friendly specs:** Classify features in Markdown (`.md`) files under [`specs/`](specs/) and generate `.chai` + platform targets with `chai agent`.
-- **LLM-friendly backend:** Built-in `puchho(prompt)` async helper inside `server` blocks ([`examples/llm-server.chai`](examples/llm-server.chai)).
+You **write `.chai` source files** — never Swift or Kotlin by hand. The compiler automatically translates your `.chai` app into the native project for whichever platform you pick.
 
 ---
 
-## Quick Example
+## 🔥 Language Highlights
+
+- **☕ Everyday Hinglish syntax** — Natural words like `pakka`, `badlo`, `kaam`, `agar`, `warna`, `wapas`, `likho`.
+- **⚡ Native Rust compiler (`chai-rs/`)** — Zero external crates, tiny **444 KB** release binary.
+- **🧹 ARC & clean memory** — `kamzor` (weak), `binaMalik` (unowned), and `aakhir` (defer cleanup).
+- **🧵 Concurrency & GCD** — `saath kaam` (`async`) and `intezar` (`await`) with Dispatch/GCD support.
+- **🛡️ Optionals & safety** — `Text?`, `khali`, `??`, `?.`, and `pakkaDekh` early-exit checks.
+- **📱 Declarative cross-platform UI** — `parda` & `dikhao` compile directly to iOS, Android, and Web UI.
+- **🤖 Agent-friendly `.md` specs** — Describe a feature in Markdown (`specs/`) and run `chai agent` to generate `.chai` + platform builds.
+- **🫖 LLM-ready backend** — Built-in `puchho(prompt)` async helper inside `server` blocks.
+
+---
+
+## 🫖 Quick Taste of `.chai`
 
 ```chai
 pakka naam: Text = "Shubhransh"
@@ -45,13 +64,13 @@ badlo cups: Int = 2
 
 kaam serveChai(cups: Int) {
     aakhir {
-        likho("Counter saaf ho gaya!")
+        likho("Counter saaf ho gaya! ☕")
     }
     pakkaDekh cups > 0 warna {
-        likho("Kam se kam 1 cup order karo!")
+        likho("Kam se kam 1 cup order karo bhai!")
         wapas
     }
-    likho("\(naam): \(cups) Masala Chai ready hai!")
+    likho("\(naam) ke liye \(cups) Masala Chai ready hai!")
 }
 
 parda ChaiCounter {
@@ -70,63 +89,39 @@ parda ChaiCounter {
 
 ---
 
-## Build the Native Rust Compiler (`chai-rs`)
+## 📱 `.chai`-First Sample Apps (iOS & Android)
 
-Zero external crate dependencies — pure Rust `std`, fast compile, tiny release binary:
+Every sample project is written **100% in `.chai` files** — run `./build.sh` inside the folder and the Chai compiler generates the full Xcode (iOS) or Gradle (Android) project automatically!
+
+| Sample Project | Source `.chai` Files | How to Build |
+| --- | --- | --- |
+| **iOS App** ([`samples/ios-chai-counter/`](samples/ios-chai-counter/)) | `app/Models.chai`, `app/ChaiCounter.chai` | `cd samples/ios-chai-counter && ./build.sh` → generates Xcode SwiftUI app in `build/` |
+| **Android App** ([`samples/android-chai-counter/`](samples/android-chai-counter/)) | `app/Models.chai`, `app/ChaiCounter.chai` | `cd samples/android-chai-counter && ./build.sh` → generates Android Gradle Compose app in `build/` |
+
+---
+
+## 🚀 Getting Started
 
 ```bash
+# Build the native Rust compiler
 cd chai-rs
 cargo test
 cargo build --release
 
-# Run commands using the compiled binary
+# Check & compile a .chai file to a native binary
 ./target/release/chai check   ../examples/hello.chai
 ./target/release/chai compile ../examples/concurrency.chai -o ../dist/concurrency
-./target/release/chai build   ../examples/chai-counter.chai -t swift  -o ../dist/ChaiCounter.swift
-./target/release/chai build   ../examples/chai-counter.chai -t kotlin -o ../dist/ChaiCounter.kt
-./target/release/chai init ios     ../my-ios-app     ../examples/chai-counter.chai
-./target/release/chai init android ../my-android-app ../examples/chai-counter.chai
+
+# Or build straight from any .chai-first sample app
+cd ../samples/ios-chai-counter && ./build.sh
 ```
+
+> Want to run `.chai` files instantly without Rust installed? The zero-dependency Node CLI also works:
+> `node src/cli.js run examples/hello.chai`
 
 ---
 
-## Download & Run Demo Mobile Projects
-
-Both sample projects are pre-generated from [`examples/chai-counter.chai`](examples/chai-counter.chai) and committed in this repo:
-
-| Platform | Sample Folder | How to Run |
-| --- | --- | --- |
-| **iOS (Xcode / SwiftUI)** | [`samples/ios-chai-counter/`](samples/ios-chai-counter/) | Open `Package.swift` in Xcode, pick a simulator/device, press **Cmd + R**. |
-| **Android (Gradle / Jetpack Compose)** | [`samples/android-chai-counter/`](samples/android-chai-counter/) | Open the folder in Android Studio, let Gradle sync, click **Run**. |
-
----
-
-## LLM-Friendly Server Programming
-
-Build an AI-powered HTTP endpoint in a few lines with the built-in `puchho(prompt)` helper ([`examples/llm-server.chai`](examples/llm-server.chai)):
-
-```chai
-server(3000) {
-    rasta GET "/ask"(req) {
-        pakka sawal = req.query.q ?? "Ek line mein Chai ki tareef karo"
-        pakka jawab = intezar puchho(sawal)
-        wapas ["sawal": sawal, "jawab": jawab]
-    }
-}
-```
-
----
-
-## Plugins
-
-```mermaid
-flowchart LR
-    A["Write .chai or .md spec"] --> B{"Choose Plugin"}
-    B -->|Local Editor| C["VS Code Extension (vscode-chai/)"]
-    B -->|CI / Automation| D["GitHub Action (action.yml)"]
-    C --> E["Syntax Highlighting + Snippets"]
-    D --> F["Auto-compile & Agent PRs"]
-```
+## 🔌 Plugins (VS Code & GitHub Action)
 
 ### VS Code Extension (`vscode-chai/`)
 ```bash
@@ -135,8 +130,7 @@ cd vscode-chai && vsce package
 code --install-extension chai-lang-0.1.0.vsix
 
 # Publish live to VS Code Marketplace (requires publisher PAT)
-vsce login chai-lang
-vsce publish
+vsce login chai-lang && vsce publish
 ```
 
 ### GitHub Action (`action.yml`)
@@ -151,13 +145,13 @@ vsce publish
 
 ---
 
-## Documentation
+## 📚 Documentation & Daily Brew
 
-- [Online Docs (Website)](https://shubhransh-gupta.github.io/chai-lang/docs.html)
-- [Language Guide (Cheat Sheet)](docs/LANGUAGE_GUIDE.md)
-- [Daily Chai Journal (Helios + Gemini)](docs/daily/INDEX.md)
+- **[Full Website Documentation](https://shubhransh-gupta.github.io/chai-lang/docs.html)** — Simple English, wider layout, visual diagrams, complete examples
+- **[Language Cheat Sheet](docs/LANGUAGE_GUIDE.md)** — Keyword reference table
+- **[Daily Chai Journal](docs/daily/INDEX.md)** — Brewed daily via Helios & Gemini AI
 
-## Credits & Co-Authors
+## ☕ Credits
 
 Created by **Shubhransh Gupta** (`@shubhransh-gupta`) with foundational concept credit to **Sayana Chand.K** (`@schand-k`).
 

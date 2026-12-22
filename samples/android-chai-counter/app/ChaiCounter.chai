@@ -1,0 +1,22 @@
+// Declarative UI Screen written in Chai (.chai)
+// Run ./build.sh to translate this into a runnable Android Studio / Jetpack Compose app in build/!
+
+parda ChaiCounter {
+    badlo cups: Int = 0
+    pakka pricePerCup: Int = 20
+
+    dikhao {
+        uparNeeche {
+            text("Chai Counter")
+            text("Cups: \(cups)  •  Bill: Rs. \(cups * pricePerCup)")
+            aajuBaju {
+                button("Ek aur Chai!") {
+                    cups = cups + 1
+                }
+                button("Reset") {
+                    cups = 0
+                }
+            }
+        }
+    }
+}
