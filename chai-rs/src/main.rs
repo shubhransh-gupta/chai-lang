@@ -1,9 +1,11 @@
 mod ast;
 mod cache;
 mod codegen;
+mod ir;
 mod lexer;
 mod parser;
 mod tokens;
+mod typecheck;
 
 use std::env;
 use std::fs;
@@ -15,7 +17,8 @@ fn print_help() {
         "Chai v0.2.0 (Native Rust Compiler)
 
 Usage:
-  chai check <file.chai>                         Syntax-check a Chai file
+  chai check <file.chai>                         Syntax & static type-check a Chai file
+  chai ir <file.chai>                            Emit optimized Chai IR + optimizer stats
   chai build <file.chai> -t <swift|kotlin|ast>   Transpile to target language
   chai compile <file.chai> [-o <binary>]         Compile to native machine-code binary
   chai init <ios|android> <dir> [file.chai]      Scaffold runnable Xcode or Android Gradle project
@@ -174,8 +177,24 @@ fn main() {
                 eprintln!("Usage: chai check <file.chai>");
                 process::exit(1);
             });
-            read_chai(file);
-            println!("Sahi hai! No syntax errors in {file}");
+            let (_, program) = read_chai(file);
+            let mut tc = typecheck::TypeChecker::new();
+            if let Err(errs) = tc.check_program(&program) {
+                for e in errs {
+                    eprintln!("TypeError: {e}");
+                }
+                process::exit(1);
+            }
+            println!("Sahi hai! Syntax & types clean in {file}");
+        }
+        "ir" => {
+            let file = args.get(2).unwrap_or_else(|| {
+                eprintln!("Usage: chai ir <file.chai>");
+                process::exit(1);
+            });
+            let (_, program) = read_chai(file);
+            let module = ir::lower_and_optimize(&program);
+            print!("{}", ir::format_ir(&module));
         }
         "compile" => {
             let file = args.get(2).unwrap_or_else(|| {
@@ -293,5 +312,40 @@ parda ChaiCounter {
         assert!(kt.contains("fun ChaiCounter()"));
         assert!(kt.contains("Column {"));
         assert!(kt.contains("Button(onClick ="));
+    }
+
+    #[test]
+    fn typechecker_rejects_pakka_reassignment() {
+        let src = r#"
+pakka x: Int = 10
+x = 20
+"#;
+        let tokens = lexer::tokenize(src).unwrap();
+        let ast = parser::parse(&tokens).unwrap();
+        let mut tc = typecheck::TypeChecker::new();
+        let err = tc.check_program(&ast).unwrap_err();
+        assert!(err[0].message.contains("immutable 'pakka'"));
+    }
+
+    #[test]
+    fn ir_folds_constants_and_eliminates_dead_code() {
+        let src = r#"
+pakka total: Int = 20 * 3 + 5
+wapas total
+pakka unreachable: Int = 999
+"#;
+        let tokens = lexer::tokenize(src).unwrap();
+        let ast = parser::parse(&tokens).unwrap();
+        let module = ir::lower_and_optimize(&ast);
+        assert!(module.stats.constants_folded >= 2);
+        assert_eq!(module.stats.dead_instrs_removed, 1);
+        assert!(matches!(
+            &module.instrs[0],
+            ir::IrInstr::ConstLet {
+                name,
+                value: ir::IrConst::Int(65),
+                alloc: ir::IrAlloc::Stack
+            } if name == "total"
+        ));
     }
 }
