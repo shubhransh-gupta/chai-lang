@@ -39,7 +39,7 @@ jobs:
           fi
           DATE=$(date -u +%Y-%m-%d)
           git commit -m "docs(chai): brew daily journal for ${DATE}"
-          git push origin main
+          git push origin release
 
   helios-daily-pr:
     name: Helios Daily Tech Digest PR
@@ -49,7 +49,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: release
           fetch-depth: 0
 
       - name: Run Helios Daily PR Action
@@ -57,7 +57,7 @@ jobs:
         with:
           topics: "swift,kotlin,compiler,programming-languages"
           max_items: "5"
-          base_branch: "main"
+          base_branch: "release"
           auto_merge: "true"
           merge_method: "squash"
           github_token: ${{ secrets.GITHUB_TOKEN }}

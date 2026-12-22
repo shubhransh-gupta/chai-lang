@@ -154,6 +154,14 @@ test('api-server.chai parses and compiles to Node HTTP server', () => {
   assert.match(js, /\/chai/);
 });
 
+test('llm-server.chai compiles with built-in puchho() LLM helper', () => {
+  const llmSrc = fs.readFileSync(path.resolve('examples/llm-server.chai'), 'utf8');
+  const js = compile(llmSrc, 'backend');
+  assert.match(js, /async function puchho\(prompt\)/);
+  assert.match(js, /await puchho\(sawal\)/);
+  assert.match(js, /\/ask/);
+});
+
 test('agent .md spec plugin generates valid .chai and platform outputs', () => {
   const outDir = path.resolve('/tmp/chai_agent_test');
   fs.rmSync(outDir, { recursive: true, force: true });
