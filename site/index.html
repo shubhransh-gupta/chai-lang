@@ -247,6 +247,14 @@
     }
     .chai-copy-btn:hover { border-color: var(--chai); color: var(--chai); }
 
+    /* Chai Hinglish Syntax Highlighting */
+    .ck { color: #e07b39; font-weight: 500; }
+    .ct { color: #d4a359; }
+    .cs { color: #9bc19a; }
+    .cc { color: #7a6857; font-style: italic; }
+    .cn { color: #e5c07b; }
+    .cf { color: #8ab4f8; }
+
     /* Composition Layouts */
     .chai-split { display: grid; grid-template-columns: 240px 1fr; gap: 28px; align-items: start; width: 100%; }
     @media (max-width: 820px) { .chai-split { grid-template-columns: 1fr; } }
@@ -539,6 +547,36 @@ function ChaiMarketingHome(__mountEl) {
   return { render: __render };
 }
     ChaiMarketingHome(document.getElementById('app'));
+    // Lightweight Chai Hinglish syntax highlighter for all .chai-pre code blocks
+    const __chaiEsc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const __chaiTokenRe = /(\/\/.*$)|("(?:\\.|[^"\\])*")|\b(pakka|badlo|kaam|saath|intezar|wapas|agar|warna|har|mein|jabtak|roko|aage|dekh|jab|baaki|sahi|galat|khali|aur|ya|nahi|kamzor|binaMalik|aakhir|pakkaDekh|model|class|chunaav|niyam|khud|shuru|koshish|pakdo|pheko|parda|dikhao|server|rasta|import|struct|func|var|let|return|if|else|fun)\b|\b(Int|Ginti|Text|Shabd|Bool|HaNa|Double|Float|Void|Any|String|Boolean|View|Some|SwiftUI|Composable)\b|\b(likho|uparNeeche|aajuBaju|dabba|text|button|container|navbar|hero|badge|title|subtitle|heading|section|grid|card|link|footer|codeWindow|tabRow|tabButton|codeBlock|puchho|niyamCheck|surakshitAdapter|urjaChalaao|drishyaBanao|println|print|VStack|HStack|Text|Button|Column|Row)\b|\b(\d+(?:\.\d+)?)\b/gm;
+    const __chaiHighlight = (code) => {
+      let out = '', last = 0, m;
+      __chaiTokenRe.lastIndex = 0;
+      while ((m = __chaiTokenRe.exec(code)) !== null) {
+        out += __chaiEsc(code.slice(last, m.index));
+        if (m[1]) out += '<span class="cc">' + __chaiEsc(m[1]) + '</span>';
+        else if (m[2]) out += '<span class="cs">' + __chaiEsc(m[2]) + '</span>';
+        else if (m[3]) out += '<span class="ck">' + __chaiEsc(m[3]) + '</span>';
+        else if (m[4]) out += '<span class="ct">' + __chaiEsc(m[4]) + '</span>';
+        else if (m[5]) out += '<span class="cf">' + __chaiEsc(m[5]) + '</span>';
+        else if (m[6]) out += '<span class="cn">' + __chaiEsc(m[6]) + '</span>';
+        last = __chaiTokenRe.lastIndex;
+      }
+      return out + __chaiEsc(code.slice(last));
+    };
+    const __applyChaiHighlight = () => {
+      document.querySelectorAll('.chai-pre').forEach((el) => {
+        const raw = el.textContent || '';
+        if (el.dataset.chaiHighlighted === raw) return;
+        el.innerHTML = __chaiHighlight(raw);
+        el.dataset.chaiHighlighted = raw;
+      });
+    };
+    __applyChaiHighlight();
+    if (typeof MutationObserver !== 'undefined') {
+      new MutationObserver(() => __applyChaiHighlight()).observe(document.getElementById('app'), { childList: true, subtree: true, characterData: true });
+    }
     if (__logs.length === 0) __consoleEl.style.display = 'none';
     
   </script>

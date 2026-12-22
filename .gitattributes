@@ -1,0 +1,4 @@
+# Syntax highlighting on GitHub for .chai source files.
+# Swift shares Chai's exact let/var/func/struct/optional/interpolation structure.
+# (Ready to switch to native `chai` once accepted into github-linguist/linguist.)
+*.chai linguist-language=Swift
