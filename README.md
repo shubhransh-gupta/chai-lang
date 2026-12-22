@@ -46,10 +46,10 @@ All release assets live on **[Releases → v0.5.0](https://github.com/shubhransh
 - **🦀 Zero-dependency Rust stack** — Three native crates: `chai-rs` (compiler), `chaiserver-rs` (HTTP/JSON-RPC 2.0 server), and `chai-wasm` (WebAssembly signal engine).
 - **💬 Friendly Hinglish diagnostics** — Reassigning a `pakka` constant tells you: *"Arre! immutable 'pakka' constant 'x' ko dobara assign nahi kar sakte — Kya aap 'badlo x' likhna chahte the?"*
 - **🧠 Pure-Rust LSP (`chai lsp`)** — Built-in stdio JSON-RPC 2.0 Language Server with live diagnostics and Hinglish keyword completion.
-- **📦 Lightweight package manager (`chai pkg`)** — Initialize `chai.toml` manifests and inspect dependencies with zero external tooling.
-- **🌐 Try without installing** — Interactive **[Browser Playground](https://shubhransh-gupta.github.io/chai-lang/playground.html)** with live **Run / Swift / Kotlin / AST** tabs.
+- **📦 Lightweight package manager (`chai pkg`)** — `init`, `list`, `add`, and `install` with `chai.toml` + deterministic `chai.lock`.
+- **🌐 Try without installing** — Interactive **[Browser Playground](https://shubhransh-gupta.github.io/chai-lang/playground.html)** with live **`.md Spec`**, **Run / Swift / Kotlin / AST** tabs.
 - **🧹 ARC, Concurrency & Safety** — `kamzor` (weak), `binaMalik` (unowned), `aakhir` (defer), `saath kaam` / `intezar` (async/await), optionals (`Text?`, `khali`, `??`, `pakkaDekh`).
-- **📄 Compile-time `.md` specs** — Turn Markdown specs into `.chai`, Swift, Kotlin, or IR via `chai md` (zero AI cost) or `chai agent` with Anthropic, OpenAI, OpenRouter, Gemini, or local/offline models.
+- **📄 Full-stack compile-time `.md` specs** — Compile `model`, `ui`, `api`, `rpc`, `test`, `## Rules`, and `## Invariants` straight into `.chai`, Swift, Kotlin, IR, or SQLite DDL (`chai schema`) at **zero AI cost**, or pair with `chai agent` across Anthropic, OpenAI, OpenRouter, Gemini, and local/offline models.
 
 ### Measured Benchmarks (Apple Silicon)
 
@@ -100,13 +100,16 @@ parda ChaiCounter {
 
 ```bash
 chai check <file.chai>                         # Syntax & Hinglish type diagnostics
+chai run <file.chai>                           # Compile (cached) & run natively
+chai test <file.chai|spec.md>                  # Check .chai or compile/check .md test spec
 chai ir <file.chai>                            # Optimized Chai IR + stats
-chai md <spec.md> [-t chai|swift|kotlin|ir]    # Compile Markdown specs directly
+chai md <spec.md|dir> [-t swift|kotlin|ir] [-o out_dir]  # Full-stack .md compiler
+chai schema <spec.md>                          # Generate SQLite DDL from a .md spec
 chai build <file.chai> -t <swift|kotlin|ast>   # Transpile to target platform
 chai compile <file.chai> [-o <binary>]         # Native machine-code binary (cached)
 chai init <ios|android> <dir> [file.chai]      # Scaffold Xcode or Android Gradle project
 chai lsp                                       # Start stdio JSON-RPC 2.0 Language Server
-chai pkg init|list [name]                      # Manage chai.toml manifest
+chai pkg <init|list|add|install> [args...]     # Manage chai.toml & chai.lock
 ```
 
 ---

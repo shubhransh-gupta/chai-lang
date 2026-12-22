@@ -1,68 +1,135 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="100%" height="280">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="100%" height="300">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#140e0a"/>
-      <stop offset="60%" stop-color="#1e1510"/>
-      <stop offset="100%" stop-color="#140e0a"/>
+      <stop offset="0%" stop-color="#120c08"/>
+      <stop offset="50%" stop-color="#1f150f"/>
+      <stop offset="100%" stop-color="#120c08"/>
     </linearGradient>
-    <radialGradient id="warmGlow" cx="50%" cy="62%" r="48%">
-      <stop offset="0%" stop-color="#e07b39" stop-opacity="0.22"/>
-      <stop offset="60%" stop-color="#d4a359" stop-opacity="0.06"/>
-      <stop offset="100%" stop-color="#140e0a" stop-opacity="0"/>
+
+    <radialGradient id="warmGlow" cx="50%" cy="68%" r="44%">
+      <stop offset="0%" stop-color="#e07b39" stop-opacity="0.30"/>
+      <stop offset="50%" stop-color="#d4a359" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#120c08" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="steam" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" stop-color="#fff4e6" stop-opacity="0.26"/>
-      <stop offset="55%" stop-color="#e07b39" stop-opacity="0.12"/>
+
+    <!-- Translucent cup glass/ceramic gradients -->
+    <linearGradient id="cupBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff4e6" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#d4a359" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#e07b39" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="cupRim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fff4e6" stop-opacity="0.12"/>
+      <stop offset="50%" stop-color="#fff4e6" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#fff4e6" stop-opacity="0.12"/>
+    </linearGradient>
+    <radialGradient id="chaiLiquid" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#e88a46" stop-opacity="0.40"/>
+      <stop offset="70%" stop-color="#b65a24" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#6e3212" stop-opacity="0.12"/>
+    </radialGradient>
+    <linearGradient id="saucerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fff4e6" stop-opacity="0.03"/>
+      <stop offset="50%" stop-color="#fff4e6" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#fff4e6" stop-opacity="0.03"/>
+    </linearGradient>
+
+    <!-- Soft diffused steam plume gradient + blur filter -->
+    <linearGradient id="steamGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#fff4e6" stop-opacity="0.42"/>
+      <stop offset="45%" stop-color="#f2cba5" stop-opacity="0.18"/>
       <stop offset="100%" stop-color="#e07b39" stop-opacity="0"/>
     </linearGradient>
+    <filter id="steamBlur" x="-60%" y="-40%" width="220%" height="180%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5"/>
+    </filter>
+
     <style>
-      .s1 { animation: drift1 6.5s ease-in-out infinite; }
-      .s2 { animation: drift2 7.8s ease-in-out infinite 1.2s; }
-      .s3 { animation: drift3 7.0s ease-in-out infinite 2.4s; }
-      .s4 { animation: drift2 8.2s ease-in-out infinite 3.1s; }
-      @keyframes drift1 {
-        0% { transform: translateY(20px) translateX(0px); opacity: 0; }
-        30% { opacity: 0.7; }
-        75% { opacity: 0.25; }
-        100% { transform: translateY(-90px) translateX(12px); opacity: 0; }
+      .wisp {
+        transform-box: fill-box;
+        transform-origin: center bottom;
       }
-      @keyframes drift2 {
-        0% { transform: translateY(24px) translateX(0px); opacity: 0; }
-        35% { opacity: 0.55; }
-        75% { opacity: 0.2; }
-        100% { transform: translateY(-100px) translateX(-14px); opacity: 0; }
+      .w1 { animation: rise1 7.5s ease-in-out infinite; }
+      .w2 { animation: rise2 9.0s ease-in-out infinite 1.8s; }
+      .w3 { animation: rise3 8.2s ease-in-out infinite 3.4s; }
+      .w4 { animation: rise2 10.2s ease-in-out infinite 0.9s; }
+      .w5 { animation: rise1 8.8s ease-in-out infinite 4.6s; }
+      @keyframes rise1 {
+        0%   { transform: translateY(18px) translateX(-4px) scale(0.72, 0.85); opacity: 0; }
+        22%  { opacity: 0.72; }
+        65%  { opacity: 0.34; }
+        100% { transform: translateY(-76px) translateX(18px) scale(1.28, 1.15); opacity: 0; }
       }
-      @keyframes drift3 {
-        0% { transform: translateY(18px) translateX(0px); opacity: 0; }
-        30% { opacity: 0.65; }
-        75% { opacity: 0.2; }
-        100% { transform: translateY(-85px) translateX(8px); opacity: 0; }
+      @keyframes rise2 {
+        0%   { transform: translateY(20px) translateX(5px) scale(0.76, 0.86); opacity: 0; }
+        28%  { opacity: 0.62; }
+        70%  { opacity: 0.28; }
+        100% { transform: translateY(-84px) translateX(-20px) scale(1.34, 1.18); opacity: 0; }
+      }
+      @keyframes rise3 {
+        0%   { transform: translateY(16px) translateX(0px) scale(0.78, 0.84); opacity: 0; }
+        25%  { opacity: 0.68; }
+        68%  { opacity: 0.30; }
+        100% { transform: translateY(-78px) translateX(10px) scale(1.24, 1.12); opacity: 0; }
       }
     </style>
   </defs>
 
-  <rect width="1200" height="280" rx="16" fill="url(#bg)"/>
-  <rect width="1200" height="280" rx="16" fill="url(#warmGlow)"/>
+  <!-- Background & warm radial light -->
+  <rect width="1200" height="300" rx="16" fill="url(#bg)"/>
+  <rect width="1200" height="300" rx="16" fill="url(#warmGlow)"/>
 
-  <!-- Subtle background steam plumes matching the marketing site -->
-  <g fill="none" stroke="url(#steam)" stroke-linecap="round">
-    <path class="s1" d="M 320 265 C 295 210, 350 175, 325 118 C 308 78, 340 48, 322 18" stroke-width="26"/>
-    <path class="s2" d="M 520 270 C 548 212, 495 170, 528 112 C 550 72, 515 44, 534 12" stroke-width="32"/>
-    <path class="s3" d="M 710 265 C 685 205, 740 165, 712 110 C 696 72, 728 45, 710 15" stroke-width="28"/>
-    <path class="s4" d="M 890 270 C 915 215, 868 175, 895 120 C 912 84, 882 55, 900 20" stroke-width="24"/>
+  <!-- Soft organic billowing steam rising directly out of the cup rim -->
+  <g filter="url(#steamBlur)">
+    <path class="wisp w1" fill="url(#steamGrad)"
+      d="M 555 182 C 534 152, 578 132, 558 96 C 542 70, 566 48, 554 22 C 578 46, 568 72, 582 98 C 600 130, 568 154, 580 182 Z"/>
+    <path class="wisp w2" fill="url(#steamGrad)"
+      d="M 594 180 C 618 148, 572 126, 598 88 C 616 62, 588 38, 604 14 C 580 38, 588 66, 572 94 C 556 124, 586 150, 572 180 Z"/>
+    <path class="wisp w3" fill="url(#steamGrad)"
+      d="M 624 182 C 646 154, 604 134, 626 98 C 642 74, 616 50, 632 24 C 652 50, 640 76, 650 100 C 664 132, 632 154, 644 182 Z"/>
+    <path class="wisp w4" fill="url(#steamGrad)"
+      d="M 576 184 C 546 150, 612 122, 586 80 C 570 54, 604 34, 590 10 C 622 36, 606 66, 618 92 C 634 128, 588 154, 604 184 Z"/>
+    <path class="wisp w5" fill="url(#steamGrad)"
+      d="M 606 182 C 638 148, 574 120, 606 78 C 622 56, 596 36, 614 14 C 642 40, 626 70, 634 94 C 648 128, 614 152, 624 182 Z"/>
+  </g>
+
+  <!-- Translucent Chai teacup & saucer sitting softly in the background -->
+  <g opacity="0.92">
+    <!-- Subtle shadow under saucer -->
+    <ellipse cx="600" cy="274" rx="116" ry="12" fill="#000000" opacity="0.34" filter="url(#softGlow)"/>
+    <!-- Saucer -->
+    <ellipse cx="600" cy="268" rx="108" ry="13" fill="url(#saucerGrad)" stroke="#fff4e6" stroke-opacity="0.16" stroke-width="1"/>
+    <!-- Cup handle -->
+    <path d="M 664 202 C 702 198, 706 244, 656 244"
+      fill="none" stroke="#fff4e6" stroke-opacity="0.18" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 664 202 C 698 200, 701 240, 657 242"
+      fill="none" stroke="#d4a359" stroke-opacity="0.12" stroke-width="2" stroke-linecap="round"/>
+    <!-- Cup body (translucent glass/ceramic) -->
+    <path d="M 526 188 C 524 236, 548 265, 600 265 C 652 265, 676 236, 674 188 Z"
+      fill="url(#cupBody)" stroke="#fff4e6" stroke-opacity="0.22" stroke-width="1.2"/>
+    <!-- Glass specular reflection on left side -->
+    <path d="M 541 200 C 540 226, 548 244, 562 252"
+      fill="none" stroke="#fff4e6" stroke-opacity="0.16" stroke-width="4" stroke-linecap="round"/>
+    <!-- Tea liquid surface inside the rim -->
+    <ellipse cx="600" cy="190" rx="68" ry="10.5" fill="url(#chaiLiquid)"/>
+    <!-- Translucent cup rim -->
+    <ellipse cx="600" cy="188" rx="74" ry="13" fill="none" stroke="url(#cupRim)" stroke-width="1.8"/>
   </g>
 
   <!-- Minimal warm border -->
-  <rect x="0.75" y="0.75" width="1198.5" height="278.5" rx="15.5" fill="none" stroke="#f4bd82" stroke-opacity="0.16" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="298.5" rx="15.5" fill="none" stroke="#f4bd82" stroke-opacity="0.16" stroke-width="1.5"/>
 
   <!-- Centered wordmark matching site/index.html -->
-  <text x="600" y="138" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="84" font-weight="400" fill="#fff4e6" letter-spacing="-1">
+  <text x="600" y="138" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="86" font-weight="400" fill="#fff4e6" letter-spacing="-1">
     Chai <tspan font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="30" fill="#e07b39">.chai</tspan>
   </text>
-  <text x="600" y="184" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="19" fill="#b8a390">
+  <text x="600" y="182" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="19" fill="#d3c0ad">
     Write code the way you actually speak — compiled in Rust for iOS, Android, Web &amp; Backend.
   </text>
-  <text x="600" y="218" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" letter-spacing="1.2" fill="#d4a359">
-    ARC  •  CONCURRENCY  •  OPTIONALS  •  DECLARATIVE UI  •  AGENT .MD SPECS
+  <text x="600" y="216" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" letter-spacing="1.2" fill="#d4a359">
+    ARC  •  CONCURRENCY  •  OPTIONALS  •  DECLARATIVE UI  •  FULL-STACK .MD SPECS
   </text>
 </svg>
