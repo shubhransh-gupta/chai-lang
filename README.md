@@ -101,13 +101,42 @@ Both sample projects are pre-generated from [`examples/chai-counter.chai`](examp
 
 ---
 
+## LLM-Friendly Server Programming
+
+Build an AI-powered HTTP endpoint in a few lines with the built-in `puchho(prompt)` helper ([`examples/llm-server.chai`](examples/llm-server.chai)):
+
+```chai
+server(3000) {
+    rasta GET "/ask"(req) {
+        pakka sawal = req.query.q ?? "Ek line mein Chai ki tareef karo"
+        pakka jawab = intezar puchho(sawal)
+        wapas ["sawal": sawal, "jawab": jawab]
+    }
+}
+```
+
+---
+
 ## Plugins
+
+```mermaid
+flowchart LR
+    A["Write .chai or .md spec"] --> B{"Choose Plugin"}
+    B -->|Local Editor| C["VS Code Extension (vscode-chai/)"]
+    B -->|CI / Automation| D["GitHub Action (action.yml)"]
+    C --> E["Syntax Highlighting + Snippets"]
+    D --> F["Auto-compile & Agent PRs"]
+```
 
 ### VS Code Extension (`vscode-chai/`)
 ```bash
 npm install -g @vscode/vsce
 cd vscode-chai && vsce package
 code --install-extension chai-lang-0.1.0.vsix
+
+# Publish live to VS Code Marketplace (requires publisher PAT)
+vsce login chai-lang
+vsce publish
 ```
 
 ### GitHub Action (`action.yml`)

@@ -271,7 +271,7 @@ export function generateJS(ast, options = {}) {
       lines.push(`${pad()}if (req.method === ${JSON.stringify(r.method)} && __url.pathname === ${JSON.stringify(r.path)}) {`);
       indent++;
       lines.push(`${pad()}const ${r.paramName} = __req;`);
-      lines.push(`${pad()}const __result = (() => ${emitBlock(r.body)})();`);
+      lines.push(`${pad()}const __result = await (async () => ${emitBlock(r.body)})();`);
       lines.push(`${pad()}res.end(typeof __result === 'string' ? __result : JSON.stringify(__result));`);
       lines.push(`${pad()}return;`);
       indent--;
@@ -282,6 +282,14 @@ export function generateJS(ast, options = {}) {
     indent--;
     lines.push(`${pad()}});`);
     lines.push(`${pad()}__server.listen(__port, () => console.log('Chai server chal raha hai: http://localhost:' + __port));`);
+    lines.push(`${pad()}async function puchho(prompt) {`);
+    lines.push(`${pad()}  const key = process.env.GEMINI_API_KEY;`);
+    lines.push(`${pad()}  if (!key) return '[Set GEMINI_API_KEY] ' + prompt;`);
+    lines.push(`${pad()}  const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + key;`);
+    lines.push(`${pad()}  const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: String(prompt) }] }] }) });`);
+    lines.push(`${pad()}  const d = await r.json();`);
+    lines.push(`${pad()}  return d?.candidates?.[0]?.content?.parts?.[0]?.text ?? 'No reply';`);
+    lines.push(`${pad()}}`);
     indent--;
     lines.push(`${pad()}})();`);
     return lines.join('\n');
