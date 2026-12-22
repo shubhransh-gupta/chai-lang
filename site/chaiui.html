@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChaiUI Framework Docs — iOS, Android &amp; Web</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #140e0a;
+      --surface: #1e1510;
+      --border: rgba(244, 189, 130, 0.14);
+      --text: #f7efe6;
+      --muted: #b8a390;
+      --chai: #e07b39;
+      --cardamom: #d4a359;
+      --cream: #fff4e6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7; -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1360px; margin: 0 auto; padding: 0 32px; }
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 0; border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; background: rgba(20, 14, 10, 0.92); backdrop-filter: blur(10px); z-index: 20;
+    }
+    .logo { font-family: 'Instrument Serif', Georgia, serif; font-size: 28px; color: var(--cream); text-decoration: none; }
+    .logo span { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--chai); margin-left: 6px; }
+    .nav-links { display: flex; gap: 26px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+    .nav-links a:hover, .nav-links a.active { color: var(--cream); }
+
+    .layout { display: grid; grid-template-columns: 260px 1fr; gap: 56px; padding: 44px 0 96px; }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; gap: 28px; } aside { position: static; } }
+
+    aside { position: sticky; top: 96px; align-self: start; }
+    aside .group-title {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--cardamom); margin: 18px 0 8px;
+    }
+    aside .group-title:first-child { margin-top: 0; }
+    aside a {
+      display: block; color: var(--muted); text-decoration: none; font-size: 14px;
+      padding: 5px 10px; border-radius: 6px; border-left: 2px solid transparent;
+    }
+    aside a:hover { color: var(--cream); background: rgba(224, 123, 57, 0.08); border-left-color: var(--chai); }
+
+    main { min-width: 0; }
+    main section { margin-bottom: 64px; scroll-margin-top: 96px; }
+    h1 { font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(40px, 5vw, 58px); font-weight: 400; color: var(--cream); margin-bottom: 14px; }
+    h2 { font-family: 'Instrument Serif', Georgia, serif; font-size: 34px; font-weight: 400; color: var(--cream); margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    h3 { font-size: 18px; color: var(--cream); margin: 22px 0 6px; }
+    p { color: var(--muted); font-size: 15.5px; margin-bottom: 14px; max-width: 820px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+    }
+    .card h3 { margin-top: 0; font-size: 16px; color: var(--cream); }
+    .card p { font-size: 14px; margin-bottom: 0; }
+
+    .badge {
+      display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 11px;
+      color: var(--cardamom); background: rgba(212, 163, 89, 0.12);
+      border: 1px solid var(--border); padding: 2px 8px; border-radius: 999px; margin-right: 6px;
+    }
+
+    pre {
+      background: #0d0906; border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px 20px; overflow-x: auto; margin: 12px 0 20px;
+      font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.65; color: #f3e6d8;
+    }
+    code {
+      font-family: 'JetBrains Mono', monospace; font-size: 12.5px;
+      color: var(--cardamom); background: rgba(212, 163, 89, 0.1);
+      padding: 2px 6px; border-radius: 4px;
+    }
+    pre code { background: none; padding: 0; color: inherit; }
+
+    table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 14px; }
+    th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); }
+    th { color: var(--cardamom); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; background: var(--surface); }
+
+    footer { padding: 34px 0; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 14px; }
+    footer a { color: var(--cardamom); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a class="logo" href="index.html">Chai<span>.chai</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="docs.html">Language Docs</a>
+        <a href="chaiui.html" class="active">ChaiUI APIs</a>
+        <a href="https://github.com/shubhransh-gupta/chai-lang">GitHub</a>
+      </div>
+    </nav>
+
+    <div class="layout">
+      <aside>
+        <div class="group-title">Overview</div>
+        <a href="#intro">What is ChaiUI?</a>
+        <a href="#platforms">iOS, Android &amp; Web</a>
+
+        <div class="group-title">UI Components</div>
+        <a href="#layout">ChaiUparNeeche &amp; ChaiAajuBaju</a>
+        <a href="#card-text-btn">ChaiCard, ChaiText, ChaiButton</a>
+
+        <div class="group-title">App &amp; System APIs</div>
+        <a href="#lifecycle">App Lifecycle Delegate</a>
+        <a href="#pubsub">ChaiPublisher (Pub/Sub)</a>
+        <a href="#threading">backgroundMein &amp; mainMein</a>
+        <a href="#storage">rakhoData &amp; laoData</a>
+
+        <div class="group-title">Full Stack</div>
+        <a href="#web-backend">Web Pages + Backend APIs</a>
+      </aside>
+
+      <main>
+        <section id="intro">
+          <h1>ChaiUI Framework</h1>
+          <p><strong>ChaiUI</strong> gives you one clean, easy-to-remember set of UI and system APIs for <strong>iOS, Android, and Web</strong>. Below is every single API explained in simple English — with working examples you can copy right into your app.</p>
+        </section>
+
+        <section id="platforms">
+          <h2>One Framework, Three Platforms</h2>
+          <div class="grid-3">
+            <div class="card">
+              <h3>iOS / macOS</h3>
+              <p><span class="badge">import ChaiUI</span> Real Swift Package located at <code>frameworks/apple/ChaiUI/</code>.</p>
+            </div>
+            <div class="card">
+              <h3>Android</h3>
+              <p><span class="badge">import dev.chai.ui.*</span> Kotlin &amp; Compose module at <code>frameworks/android/chaiui/ChaiUI.kt</code>.</p>
+            </div>
+            <div class="card">
+              <h3>Web (HTML / JS)</h3>
+              <p><span class="badge">import './chaiui.js'</span> Zero-dependency ES module at <code>frameworks/web/chaiui.js</code>.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="layout">
+          <h2><code>ChaiUparNeeche</code> &amp; <code>ChaiAajuBaju</code></h2>
+          <h3><code>ChaiUparNeeche</code> (Vertical Stack)</h3>
+          <p>Places items one below another (top to bottom) with clean even spacing (default <code>12</code>). Use it for screens, forms, and lists.</p>
+          <pre><code>// iOS (SwiftUI)
+ChaiUparNeeche(spacing: 12) {
+    ChaiText("Masala Chai")
+    ChaiText("Rs. 20")
+}
+
+// Android (Jetpack Compose)
+ChaiUparNeeche(spacing = 12.dp) {
+    ChaiText("Masala Chai")
+    ChaiText("Rs. 20")
+}
+
+// Web (HTML / JS)
+ChaiUparNeeche([ChaiText("Masala Chai"), ChaiText("Rs. 20")], 12);</code></pre>
+
+          <h3><code>ChaiAajuBaju</code> (Horizontal Row)</h3>
+          <p>Places items side by side (left to right). Perfect for button bars, tags, and summary rows.</p>
+          <pre><code>// iOS
+ChaiAajuBaju(spacing: 12) {
+    ChaiButton("Order") { print("Ordered!") }
+    ChaiButton("Cancel") { print("Cancelled!") }
+}
+
+// Web
+ChaiAajuBaju([
+  ChaiButton("Order", () => console.log("Ordered!")),
+  ChaiButton("Cancel", () => console.log("Cancelled!"))
+]);</code></pre>
+        </section>
+
+        <section id="card-text-btn">
+          <h2><code>ChaiCard</code>, <code>ChaiText</code> &amp; <code>ChaiButton</code></h2>
+          <p><strong><code>ChaiCard</code>:</strong> Wraps content in a rounded, padded dark-roast Chai card.<br />
+          <strong><code>ChaiText(value)</code>:</strong> Renders clean readable text.<br />
+          <strong><code>ChaiButton(label, action)</code>:</strong> Renders a warm amber primary button and runs your code when tapped or clicked.</p>
+          <pre><code>// iOS
+ChaiCard {
+    ChaiUparNeeche {
+        ChaiText("Cutting Chai Counter")
+        ChaiButton("Ek aur Chai!") { cups += 1 }
+    }
+}
+
+// Web
+const card = ChaiCard([
+  ChaiUparNeeche([
+    ChaiText("Cutting Chai Counter"),
+    ChaiButton("Ek aur Chai!", () => alert("Added 1 cup!"))
+  ])
+]);
+document.getElementById("root").appendChild(card);</code></pre>
+        </section>
+
+        <section id="lifecycle">
+          <h2>App Lifecycle Delegate</h2>
+          <p>React whenever your app launches, returns to the screen, goes into the background, runs low on memory, or closes.</p>
+          <table>
+            <thead>
+              <tr><th>Function</th><th>Simple English Meaning</th><th>iOS</th><th>Android</th><th>Web</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>appShuruHua()</code></td><td>App just launched</td><td>didFinishLaunching</td><td>onCreate</td><td>On register</td></tr>
+              <tr><td><code>appActiveHua()</code></td><td>User returned to app</td><td>didBecomeActive</td><td>onResume</td><td>Tab visible</td></tr>
+              <tr><td><code>appBackgroundGaya()</code></td><td>User switched away</td><td>didEnterBackground</td><td>onPause / onStop</td><td>Tab hidden</td></tr>
+              <tr><td><code>memoryKamHai()</code></td><td>Device memory is low</td><td>didReceiveMemoryWarning</td><td>onTrimMemory</td><td>Manual hook</td></tr>
+              <tr><td><code>appBandHua()</code></td><td>App is closing</td><td>willTerminate</td><td>onDestroy</td><td>beforeunload</td></tr>
+            </tbody>
+          </table>
+          <pre><code>class MyDelegate: AppLifecycleDelegate {
+    kaam appBackgroundGaya() {
+        rakhoData(key: "lastState", value: "background")
+    }
+    kaam memoryKamHai() {
+        likho("Freeing cache!")
+    }
+}</code></pre>
+        </section>
+
+        <section id="pubsub">
+          <h2><code>ChaiPublisher</code> (Multi-Subscriber Pub/Sub)</h2>
+          <p>Broadcast a single event to <strong>multiple subscribers</strong> at once — great for shopping carts, live order status, and notifications.</p>
+          <ul>
+            <li><code>suno(handler)</code> — Subscribe to receive future events.</li>
+            <li><code>bhejo(value)</code> — Send an event to every connected subscriber.</li>
+            <li><code>subscriberCount()</code> — Returns how many listeners are subscribed.</li>
+          </ul>
+          <pre><code>const orders = new ChaiPublisher();
+orders.suno((msg) => console.log("Header:", msg));
+orders.suno((msg) => console.log("Toast:", msg));
+
+orders.bhejo("Masala Chai ready!");
+console.log(orders.subscriberCount()); // 2</code></pre>
+        </section>
+
+        <section id="threading">
+          <h2><code>backgroundMein</code> &amp; <code>mainMein</code></h2>
+          <p>Keep your app smooth and stutter-free: run heavy work on a background thread with <code>backgroundMein</code>, then update the UI safely back on the main thread with <code>mainMein</code>.</p>
+          <pre><code>// iOS (uses DispatchQueue.global &amp; DispatchQueue.main)
+backgroundMein {
+    let data = "Loaded 500 chai orders"
+    mainMein {
+        print("UI updated:", data)
+    }
+}</code></pre>
+        </section>
+
+        <section id="storage">
+          <h2><code>rakhoData</code> &amp; <code>laoData</code> (Local Storage)</h2>
+          <p>Save and read simple key-value strings locally — backed by <code>UserDefaults.standard</code> on iOS, a key-value map on Android, and <code>localStorage</code> on Web.</p>
+          <pre><code>rakhoData(key: "favChai", value: "Adrak Chai")
+pakka fav = laoData(key: "favChai") ?? "Masala Chai"
+likho("Favourite: \(fav)")</code></pre>
+        </section>
+
+        <section id="web-backend">
+          <h2>Web Pages + Backend Applications in Chai</h2>
+          <p>Chai is not just for mobile apps — you can build <strong>both</strong> the backend HTTP API and the frontend web page together.</p>
+          <pre><code>// backend/api.chai — Run with: node src/cli.js run backend/api.chai
+server(3000) {
+    rasta GET "/menu"(req) {
+        wapas ["items": ["Masala Chai", "Adrak Chai", "Cutting Chai"]]
+    }
+    rasta GET "/ask"(req) {
+        pakka sawal = req.query.q ?? "Best chai for monsoon?"
+        pakka jawab = intezar puchho(sawal)
+        wapas ["sawal": sawal, "jawab": jawab]
+    }
+}</code></pre>
+          <pre><code>&lt;div id="root"&gt;&lt;/div&gt;
+&lt;script type="module"&gt;
+  import { ChaiCard, ChaiUparNeeche, ChaiText, ChaiButton } from './chaiui.js';
+  const menu = await fetch('http://localhost:3000/menu').then(r =&gt; r.json());
+  const ui = ChaiCard([
+    ChaiUparNeeche([
+      ChaiText("Menu: " + menu.items.join(", ")),
+      ChaiButton("Order Now", () =&gt; alert("Chai on the way!"))
+    ])
+  ]);
+  document.getElementById("root").appendChild(ui);
+&lt;/script&gt;</code></pre>
+        </section>
+      </main>
+    </div>
+
+    <footer>
+      ChaiUI &bull; iOS, Android &amp; Web &bull; Built by <a href="https://github.com/shubhransh-gupta">Shubhransh Gupta</a> &amp; Sayana Chand.K &bull; MIT License
+    </footer>
+  </div>
+</body>
+</html>
