@@ -8,7 +8,8 @@
   },
   "scripts": {
     "test": "node --test tests/chai.test.js",
-    "chai": "node ./src/cli.js"
+    "chai": "node ./src/cli.js",
+    "build:site": "node ./src/cli.js build site/chai-docs-app.chai -t html -o site/chai-live-docs.html"
   },
   "keywords": [
     "chai",
