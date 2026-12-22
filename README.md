@@ -171,7 +171,7 @@ vsce login chai-lang && vsce publish
 
 ## ☕ Credits
 
-Created by **Shubhransh Gupta** (`@shubhransh-gupta`) with foundational concept credit to **Sayana Chand.K** (`@schand-k`).
+Created by **Shubhransh Gupta** (`@shubhransh-gupta`).
 
 ## License
 
