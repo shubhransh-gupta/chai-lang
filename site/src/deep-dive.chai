@@ -15,8 +15,8 @@ parda ChaiDeepDivePage {
                 link("GitHub", "https://github.com/shubhransh-gupta/chai-lang")
             }
 
-            split {
-                sidebar {
+            split() {
+                sidebar() {
                     sideGroup("Deep Dive")
                     sideLink("Glossary (Plain English)", "#glossary")
                     sideLink("Web Framework", "#web")
@@ -28,7 +28,7 @@ parda ChaiDeepDivePage {
                     sideLink("Rust SDKs & FFI", "#rust-sdks")
                 }
 
-                docMain {
+                docMain() {
                     docSection("glossary") {
                         title("Chai Deep-Dive Guide")
                         text("Every framework, every API, and every technical term explained in simple English — across Web, Backend, RPC, iOS, Android, Chai 2040, and Rust SDKs.")

@@ -15,8 +15,8 @@ parda ChaiDocsPage {
                 link("GitHub", "https://github.com/shubhransh-gupta/chai-lang")
             }
 
-            split {
-                sidebar {
+            split() {
+                sidebar() {
                     sideGroup("Start Here")
                     sideLink("What is Chai?", "#intro")
                     sideLink("How Compilation Works", "#how-it-works")
@@ -41,7 +41,7 @@ parda ChaiDocsPage {
                     sideLink("VS Code & GitHub Plugins", "#plugins")
                 }
 
-                docMain {
+                docMain() {
                     docSection("intro") {
                         title("Chai Documentation")
                         text("Welcome! You do not need to know GitHub or compiler theory to learn Chai. This page walks you through everything in simple English — from writing your very first .chai file to building real iOS, Android, Web, and AI backend apps.")

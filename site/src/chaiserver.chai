@@ -15,8 +15,8 @@ parda ChaiServerPage {
                 link("GitHub", "https://github.com/shubhransh-gupta/chai-lang")
             }
 
-            split {
-                sidebar {
+            split() {
+                sidebar() {
                     sideGroup("Overview")
                     sideLink("What is ChaiServer?", "#intro")
                     sideLink("Quick Start Example", "#quickstart")
@@ -35,7 +35,7 @@ parda ChaiServerPage {
                     sideLink("Framework Comparison", "#compare")
                 }
 
-                docMain {
+                docMain() {
                     docSection("intro") {
                         title("ChaiServer Framework")
                         text("Chai's lightweight, zero-dependency, secure-by-default HTTP, REST, SSE & JSON-RPC 2.0 backend framework — available in both JS (frameworks/backend/chaiserver.js) and native Rust (chaiserver-rs).")

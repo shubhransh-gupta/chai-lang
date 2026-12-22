@@ -15,8 +15,8 @@ parda ChaiUIPage {
                 link("GitHub", "https://github.com/shubhransh-gupta/chai-lang")
             }
 
-            split {
-                sidebar {
+            split() {
+                sidebar() {
                     sideGroup("Overview")
                     sideLink("What is ChaiUI?", "#intro")
                     sideLink("iOS, Android & Web", "#platforms")
@@ -36,7 +36,7 @@ parda ChaiUIPage {
                     sideLink("Web Pages + Backend APIs", "#web-backend")
                 }
 
-                docMain {
+                docMain() {
                     docSection("intro") {
                         title("ChaiUI Framework")
                         text("ChaiUI gives you one clean, easy-to-remember set of UI and system APIs for iOS, Android, and Web. Every single API is explained below in simple English — with working examples you can copy right into your app.")
