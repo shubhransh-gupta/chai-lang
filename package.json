@@ -7,7 +7,7 @@
     "chai": "./src/cli.js"
   },
   "scripts": {
-    "test": "node --test tests/chai.test.js tests/future.test.js tests/budget.test.js tests/scale-ui.test.js tests/complete-ui.test.js",
+    "test": "node --test tests/chai.test.js tests/future.test.js tests/budget.test.js tests/scale-ui.test.js tests/complete-ui.test.js tests/site-runtime.test.js",
     "chai": "node ./src/cli.js",
     "build:site": "node scripts/build-site.mjs"
   },
