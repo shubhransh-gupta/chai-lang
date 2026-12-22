@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chai Deep-Dive Guide — Web, Backend, RPC, iOS &amp; Android</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #140e0a; --surface: #1e1510; --border: rgba(244,189,130,0.14); --text: #f7efe6; --muted: #b8a390; --chai: #e07b39; --cardamom: #d4a359; --cream: #fff4e6; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.7; }
+    .container { max-width: 1360px; margin: 0 auto; padding: 0 32px; }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: rgba(20,14,10,0.92); backdrop-filter: blur(10px); z-index: 20; }
+    .logo { font-family: 'Instrument Serif', Georgia, serif; font-size: 28px; color: var(--cream); text-decoration: none; }
+    .logo span { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--chai); margin-left: 6px; }
+    .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+    .nav-links a:hover, .nav-links a.active { color: var(--cream); }
+    .layout { display: grid; grid-template-columns: 250px 1fr; gap: 56px; padding: 44px 0 96px; }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } aside { position: static; } }
+    aside { position: sticky; top: 96px; align-self: start; }
+    aside .gt { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cardamom); margin: 18px 0 8px; }
+    aside a { display: block; color: var(--muted); text-decoration: none; font-size: 14px; padding: 5px 10px; border-radius: 6px; border-left: 2px solid transparent; }
+    aside a:hover { color: var(--cream); background: rgba(224,123,57,0.08); border-left-color: var(--chai); }
+    main { min-width: 0; }
+    main section { margin-bottom: 64px; scroll-margin-top: 96px; }
+    h1 { font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(40px, 5vw, 56px); font-weight: 400; color: var(--cream); margin-bottom: 14px; }
+    h2 { font-family: 'Instrument Serif', Georgia, serif; font-size: 34px; font-weight: 400; color: var(--cream); margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    h3 { font-size: 18px; color: var(--cream); margin: 20px 0 8px; }
+    p, li { color: var(--muted); font-size: 15.5px; margin-bottom: 10px; max-width: 860px; }
+    ul, ol { margin: 8px 0 18px 22px; }
+    pre { background: #0d0906; border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; overflow-x: auto; margin: 12px 0 20px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.65; color: #f3e6d8; }
+    code { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--cardamom); background: rgba(212,163,89,0.1); padding: 2px 6px; border-radius: 4px; }
+    pre code { background: none; padding: 0; color: inherit; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+    th { color: var(--cardamom); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; background: var(--surface); }
+    footer { padding: 34px 0; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 14px; }
+    footer a { color: var(--cardamom); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a class="logo" href="index.html">Chai<span>.chai</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="docs.html">Docs</a>
+        <a href="chaiui.html">ChaiUI</a>
+        <a href="deep-dive.html" class="active">Deep Dive</a>
+        <a href="chai-live-docs.html">Live .chai Docs</a>
+        <a href="https://github.com/shubhransh-gupta/chai-lang">GitHub</a>
+      </div>
+    </nav>
+    <div class="layout">
+      <aside>
+        <div class="gt">Deep Dive</div>
+        <a href="#glossary">Glossary (Plain English)</a>
+        <a href="#web">Web Framework</a>
+        <a href="#backend">Backend Framework</a>
+        <a href="#rpc">RPC Framework (JSON-RPC 2.0)</a>
+        <a href="#ios">iOS / macOS Deep Dive</a>
+        <a href="#android">Android Deep Dive</a>
+        <a href="#packages">GitHub Packages</a>
+      </aside>
+      <main>
+        <section id="glossary">
+          <h1>Chai Deep-Dive Guide</h1>
+          <p>Every framework, every API, and every technical term explained in simple English — across <strong>Web, Backend, RPC, iOS, and Android</strong>.</p>
+          <table>
+            <thead><tr><th>Term</th><th>Plain English Meaning</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Compiler (<code>chai-rs</code>)</strong></td><td>Translates <code>.chai</code> files into fast native binaries or platform code before users run them.</td></tr>
+              <tr><td><strong>AST</strong></td><td>Structured tree of your code produced by the parser so backends can emit Swift, Kotlin, or JS cleanly.</td></tr>
+              <tr><td><strong>ARC</strong></td><td>Automatic Reference Counting — frees memory as soon as nothing references an object (zero GC pauses).</td></tr>
+              <tr><td><strong><code>kamzor</code> (weak)</strong></td><td>Non-owning reference that stops two objects from keeping each other alive forever (prevents leaks).</td></tr>
+              <tr><td><strong><code>aakhir</code> (defer)</strong></td><td>Runs cleanup code right before a function exits, even on an early return.</td></tr>
+              <tr><td><strong><code>pakkaDekh</code> (guard)</strong></td><td>Early-exit safety check at the top of a function.</td></tr>
+              <tr><td><strong>Optional (<code>Text?</code> / <code>khali</code>)</strong></td><td>A value that may be empty. Forces safe handling with <code>??</code> so apps don't crash on nulls.</td></tr>
+              <tr><td><strong>GCD</strong></td><td>Apple's Grand Central Dispatch thread queues (<code>backgroundMein</code> / <code>mainMein</code>).</td></tr>
+              <tr><td><strong>Pub/Sub</strong></td><td>One publisher broadcasts (<code>bhejo</code>) to many subscribers (<code>suno</code>) at once.</td></tr>
+              <tr><td><strong>Middleware (<code>pehle</code>)</strong></td><td>Functions running before every backend route (logging, auth, CORS, rate limit).</td></tr>
+              <tr><td><strong>CORS</strong></td><td>Browser security rule defining which origins can call your API.</td></tr>
+              <tr><td><strong>Rate Limiting</strong></td><td>Caps requests per client window to protect your backend (returns HTTP <code>429</code>).</td></tr>
+              <tr><td><strong>SSE</strong></td><td>Server-Sent Events — live one-way HTTP stream from server to client.</td></tr>
+              <tr><td><strong>JSON-RPC 2.0</strong></td><td>Call named remote functions over HTTP POST instead of REST URLs.</td></tr>
+              <tr><td><strong>CSP</strong></td><td>Content Security Policy header/meta tag reducing XSS risk on web pages.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="web">
+          <h2>Web Framework (<code>frameworks/web/chaiui.js</code>)</h2>
+          <p>Zero-dependency ES module matching iOS and Android APIs: <code>ChaiUparNeeche</code>, <code>ChaiAajuBaju</code>, <code>ChaiCard</code>, <code>ChaiText</code>, <code>ChaiButton</code>, <code>registerAppLifecycle</code>, <code>ChaiPublisher</code>, <code>backgroundMein</code>/<code>mainMein</code>, and <code>rakhoData</code>/<code>laoData</code>. Generated HTML also includes CSP and referrer security meta tags automatically.</p>
+          <pre><code>&lt;script type="text/chai" src="app.chai"&gt;&lt;/script&gt;
+&lt;script type="module" src="./src/runtime/chai-browser.js"&gt;&lt;/script&gt;</code></pre>
+        </section>
+
+        <section id="backend">
+          <h2>Backend Framework (<code>frameworks/backend/chaiserver.js</code>)</h2>
+          <p>Zero-dependency HTTP server with REST routing, <code>:param</code> paths, <code>pehle</code> middleware, <code>cors()</code>, <code>rateLimit()</code>, <code>stream()</code> SSE, <code>enableMetrics('/metrics')</code>, automatic <code>X-Request-Id</code>, security headers, and multi-provider AI (<code>puchho</code>).</p>
+          <pre><code>import { ChaiServer } from './frameworks/backend/chaiserver.js';
+
+const app = new ChaiServer({ port: 3000 })
+  .cors('*')
+  .rateLimit({ max: 60, windowMs: 60_000 })
+  .enableMetrics('/metrics');
+
+app.get('/chai/:flavour', (req) =&gt; ({ flavour: req.params.flavour, price: 20 }));
+app.stream('/live', async (send) =&gt; { send('status', { step: 'ready' }); });
+await app.chaluKaro();</code></pre>
+        </section>
+
+        <section id="rpc">
+          <h2>RPC Framework (JSON-RPC 2.0)</h2>
+          <p>Register named procedures with <code>app.rpc(name, fn)</code> and expose them with <code>app.enableRPC('/rpc')</code>. Invalid requests return <code>-32600</code> (400), unknown methods return <code>-32601</code> (404), and handler errors return <code>-32000</code> (500).</p>
+          <pre><code>app.rpc('chai.bill', ({ cups = 1, price = 20 }) =&gt; ({ cups, total: cups * price }))
+   .enableRPC('/rpc');</code></pre>
+        </section>
+
+        <section id="ios">
+          <h2>iOS / macOS Deep Dive (<code>frameworks/apple/ChaiUI/</code>)</h2>
+          <p>Real Swift Package (iOS 16+ / macOS 13+). Import with <code>import ChaiUI</code> for SwiftUI components (<code>ChaiUparNeeche</code>, <code>ChaiAajuBaju</code>, <code>ChaiCard</code>, <code>ChaiText</code>, <code>ChaiButton</code>), <code>AppLifecycleDelegate</code>, <code>ChaiPublisher&lt;T&gt;</code>, GCD queues, and <code>UserDefaults</code> storage.</p>
+        </section>
+
+        <section id="android">
+          <h2>Android Deep Dive (<code>frameworks/android/chaiui/ChaiUI.kt</code>)</h2>
+          <p>Native Kotlin &amp; Jetpack Compose module (<code>import dev.chai.ui.*</code>) with parity UI components, <code>AppLifecycleDelegate</code>, <code>ChaiPublisher&lt;T&gt;</code>, and storage. Use <code>chai-rs init android</code> or <code>samples/android-chai-counter/build.sh</code> to generate a complete Gradle project.</p>
+        </section>
+
+        <section id="packages">
+          <h2>GitHub Packages (<code>@shubhransh-gupta/chai-lang</code>)</h2>
+          <pre><code>echo "@shubhransh-gupta:registry=https://npm.pkg.github.com" &gt;&gt; ~/.npmrc
+npm install @shubhransh-gupta/chai-lang</code></pre>
+        </section>
+      </main>
+    </div>
+    <footer>Chai (.chai) &bull; <a href="https://github.com/shubhransh-gupta/chai-lang">GitHub</a> &bull; MIT License</footer>
+  </div>
+</body>
+</html>
