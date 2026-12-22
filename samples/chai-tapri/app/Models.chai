@@ -1,0 +1,32 @@
+// ChaiTapri — Shared data models for iOS, Android, Web & Backend
+
+model ChaiItem {
+    pakka id: Text
+    pakka naam: Text
+    pakka daam: Int
+    pakka veg: Bool
+}
+
+model CartLine {
+    pakka itemNaam: Text
+    badlo qty: Int
+    pakka unitPrice: Int
+
+    kaam subtotal() -> Int {
+        wapas khud.qty * khud.unitPrice
+    }
+}
+
+chunaav OrderStatus {
+    jab banRaha
+    jab rasteMein
+    jab pahunchGaya
+}
+
+kaam calculateDelivery(subtotal: Int) -> Int {
+    agar subtotal >= 149 {
+        wapas 0
+    } warna {
+        wapas 20
+    }
+}

@@ -1,0 +1,9 @@
+[package]
+name = "chai-tapri"
+version = "0.1.0"
+edition = "2026"
+entry = "app/TapriApp.chai"
+
+[dependencies]
+# chaiui = "0.4.0"
+# chaiserver = "0.4.0"
