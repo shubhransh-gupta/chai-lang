@@ -1,12 +1,8 @@
-// ChaiUI Complete API Reference — Written 100% in Chai (.chai)!
+// ChaiUI Framework Complete Documentation — Written 100% in Chai (.chai)!
+// Full unabridged reference restored from git history (5b10b40) and upgraded for v0.5.0.
 // Compiles directly to site/chaiui.html via: npm run build:site
 
 parda ChaiUIPage {
-    badlo tab: Int = 1
-    badlo titleText: Text = "Layout & Structure Primitives"
-    badlo descText: Text = "Build responsive layouts across Web, iOS SwiftUI, and Android Jetpack Compose with everyday Hinglish."
-    badlo snippet: Text = "container {\n    navbar(\"Chai\", \".chai\") { link(\"Home\", \"index.html\") }\n    hero {\n        badge(\"v0.5.0\")\n        title(\"Ek garma-garam UI\")\n    }\n    section {\n        grid {\n            card { heading(\"Fast\"); text(\"Native speed.\") }\n        }\n    }\n}"
-
     dikhao {
         container {
             navbar("Chai", ".chai") {
@@ -15,76 +11,112 @@ parda ChaiUIPage {
                 link("Docs", "docs.html")
                 link("ChaiUI", "chaiui.html")
                 link("Deep Dive", "deep-dive.html")
+                link("Live Docs", "chai-live-docs.html")
                 link("GitHub", "https://github.com/shubhransh-gupta/chai-lang")
             }
 
             hero {
-                badge("Compiled from site/src/chaiui.chai • 40+ Cross-Platform APIs")
+                badge("Compiled from site/src/chaiui.chai • iOS, Android & Web")
                 title("ChaiUI Framework")
-                subtitle("One declarative Hinglish UI kit targeting iOS (SwiftUI), Android (Jetpack Compose), and Web with zero platform rewrites.")
+                subtitle("ChaiUI gives you one clean, easy-to-remember set of UI and system APIs for iOS, Android, and Web. Every single API is explained below in simple English — with working examples you can copy right into your app.")
             }
 
             section {
-                heading("Component Categories")
-                codeWindow {
-                    tabRow {
-                        tabButton("Layout", tab == 1) {
-                            tab = 1
-                            titleText = "Layout & Structure Primitives"
-                            descText = "Build responsive layouts across Web, iOS SwiftUI, and Android Jetpack Compose with everyday Hinglish."
-                            snippet = "container {\n    navbar(\"Chai\", \".chai\") { link(\"Home\", \"index.html\") }\n    hero {\n        badge(\"v0.5.0\")\n        title(\"Ek garma-garam UI\")\n    }\n    section {\n        grid {\n            card { heading(\"Fast\"); text(\"Native speed.\") }\n        }\n    }\n}"
-                        }
-                        tabButton("Forms & Controls", tab == 2) {
-                            tab = 2
-                            titleText = "Interactive Controls & State"
-                            descText = "Buttons, toggles, pickers, sliders, sheets, and reactive tab controls share one unified model."
-                            snippet = "badlo cups: Int = 1\n\nuparNeeche {\n    text(\"Order: \\(cups) cup\")\n    aajuBaju {\n        button(\"Ek aur Chai!\") { cups = cups + 1 }\n        button(\"Reset\") { cups = 0 }\n    }\n}"
-                        }
-                        tabButton("Navigation (ChaiYatra)", tab == 3) {
-                            tab = 3
-                            titleText = "Navigation Stack with ChaiYatra"
-                            descText = "Push screens with aage(), pop with peeche(), and subscribe to route changes with suno()."
-                            snippet = "yatra.aage(\"/menu\")\nyatra.aage(\"/checkout\")\nyatra.peeche()\nyatra.suno { route in likho(\"Current: \\(route)\") }"
-                        }
-                        tabButton("3D (ChaiDrishya)", tab == 4) {
-                            tab = 4
-                            titleText = "Opt-in 3D Graphics (ChaiDrishya)"
-                            descText = "Zero-cost when unused. Create lightweight 3D scenes, cameras, and animated meshes for modern apps."
-                            snippet = "pakka scene = drishyaBanao()\nscene.jodo(dabbaMesh(\"kulhad\", 1.2))\nscene.ghumaao(\"kulhad\", 0.2, 0.4)"
-                        }
-                    }
-                    card {
-                        heading(titleText)
-                        text(descText)
-                    }
-                    codeBlock(snippet)
-                }
-            }
-
-            section {
-                heading("Platform Frameworks")
+                heading("One Framework, Three Platforms")
                 grid {
                     card {
-                        heading("Apple / SwiftUI")
-                        text("frameworks/apple/ChaiUI/ — Native Swift Package exporting ChaiUI and ChaiUIKit.")
+                        heading("iOS / macOS")
+                        text("import ChaiUI — Real Swift Package located at frameworks/apple/ChaiUI/ (plus 40+ kit components in ChaiUIKit.swift).")
                     }
                     card {
-                        heading("Android / Compose")
-                        text("frameworks/android/chaiui/ — Jetpack Compose ChaiUI.kt and ChaiUIKit.kt.")
+                        heading("Android")
+                        text("import dev.chai.ui.* — Kotlin & Jetpack Compose module at frameworks/android/chaiui/ChaiUI.kt and ChaiUIKit.kt.")
                     }
                     card {
-                        heading("Web / ChaiUI & 3D")
-                        text("frameworks/web/ — Zero-dependency chaiui.js, chaiui-kit.js, and opt-in chaidrishya.js.")
+                        heading("Web (HTML / JS)")
+                        text("import './chaiui.js' — Zero-dependency ES modules at frameworks/web/chaiui.js, chaiui-kit.js, and opt-in 3D chaidrishya.js.")
                     }
                 }
+            }
+
+            section {
+                heading("ChaiUparNeeche & ChaiAajuBaju")
+                text("ChaiUparNeeche (Vertical Stack) places items one below another (top to bottom) with clean even spacing (default 12). Use it for screens, forms, and lists.")
+                codeBlock("// iOS (SwiftUI)\nChaiUparNeeche(spacing: 12) {\n    ChaiShabd(\"Masala Chai\")\n    ChaiShabd(\"Rs. 20\")\n}\n\n// Android (Jetpack Compose)\nChaiUparNeeche(spacing = 12.dp) {\n    ChaiShabd(\"Masala Chai\")\n    ChaiShabd(\"Rs. 20\")\n}\n\n// Web (HTML / JS)\nChaiUparNeeche([ChaiShabd(\"Masala Chai\"), ChaiShabd(\"Rs. 20\")], 12);")
+                text("ChaiAajuBaju (Horizontal Row) places items side by side (left to right). Perfect for button bars, tags, and summary rows.")
+                codeBlock("// iOS\nChaiAajuBaju(spacing: 12) {\n    ChaiDabaao(\"Order\") { print(\"Ordered!\") }\n    ChaiDabaao(\"Cancel\") { print(\"Cancelled!\") }\n}\n\n// Web\nChaiAajuBaju([\n  ChaiDabaao(\"Order\", () => console.log(\"Ordered!\")),\n  ChaiDabaao(\"Cancel\", () => console.log(\"Cancelled!\"))\n]);")
+            }
+
+            section {
+                heading("ChaiDabba, ChaiShabd & ChaiDabaao")
+                text("ChaiDabba wraps content in a rounded, padded dark-roast Chai card. ChaiShabd(value) renders clean readable text. ChaiDabaao(label, action) renders a warm amber primary button and runs your code when tapped or clicked.")
+                codeBlock("// iOS\nChaiDabba {\n    ChaiUparNeeche {\n        ChaiShabd(\"Cutting Chai Counter\")\n        ChaiDabaao(\"Ek aur Chai!\") { cups += 1 }\n    }\n}\n\n// Web\nconst card = ChaiDabba([\n  ChaiUparNeeche([\n    ChaiShabd(\"Cutting Chai Counter\"),\n    ChaiDabaao(\"Ek aur Chai!\", () => alert(\"Added 1 cup!\"))\n  ])\n]);\ndocument.getElementById(\"root\").appendChild(card);")
+            }
+
+            section {
+                heading("App Lifecycle Delegate (AppJeevanNiyam)")
+                text("React whenever your app launches, returns to the screen, goes into the background, runs low on memory, or closes.")
+                table(
+                    ["Function", "Simple English Meaning", "iOS", "Android", "Web"],
+                    [
+                        ["appShuruHua()", "App just launched", "didFinishLaunching", "onCreate", "On register"],
+                        ["appSaamneAaya()", "User returned to app", "didBecomeActive", "onResume", "Tab visible"],
+                        ["appPeecheGaya()", "User switched away", "didEnterBackground", "onPause / onStop", "Tab hidden"],
+                        ["memoryKamHai()", "Device memory is low", "didReceiveMemoryWarning", "onTrimMemory", "Manual hook"],
+                        ["appBandHua()", "App is closing", "willTerminate", "onDestroy", "beforeunload"]
+                    ]
+                )
+                codeBlock("class MyDelegate: AppJeevanNiyam {\n    kaam appPeecheGaya() {\n        rakhoData(key: \"lastState\", value: \"background\")\n    }\n    kaam memoryKamHai() {\n        likho(\"Freeing cache!\")\n    }\n}")
+            }
+
+            section {
+                heading("ChaiPrasar (Multi-Subscriber Pub/Sub)")
+                text("Broadcast a single event to multiple subscribers at once — great for shopping carts, live order status, and notifications. Use suno(handler) to subscribe, bhejo(value) to broadcast, and sunneWaleGinti() to count listeners.")
+                codeBlock("const orders = new ChaiPrasar();\norders.suno((msg) => console.log(\"Header:\", msg));\norders.suno((msg) => console.log(\"Toast:\", msg));\n\norders.bhejo(\"Masala Chai ready!\");\nconsole.log(orders.sunneWaleGinti()); // 2")
+            }
+
+            section {
+                heading("peecheChalaao & mukhyaMeinChalaao (Threading / GCD)")
+                text("Keep your app smooth and stutter-free: run heavy work on a background thread with peecheChalaao, then update the UI safely back on the main thread with mukhyaMeinChalaao.")
+                codeBlock("// iOS (uses DispatchQueue.global & DispatchQueue.main)\npeecheChalaao {\n    let data = \"Loaded 500 chai orders\"\n    mukhyaMeinChalaao {\n        print(\"UI updated:\", data)\n    }\n}")
+            }
+
+            section {
+                heading("rakhoData & laoData (Local Storage)")
+                text("Save and read simple key-value strings locally — backed by UserDefaults.standard on iOS, a key-value map on Android, and localStorage on Web.")
+                codeBlock("rakhoData(key: \"favChai\", value: \"Adrak Chai\")\npakka fav = laoData(key: \"favChai\") ?? \"Masala Chai\"\nlikho(\"Favourite: \\(fav)\")")
+            }
+
+            section {
+                heading("Navigation (ChaiYatra) & 3D (ChaiDrishya)")
+                grid {
+                    card {
+                        heading("ChaiYatra (Navigation Stack)")
+                        text("Push routes with aage(), pop with peeche(), and listen for changes with suno().")
+                        codeBlock("yatra.aage(\"/menu\")\nyatra.aage(\"/checkout\")\nyatra.peeche()")
+                    }
+                    card {
+                        heading("ChaiDrishya (Opt-in 3D Graphics)")
+                        text("Zero-cost when unused. Lightweight scene graph, camera, and animated meshes.")
+                        codeBlock("pakka scene = drishyaBanao()\nscene.jodo(dabbaMesh(\"kulhad\", 1.2))\nscene.ghumaao(\"kulhad\", 0.2, 0.4)")
+                    }
+                }
+            }
+
+            section {
+                heading("Web Pages + Backend Applications in Chai")
+                text("Chai is not just for mobile apps — you can build both the backend HTTP API and the frontend web page together.")
+                codeBlock("// backend/api.chai — Run with: node src/cli.js run backend/api.chai\nserver(3000) {\n    rasta GET \"/menu\"(req) {\n        wapas [\"items\": [\"Masala Chai\", \"Adrak Chai\", \"Cutting Chai\"]]\n    }\n    rasta GET \"/ask\"(req) {\n        pakka sawal = req.query.q ?? \"Best chai for monsoon?\"\n        pakka jawab = intezar puchho(sawal)\n        wapas [\"sawal\": sawal, \"jawab\": jawab]\n    }\n}")
+                codeBlock("import { ChaiDabba, ChaiUparNeeche, ChaiShabd, ChaiDabaao } from './chaiui.js';\nconst menu = await fetch('http://localhost:3000/menu').then(r => r.json());\nconst ui = ChaiDabba([\n  ChaiUparNeeche([\n    ChaiShabd(\"Menu: \" + menu.items.join(\", \")),\n    ChaiDabaao(\"Order Now\", () => alert(\"Chai on the way!\"))\n  ])\n]);\ndocument.getElementById(\"root\").appendChild(ui);")
             }
 
             footer {
-                text("Built by Shubhransh Gupta • Compiled from site/src/chaiui.chai • MIT License")
+                text("ChaiUI • iOS, Android & Web • Built by Shubhransh Gupta • Compiled from site/src/chaiui.chai • MIT License")
                 aajuBaju {
                     link("Home", "index.html")
-                    link("Source: site/src/chaiui.chai", "https://github.com/shubhransh-gupta/chai-lang/blob/release/site/src/chaiui.chai")
+                    link("Language Docs", "docs.html")
                     link("Deep Dive", "deep-dive.html")
+                    link("Source: site/src/chaiui.chai", "https://github.com/shubhransh-gupta/chai-lang/blob/release/site/src/chaiui.chai")
                 }
             }
         }
