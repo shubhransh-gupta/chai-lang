@@ -139,6 +139,7 @@
         <button class="preset-btn active" data-preset="hello" onclick="loadPreset('hello', this)">Hello</button>
         <button class="preset-btn" data-preset="counter" onclick="loadPreset('counter', this)">Counter</button>
         <button class="preset-btn" data-preset="order" onclick="loadPreset('order', this)">Order</button>
+        <button class="preset-btn" data-preset="md" onclick="loadPreset('md', this)">.md Spec</button>
         <button class="run-btn" onclick="execute()">Run &#9654;</button>
       </div>
     </header>
@@ -215,6 +216,20 @@ pakka total = subtotal + delivery
 likho("Dukaan: \\(dukaan)")
 likho("Subtotal: ₹\\(subtotal), Delivery: ₹\\(delivery)")
 likho("Kul Payment: ₹\\(total)")
+`,
+      md: `---
+title: Profile Screen
+classification: ui
+---
+
+# Profile Screen
+## Fields
+- naam: Text = "Shubhransh"
+- cups: Int = 4
+
+## Actions
+- Ek aur Chai
+- Share Profile
 `
     };
 
@@ -403,8 +418,83 @@ likho("Kul Payment: ₹\\(total)")
       return logs.length ? logs.join('\n') : '(Program ran with no output — try likho("Namaste!")!)';
     }
 
+    function compileMdToChai(md) {
+      let title = 'Feature';
+      let cls = 'model';
+      let body = md;
+      if (md.startsWith('---\n')) {
+        const end = md.indexOf('\n---', 4);
+        if (end !== -1) {
+          md.slice(4, end).split('\n').forEach((line) => {
+            const idx = line.indexOf(':');
+            if (idx === -1) return;
+            const k = line.slice(0, idx).trim().toLowerCase();
+            const v = line.slice(idx + 1).trim();
+            if (k === 'title' || k === 'name') title = v;
+            if (k === 'classification' || k === 'type') cls = v.toLowerCase();
+          });
+          body = md.slice(end + 4);
+        }
+      }
+      const sym = title.split(/[^A-Za-z0-9]+/).filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1)).join('') || 'Feature';
+      let section = '';
+      const fields = [], actions = [], invariants = [], rules = [];
+      body.split('\n').forEach((raw) => {
+        const line = raw.trim();
+        if (line.startsWith('# ') && title === 'Feature') title = line.slice(2).trim();
+        else if (line.startsWith('## ')) section = line.slice(3).trim().toLowerCase();
+        else if (line.startsWith('- ') || line.startsWith('* ')) {
+          const item = line.slice(2).trim();
+          if (section.includes('field') || section.includes('state')) {
+            const ci = item.indexOf(':');
+            if (ci !== -1) {
+              const name = item.slice(0, ci).trim();
+              const rhs = item.slice(ci + 1).trim();
+              const eq = rhs.indexOf('=');
+              fields.push(eq === -1 ? [name, rhs, null] : [name, rhs.slice(0, eq).trim(), rhs.slice(eq + 1).trim()]);
+            }
+          } else if (section.includes('invariant')) invariants.push(item);
+          else if (section.includes('rule') || section.includes('logic')) rules.push(item);
+          else if (section.includes('action') || section.includes('route') || section.includes('endpoint')) actions.push(item);
+        }
+      });
+      if (cls === 'ui' || cls === 'screen') {
+        let out = `// Compiled directly from Markdown (.md) -> .chai\nparda ${sym} {\n`;
+        fields.forEach(([n, t, d]) => { out += `    badlo ${n}: ${t} = ${d ?? (t === 'Int' ? '0' : '""')}\n`; });
+        out += `\n    dikhao {\n        uparNeeche {\n            text("${title}")\n`;
+        fields.forEach(([n]) => { out += `            text("${n}: \\(${n})")\n`; });
+        if (actions.length) {
+          out += `            aajuBaju {\n`;
+          actions.forEach((a) => { out += `                button("${a}") { likho("Action: ${a}") }\n`; });
+          out += `            }\n`;
+        }
+        return out + `        }\n    }\n}\n`;
+      }
+      if (cls === 'api' || cls === 'server') {
+        let out = `// Compiled directly from Markdown (.md) -> .chai server\nserver(3000) {\n`;
+        actions.forEach((a) => {
+          const parts = a.split(/\s+/);
+          const method = parts.length > 1 ? parts[0].toUpperCase() : 'GET';
+          const route = parts.length > 1 ? parts[1] : a;
+          out += `    rasta ${method} "${route}"(req) {\n        wapas "${method} ${route} OK"\n    }\n`;
+        });
+        return out + `}\n`;
+      }
+      let out = `// Compiled directly from Markdown (.md) -> .chai model\nmodel ${sym} {\n`;
+      fields.forEach(([n, t, d]) => { out += `    badlo ${n}: ${t} = ${d ?? '0'}\n`; });
+      if (invariants.length || rules.length) {
+        out += `\n    kaam verify() {\n`;
+        invariants.forEach((inv) => { out += `        pakkaDekh ${inv} warna { pheko "Invariant toota: ${inv}" }\n`; });
+        rules.forEach((r) => { out += `        // rule: ${r}\n`; });
+        out += `    }\n`;
+      }
+      return out + `}\n`;
+    }
+
     function execute() {
-      const src = document.getElementById('editor').value;
+      const rawInput = document.getElementById('editor').value;
+      const isMd = /^---\n[\s\S]*?\n---/m.test(rawInput) || /^#\s+/m.test(rawInput);
+      const src = isMd ? compileMdToChai(rawInput) : rawInput;
       const { ast, diagnostics } = parseSimpleAst(src);
       const diagEl = document.getElementById('diag');
       if (diagnostics.length) {
@@ -412,10 +502,12 @@ likho("Kul Payment: ₹\\(total)")
         diagEl.textContent = diagnostics[0];
       } else {
         diagEl.className = 'status';
-        diagEl.textContent = `Sahi hai! ${ast.body.length} nodes parsed, 0 errors.`;
+        diagEl.textContent = isMd
+          ? `Sahi hai! Compiled .md spec -> .chai (${ast.body.length} nodes, 0 AI cost).`
+          : `Sahi hai! ${ast.body.length} nodes parsed, 0 errors.`;
       }
       lastResults = {
-        run: diagnostics.length ? diagnostics.join('\n') : runInterpreter(src),
+        run: diagnostics.length ? diagnostics.join('\n') : (isMd ? `// Generated .chai from your Markdown spec:\n\n${src}` : runInterpreter(src)),
         swift: toSwift(src),
         kotlin: toKotlin(src),
         ast: JSON.stringify(ast, null, 2)

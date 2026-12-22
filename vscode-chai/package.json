@@ -1,10 +1,14 @@
 {
   "name": "chai-lang",
   "displayName": "Chai Language (.chai)",
-  "description": "Syntax highlighting, snippets, and editor support for Chai — the Swift-inspired Hinglish programming language.",
-  "version": "0.1.0",
+  "description": "Syntax highlighting, snippets, live Hinglish diagnostics, and completion via native `chai lsp` for Chai (.chai).",
+  "version": "0.5.0",
   "publisher": "chai-lang",
   "license": "MIT",
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:chai"
+  ],
   "engines": {
     "vscode": "^1.75.0"
   },
@@ -13,6 +17,16 @@
     "Snippets"
   ],
   "contributes": {
+    "configuration": {
+      "title": "Chai",
+      "properties": {
+        "chai.lspPath": {
+          "type": "string",
+          "default": "chai",
+          "description": "Path to the native `chai` compiler binary for `chai lsp` diagnostics and completion."
+        }
+      }
+    },
     "languages": [
       {
         "id": "chai",
