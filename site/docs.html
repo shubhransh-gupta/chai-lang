@@ -204,14 +204,35 @@ targets: [swift, kotlin, html]
 
         <section id="plugins">
           <h2>VS Code &amp; GitHub Marketplace Plugins</h2>
-          <p><strong>VS Code Extension:</strong> Located in <code>vscode-chai/</code> with syntax highlighting for <code>.chai</code>, bracket matching, and snippets. Package with <code>vsce package</code>.</p>
-          <p><strong>GitHub Action:</strong> Drop this into any repository's workflow using <code>shubhransh-gupta/chai-lang@main</code>:</p>
-          <pre><code>- uses: shubhransh-gupta/chai-lang@main
+          <pre><code>[.chai / .md Spec]
+   ├── VS Code Extension (vscode-chai/)  →  Syntax Highlighting + Snippets
+   └── GitHub Action (action.yml)        →  Auto-compile &amp; Agent PRs</code></pre>
+          <p><strong>1. Install VS Code Extension locally:</strong></p>
+          <pre><code>npm install -g @vscode/vsce
+cd vscode-chai &amp;&amp; vsce package
+code --install-extension chai-lang-0.1.0.vsix</code></pre>
+          <p><strong>2. Publish live to VS Code Marketplace (requires publisher PAT):</strong></p>
+          <pre><code>vsce login chai-lang
+vsce publish</code></pre>
+          <p><strong>3. GitHub Action (<code>shubhransh-gupta/chai-lang@release</code>):</strong></p>
+          <pre><code>- uses: shubhransh-gupta/chai-lang@release
   with:
     file: specs/profile-screen.md
     target: agent
     out: generated/profile
     gemini_api_key: ${{ secrets.GEMINI_API_KEY }}</code></pre>
+        </section>
+
+        <section id="llm-server">
+          <h2>LLM-Friendly Server Programming</h2>
+          <p>Chai includes a built-in <code>puchho(prompt)</code> helper inside backend <code>server</code> blocks so building an AI endpoint takes just a few lines:</p>
+          <pre><code>server(3000) {
+    rasta GET "/ask"(req) {
+        pakka sawal = req.query.q ?? "Ek line mein Chai ki tareef karo"
+        pakka jawab = intezar puchho(sawal)
+        wapas ["sawal": sawal, "jawab": jawab]
+    }
+}</code></pre>
         </section>
       </main>
     </div>

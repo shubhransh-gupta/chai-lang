@@ -70,8 +70,54 @@ npm test
 
 ## Plugins & Marketplace
 
-- **VS Code Extension:** [`vscode-chai/`](vscode-chai/) — `.chai` syntax highlighting, auto-closing pairs, and Hinglish snippets.
-- **GitHub Marketplace Action:** [`action.yml`](action.yml) — run Chai compiles or `agent` `.md` specs inside any repository workflow via `shubhransh-gupta/chai-lang@main`.
+```mermaid
+flowchart LR
+    A["Write .chai or .md spec"] --> B{"Choose Plugin"}
+    B -->|Local Editor| C["VS Code Extension\n(vscode-chai/)"]
+    B -->|CI / Automation| D["GitHub Action\n(action.yml)"]
+    C --> E["Syntax Highlighting\n+ Snippets + Pairs"]
+    D --> F["Auto-compile & Agent\nPRs on Every Push"]
+```
+
+### 1. Install the VS Code Extension (`.chai`)
+```bash
+# Option A: Install directly from local repo
+npm install -g @vscode/vsce
+cd vscode-chai && vsce package
+code --install-extension chai-lang-0.1.0.vsix
+
+# Option B: Publish live to VS Code Marketplace (requires publisher PAT)
+vsce login chai-lang
+vsce publish
+```
+
+### 2. Use the GitHub Action (`shubhransh-gupta/chai-lang@release`)
+```yaml
+- uses: shubhransh-gupta/chai-lang@release
+  with:
+    file: specs/profile-screen.md
+    target: agent
+    out: generated/profile
+    gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+```
+
+## LLM-Friendly Server Programming
+
+Build an AI-powered HTTP API in 10 lines with the built-in `puchho(...)` helper ([`examples/llm-server.chai`](examples/llm-server.chai)):
+
+```chai
+server(3000) {
+    rasta GET "/ask"(req) {
+        pakka sawal = req.query.q ?? "Ek line mein Chai ki tareef karo"
+        pakka jawab = intezar puchho(sawal)
+        wapas ["sawal": sawal, "jawab": jawab]
+    }
+}
+```
+
+## Credits & Co-Authors
+
+Special kudos and gratitude to **Sayana Chand.K** (`@schand-k`), the foundational co-author behind this concept, and to **Shubhransh Gupta** (`@shubhransh-gupta`).
 
 <p align="center">
   <img src="assets/chai-footer.svg" alt="Animated Chai Wave Footer" width="100%" />

@@ -1,0 +1,15 @@
+// Lightweight LLM-friendly Backend Server in Chai (.chai)
+// Set GEMINI_API_KEY in your env, then run:
+//   node src/cli.js run examples/llm-server.chai
+
+server(3000) {
+    rasta GET "/health"(req) {
+        wapas ["status": "ok", "lang": "chai"]
+    }
+
+    rasta GET "/ask"(req) {
+        pakka sawal = req.query.q ?? "Ek line mein Chai ki tareef karo"
+        pakka jawab = intezar puchho(sawal)
+        wapas ["sawal": sawal, "jawab": jawab]
+    }
+}
