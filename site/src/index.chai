@@ -16,6 +16,7 @@ parda ChaiMarketingHome {
                 link("Playground", "playground.html")
                 link("Docs", "docs.html")
                 link("ChaiUI", "chaiui.html")
+                link("ChaiServer", "chaiserver.html")
                 link("Deep Dive", "deep-dive.html")
                 link("Live Docs", "chai-live-docs.html")
                 link("GitHub", "https://github.com/shubhransh-gupta/chai-lang")
