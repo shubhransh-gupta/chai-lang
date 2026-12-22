@@ -4,7 +4,7 @@ import { generateJS } from './js.js';
 // Emits Chai's marketing design system (warm dark-roast palette + Instrument Serif / Inter / JetBrains Mono)
 
 export function generateHTML(ast, title = 'Chai App') {
-  const jsCode = generateJS(ast, { includeRuntime: true, mode: 'browser' });
+  const jsCode = generateJS(ast, { includeRuntime: true, mode: 'browser' }).replace(/<\/script/gi, '<\\/script');
   const pardas = ast.body.filter((s) => s.type === 'PardaDecl').map((s) => s.name);
   const mountScript = pardas.length > 0
     ? `${pardas[0]}(document.getElementById('app'));`
