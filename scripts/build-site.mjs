@@ -7,6 +7,7 @@ const pages = [
   { src: 'site/src/index.chai', out: 'site/index.html', title: 'Chai (.chai) — The Compiled Hinglish Programming Language' },
   { src: 'site/src/docs.chai', out: 'site/docs.html', title: 'Chai Documentation — v0.5.0 (.chai)' },
   { src: 'site/src/chaiui.chai', out: 'site/chaiui.html', title: 'ChaiUI Framework — Cross-Platform APIs (.chai)' },
+  { src: 'site/src/chaiserver.chai', out: 'site/chaiserver.html', title: 'ChaiServer Framework — Backend & JSON-RPC 2.0 (.chai)' },
   { src: 'site/src/deep-dive.chai', out: 'site/deep-dive.html', title: 'Chai Deep Dive — Architecture (.chai)' },
 ];
 

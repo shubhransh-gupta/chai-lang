@@ -1,0 +1,172 @@
+// ChaiServer Complete Backend & RPC Reference — Written 100% in Chai (.chai)!
+// Documents every method, option, middleware, status code, RPC error code, security header,
+// SSE streaming helper, rate limiter, metrics endpoint, LLM helper, and native chaiserver-rs engine.
+// Compiles directly to site/chaiserver.html via: npm run build:site
+
+parda ChaiServerPage {
+    dikhao {
+        container {
+            navbar("Chai", ".chai") {
+                link("Home", "index.html")
+                link("Playground", "playground.html")
+                link("Docs", "docs.html")
+                link("ChaiUI", "chaiui.html")
+                link("ChaiServer", "chaiserver.html")
+                link("Deep Dive", "deep-dive.html")
+                link("GitHub", "https://github.com/shubhransh-gupta/chai-lang")
+            }
+
+            hero {
+                badge("Compiled from site/src/chaiserver.chai • Zero External Dependencies • 15,178 req/s")
+                title("ChaiServer Framework")
+                subtitle("Chai's lightweight, zero-dependency, secure-by-default HTTP, REST, SSE & JSON-RPC 2.0 backend framework — available in both JS (frameworks/backend/chaiserver.js) and native Rust (chaiserver-rs).")
+            }
+
+            callout("info", "Complete 4-Platform Coverage: ChaiUI covers iOS (SwiftUI), Android (Jetpack Compose), and Web (ES Module). ChaiServer covers your entire Backend — REST APIs, JSON-RPC 2.0, live SSE streams, rate limiting, metrics, security headers, and multi-provider AI.")
+
+            section {
+                heading("Quick Start (Full Example)")
+                text("Spin up a complete HTTP + Middleware + CORS + Rate Limit + Metrics + AI backend in under 20 lines with zero npm packages:")
+                codeBlock("import { ChaiServer } from './frameworks/backend/chaiserver.js';\n\nconst app = new ChaiServer({ port: 3000, host: '127.0.0.1' })\n  .sabkoAllow('*')\n  .seemaaLagao({ max: 60, windowMs: 60000 })\n  .gintiChaluKaro('/ginti');\n\n// Middleware (runs before every route; return false to stop pipeline)\napp.pehle((req) => {\n  console.log(req.method + ' ' + req.path);\n});\n\n// GET /health\napp.laao('/health', () => ({ status: 'ok', framework: 'ChaiServer' }));\n\n// Dynamic :param segment\napp.laao('/chai/:flavour', (req) => ({\n  flavour: req.params.flavour,\n  price: 20\n}));\n\n// Provider-agnostic AI route (Anthropic, OpenAI, OpenRouter, Gemini, or local Ollama)\napp.laao('/ask', async (req) => app.puchho(req.query.q ?? 'Ek line mein Chai!'));\n\nawait app.chaluKaro();")
+            }
+
+            section {
+                heading("Complete Method-by-Method API Reference")
+                text("Every single public method on ChaiServer, its exact signature, parameters, defaults, and behavior:")
+                table(
+                    ["Method / Signature", "Default / Return", "Exact Behavior"],
+                    [
+                        ["new ChaiServer({ port, host })", "port: 3000, host: '127.0.0.1'", "Creates a server instance with empty route table, RPC map, middleware list, rate-limit buckets, and ginti counters."],
+                        ["app.pehle(fn)", "returns this (chainable)", "Registers async/sync middleware (req, res) running in order before every route. Return false or end res to stop the pipeline."],
+                        ["app.sabkoAllow(origin)", "origin: '*' -> returns this", "Sets Access-Control-Allow-Origin, Methods (GET,POST,PUT,DELETE,OPTIONS), and Headers (Content-Type, Authorization). Auto-responds 204 to OPTIONS."],
+                        ["app.rasta(method, pattern, handler)", "returns this (chainable)", "Registers any HTTP method route. Converts :param segments into regex capture groups and URL-decodes them into req.params."],
+                        ["app.laao(pattern, handler)", "GET route -> returns this", "Shorthand for app.rasta('GET', pattern, handler)."],
+                        ["app.bhejo(pattern, handler)", "POST route -> returns this", "Shorthand for app.rasta('POST', pattern, handler)."],
+                        ["app.badloRasta(pattern, handler)", "PUT route -> returns this", "Shorthand for app.rasta('PUT', pattern, handler)."],
+                        ["app.hataao(pattern, handler)", "DELETE route -> returns this", "Shorthand for app.rasta('DELETE', pattern, handler)."],
+                        ["app.bulao(name, handler)", "returns this (chainable)", "Registers a named JSON-RPC 2.0 procedure inside this.rpcMethods."],
+                        ["app.rpcChaluKaro(path)", "path: '/rpc' -> returns this", "Mounts a POST endpoint validating jsonrpc: '2.0' and string method, dispatching to registered procedures."],
+                        ["app.dhaar(path, handler)", "SSE stream -> returns this", "Mounts a live Server-Sent Events (text/event-stream) GET route passing bhejoEvent(event, data), req, res."],
+                        ["app.seemaaLagao({ max, windowMs })", "max: 60, windowMs: 60000", "Sliding-window rate limiter keyed by x-forwarded-for (fallback 'local'). Returns HTTP 429 when exceeded."],
+                        ["app.gintiChaluKaro(path)", "path: '/ginti' -> returns this", "Exposes live uptime (chalteHueSeconds), requests, errors, rpcKaam list, and raste count."],
+                        ["await app.puchho(prompt, env)", "{ provider, text }", "Provider-agnostic LLM helper auto-detecting Anthropic, OpenAI, OpenRouter, Gemini, Ollama/LM Studio, or offline fallback."],
+                        ["await app.chaluKaro()", "Promise<ChaiServer>", "Starts HTTP server listening on host:port and resolves with this (updating this.port to the bound port)."],
+                        ["await app.bandKaro()", "Promise<void>", "Gracefully closes the active HTTP server."]
+                    ]
+                )
+            }
+
+            section {
+                heading("Request Object (req) & Body Parsing")
+                text("Every middleware and route handler receives a clean, pre-parsed req object:")
+                table(
+                    ["Property", "Type", "Details"],
+                    [
+                        ["req.method", "String", "Uppercase HTTP verb (GET, POST, PUT, DELETE, OPTIONS)."],
+                        ["req.path", "String", "Parsed URL pathname (e.g. '/chai/masala')."],
+                        ["req.query", "Object", "Key-value dictionary of URL query parameters (?q=hello)."],
+                        ["req.headers", "Object", "Raw Node HTTP request headers (lowercased keys)."],
+                        ["req.params", "Object", "Decoded dynamic :param segments extracted from the matched route."],
+                        ["req.body", "Object | String | null", "Auto-parsed JSON for POST/PUT/DELETE. Falls back to raw UTF-8 string if invalid JSON; null for GET/HEAD/OPTIONS."]
+                    ]
+                )
+            }
+
+            section {
+                heading("JSON-RPC 2.0 Endpoint (bulao & rpcChaluKaro)")
+                text("Register remote procedures once and expose them over a single POST endpoint with strict JSON-RPC 2.0 validation:")
+                codeBlock("app.bulao('chai.bill', ({ cups = 1, price = 20 }) => ({\n  cups,\n  total: cups * price\n})).rpcChaluKaro('/rpc');\n\n// Call it with curl:\ncurl -X POST http://127.0.0.1:3000/rpc \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"jsonrpc\":\"2.0\",\"method\":\"chai.bill\",\"params\":{\"cups\":3},\"id\":1}'")
+                table(
+                    ["Case", "HTTP Status", "RPC Error Code", "Message Returned"],
+                    [
+                        ["Valid call", "200 OK", "—", "{ jsonrpc: '2.0', result, id }"],
+                        ["Missing jsonrpc: '2.0' or method", "400 Bad Request", "-32600", "Galat JSON-RPC 2.0 request"],
+                        ["Unknown procedure name", "404 Not Found", "-32601", "Kaam nahi mila: <method>"],
+                        ["Handler throws an exception", "500 Server Error", "-32000", "err.message"]
+                    ]
+                )
+            }
+
+            section {
+                heading("Live Streaming (SSE dhaar), Rate Limiting & Metrics")
+                grid {
+                    card {
+                        heading("Server-Sent Events (dhaar)")
+                        text("Automatically sets Content-Type: text/event-stream; charset=utf-8, Cache-Control: no-cache, and Connection: keep-alive.")
+                        codeBlock("app.dhaar('/live', async (bhejoEvent) => {\n  bhejoEvent('status', { step: 'ubal raha hai' });\n  bhejoEvent('status', { step: 'ready' });\n});")
+                    }
+                    card {
+                        heading("Rate Limiter (seemaaLagao)")
+                        text("Tracks per-client buckets inside the time window. Exceeding max returns HTTP 429 with: 'Bahut zyada requests — thoda ruk jao bhai!'.")
+                        codeBlock("app.seemaaLagao({\n  max: 60,\n  windowMs: 60000\n});")
+                    }
+                    card {
+                        heading("Metrics Endpoint (/ginti)")
+                        text("Returns live JSON telemetry with zero external APM agent required.")
+                        codeBlock("{\n  \"chalteHueSeconds\": 142,\n  \"requests\": 1024,\n  \"errors\": 0,\n  \"rpcKaam\": [\"chai.bill\"],\n  \"raste\": 6\n}")
+                    }
+                }
+            }
+
+            section {
+                heading("Built-In Security Headers & Default Error Responses")
+                text("Every response applies hardening headers automatically before your middleware or route runs:")
+                table(
+                    ["Header", "Value", "Why It Matters"],
+                    [
+                        ["X-Content-Type-Options", "nosniff", "Stops browsers from MIME-sniffing responses."],
+                        ["X-Frame-Options", "DENY", "Blocks clickjacking inside iframes."],
+                        ["Referrer-Policy", "strict-origin-when-cross-origin", "Protects full URLs from leaking cross-origin."],
+                        ["Content-Type", "application/json; charset=utf-8", "Consistent UTF-8 JSON encoding (overridden to event-stream for SSE)."],
+                        ["X-Request-Id", "crypto.randomUUID()", "Unique trace ID attached to every single request."]
+                    ]
+                )
+                callout("tip", "Default Error JSON: Unmatched routes return HTTP 404 { error: 'Rasta nahi mila!', path }. Uncaught exceptions increment ginti.errors and return HTTP 500 { error: 'Server galti', message }.")
+            }
+
+            section {
+                heading("Native Rust Backend Engine (chaiserver-rs)")
+                text("Need raw native throughput? Chai ships a zero-dependency Rust server crate at chaiserver-rs/ with a bounded ThreadPool, HTTP/1.1 keep-alive, and TCP_NODELAY:")
+                table(
+                    ["Metric / Env Var", "Value / Behavior"],
+                    [
+                        ["Throughput (Apple Silicon, 1,000 req, 20 concurrent)", "15,178 req/sec"],
+                        ["Latency (keep-alive)", "p50: 1.07 ms  •  p95: 1.55 ms  •  p99: 10.49 ms"],
+                        ["CHAI_WORKERS", "Configures bounded worker thread pool size."],
+                        ["External Rust Crates", "0 (pure Rust std)"]
+                    ]
+                )
+                codeBlock("# Build and test the native Rust backend engine\ncd chaiserver-rs\ncargo test\ncargo build --release")
+            }
+
+            section {
+                heading("ChaiServer vs Express vs Fastify vs Standalone RPC")
+                table(
+                    ["Capability", "ChaiServer", "Express", "Fastify", "Standalone RPC"],
+                    [
+                        ["REST (GET/POST/PUT/DELETE + :params)", "Built-in", "Built-in", "Built-in", "Needs add-on"],
+                        ["JSON-RPC 2.0 (bulao + rpcChaluKaro)", "Built-in", "Add-on", "Add-on", "Built-in"],
+                        ["Live Streaming (SSE dhaar)", "Built-in", "Manual", "Plugin", "Stream RPC"],
+                        ["Rate Limiting (seemaaLagao)", "Built-in", "Add-on", "Plugin", "Proxy/Add-on"],
+                        ["Metrics (/ginti)", "Built-in", "Add-on", "Plugin", "Add-on"],
+                        ["Request ID (X-Request-Id)", "Built-in", "Add-on", "Built-in", "Add-on"],
+                        ["Security Headers (default)", "Built-in", "helmet", "Plugin", "Manual"],
+                        ["Multi-Provider LLM (puchho)", "Built-in", "Manual", "Manual", "Manual"],
+                        ["External npm dependencies", "0", "30+", "20+", "Varies"]
+                    ]
+                )
+            }
+
+            footer {
+                text("ChaiServer • Zero-Dependency Backend & RPC • Built by Shubhransh Gupta • Compiled from site/src/chaiserver.chai • MIT License")
+                aajuBaju {
+                    link("Home", "index.html")
+                    link("Docs", "docs.html")
+                    link("ChaiUI", "chaiui.html")
+                    link("Deep Dive", "deep-dive.html")
+                    link("Source: site/src/chaiserver.chai", "https://github.com/shubhransh-gupta/chai-lang/blob/release/site/src/chaiserver.chai")
+                }
+            }
+        }
+    }
+}
