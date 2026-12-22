@@ -1,0 +1,271 @@
+mod ast;
+mod codegen;
+mod lexer;
+mod parser;
+mod tokens;
+
+use std::env;
+use std::fs;
+use std::path::{Path, PathBuf};
+use std::process::{self, Command};
+
+fn print_help() {
+    println!(
+        "Chai v0.2.0 (Native Rust Compiler)
+
+Usage:
+  chai check <file.chai>                         Syntax-check a Chai file
+  chai build <file.chai> -t <swift|kotlin|ast>   Transpile to target language
+  chai compile <file.chai> [-o <binary>]         Compile to native machine-code binary
+  chai init <ios|android> <dir> [file.chai]      Scaffold runnable Xcode or Android Gradle project
+  chai help                                      Show this help"
+    );
+}
+
+fn get_flag(args: &[String], flags: &[&str]) -> Option<String> {
+    for i in 0..args.len() {
+        if flags.contains(&args[i].as_str()) {
+            return args.get(i + 1).cloned();
+        }
+    }
+    None
+}
+
+fn read_chai(file_path: &str) -> (String, ast::Program) {
+    let source = fs::read_to_string(file_path).unwrap_or_else(|e| {
+        eprintln!("Error reading {file_path}: {e}");
+        process::exit(1);
+    });
+    let tokens = lexer::tokenize(&source).unwrap_or_else(|e| {
+        eprintln!("LexerError: {e}");
+        process::exit(1);
+    });
+    let program = parser::parse(&tokens).unwrap_or_else(|e| {
+        eprintln!("ParseError: {e}");
+        process::exit(1);
+    });
+    (source, program)
+}
+
+fn compile_native(file_path: &str, out_path: Option<String>) {
+    let (_, program) = read_chai(file_path);
+    let swift_code = codegen::swift::generate_swift(&program);
+    let tmp_swift = env::temp_dir().join(format!("chai_native_{}.swift", process::id()));
+    let stem = Path::new(file_path)
+        .file_stem()
+        .and_then(|s| s.to_str())
+        .unwrap_or("app");
+    let target_bin = out_path
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from("dist").join(stem));
+    if let Some(parent) = target_bin.parent() {
+        if !parent.as_os_str().is_empty() {
+            let _ = fs::create_dir_all(parent);
+        }
+    }
+    fs::write(&tmp_swift, swift_code).expect("Failed to write temp Swift file");
+    let status = Command::new("swiftc")
+        .arg("-O")
+        .arg(&tmp_swift)
+        .arg("-o")
+        .arg(&target_bin)
+        .status()
+        .expect("Failed to invoke swiftc");
+    let _ = fs::remove_file(&tmp_swift);
+    if !status.success() {
+        process::exit(status.code().unwrap_or(1));
+    }
+    println!("Compiled native binary: {}", target_bin.display());
+}
+
+fn init_project(platform: &str, dir: &str, file_path: Option<&str>) {
+    let src_file = file_path.unwrap_or("examples/chai-counter.chai");
+    let (_, program) = read_chai(src_file);
+    let screen = program
+        .body
+        .iter()
+        .find_map(|s| match s {
+            ast::Stmt::Parda { name, .. } => Some(name.clone()),
+            _ => None,
+        })
+        .unwrap_or_else(|| "ChaiCounter".into());
+    let root = Path::new(dir);
+
+    match platform {
+        "ios" => {
+            let src_dir = root.join("Sources/ChaiApp");
+            fs::create_dir_all(&src_dir).expect("create ios dir");
+            fs::write(
+                src_dir.join(format!("{screen}.swift")),
+                codegen::swift::generate_swift(&program),
+            )
+            .unwrap();
+            fs::write(
+                src_dir.join("ChaiApp.swift"),
+                format!("import SwiftUI\n\n@main\nstruct ChaiApp: App {{\n    var body: some Scene {{\n        WindowGroup {{ {screen}() }}\n    }}\n}}\n"),
+            )
+            .unwrap();
+            fs::write(
+                root.join("Package.swift"),
+                "// swift-tools-version: 5.9\nimport PackageDescription\n\nlet package = Package(\n    name: \"ChaiApp\",\n    platforms: [.iOS(.v16), .macOS(.v13)],\n    targets: [.executableTarget(name: \"ChaiApp\", path: \"Sources/ChaiApp\")]\n)\n",
+            )
+            .unwrap();
+            println!("Scaffolded iOS SwiftUI project at {}", root.display());
+        }
+        "android" => {
+            let pkg_dir = root.join("app/src/main/java/dev/chai/app");
+            fs::create_dir_all(&pkg_dir).expect("create android dir");
+            fs::write(
+                pkg_dir.join(format!("{screen}.kt")),
+                format!(
+                    "package dev.chai.app\n\n{}",
+                    codegen::kotlin::generate_kotlin(&program)
+                ),
+            )
+            .unwrap();
+            fs::write(
+                pkg_dir.join("MainActivity.kt"),
+                format!("package dev.chai.app\n\nimport android.os.Bundle\nimport androidx.activity.ComponentActivity\nimport androidx.activity.compose.setContent\nimport androidx.compose.material3.MaterialTheme\n\nclass MainActivity : ComponentActivity() {{\n    override fun onCreate(savedInstanceState: Bundle?) {{\n        super.onCreate(savedInstanceState)\n        setContent {{ MaterialTheme {{ {screen}() }} }}\n    }}\n}}\n"),
+            )
+            .unwrap();
+            println!("Scaffolded Android Jetpack Compose project at {}", root.display());
+        }
+        _ => {
+            eprintln!("Unknown platform '{platform}'. Use: ios or android");
+            process::exit(1);
+        }
+    }
+}
+
+fn main() {
+    let args: Vec<String> = env::args().collect();
+    let cmd = args.get(1).map(String::as_str).unwrap_or("help");
+
+    match cmd {
+        "help" | "-h" | "--help" => print_help(),
+        "check" => {
+            let file = args.get(2).unwrap_or_else(|| {
+                eprintln!("Usage: chai check <file.chai>");
+                process::exit(1);
+            });
+            read_chai(file);
+            println!("Sahi hai! No syntax errors in {file}");
+        }
+        "compile" => {
+            let file = args.get(2).unwrap_or_else(|| {
+                eprintln!("Usage: chai compile <file.chai> [-o <binary>]");
+                process::exit(1);
+            });
+            let out = get_flag(&args[2..], &["-o", "--out"]);
+            compile_native(file, out);
+        }
+        "build" => {
+            let file = args.get(2).unwrap_or_else(|| {
+                eprintln!("Usage: chai build <file.chai> -t <swift|kotlin|ast> [-o <out>]");
+                process::exit(1);
+            });
+            let target = get_flag(&args[2..], &["-t", "--target"]).unwrap_or_else(|| "swift".into());
+            let out = get_flag(&args[2..], &["-o", "--out"]);
+            let (_, program) = read_chai(file);
+            let output = match target.as_str() {
+                "swift" | "ios" => codegen::swift::generate_swift(&program),
+                "kotlin" | "android" => codegen::kotlin::generate_kotlin(&program),
+                "ast" => format!("{:#?}", program),
+                other => {
+                    eprintln!("Unknown target '{other}'. Use: swift, kotlin, ast");
+                    process::exit(1);
+                }
+            };
+            if let Some(out_file) = out {
+                fs::write(&out_file, output).expect("Failed to write output file");
+                println!("Wrote {target} output to {out_file}");
+            } else {
+                print!("{output}");
+            }
+        }
+        "init" => {
+            let platform = args.get(2).unwrap_or_else(|| {
+                eprintln!("Usage: chai init <ios|android> <dir> [file.chai]");
+                process::exit(1);
+            });
+            let dir = args.get(3).unwrap_or_else(|| {
+                eprintln!("Usage: chai init <ios|android> <dir> [file.chai]");
+                process::exit(1);
+            });
+            let file = args.get(4).map(String::as_str);
+            init_project(platform, dir, file);
+        }
+        other => {
+            eprintln!("Unknown command '{other}'. Run 'chai help'.");
+            process::exit(1);
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parses_core_hinglish_and_emits_swift() {
+        let src = r#"
+pakka naam: Text = "Aarav"
+badlo cups: Int = 2
+kaam bill(cups: Int) -> Int {
+    wapas cups * 20
+}
+likho("Namaste \(naam): \(bill(cups: cups))")
+"#;
+        let tokens = lexer::tokenize(src).unwrap();
+        let ast = parser::parse(&tokens).unwrap();
+        let swift = codegen::swift::generate_swift(&ast);
+        assert!(swift.contains("let naam: String = \"Aarav\""));
+        assert!(swift.contains("var cups: Int = 2"));
+        assert!(swift.contains("func bill(cups: Int) -> Int"));
+        assert!(swift.contains("print(\"Namaste \\(naam): \\(bill(cups: cups))\")"));
+    }
+
+    #[test]
+    fn parses_arc_defer_guard_and_async() {
+        let src = r#"
+class Cup {
+    pakka naam: Text
+    kamzor badlo owner: Person? = khali
+}
+saath kaam fetch() -> Text {
+    aakhir { likho("done") }
+    pakkaDekh sahi warna { wapas "" }
+    wapas "Masala"
+}
+"#;
+        let tokens = lexer::tokenize(src).unwrap();
+        let ast = parser::parse(&tokens).unwrap();
+        let swift = codegen::swift::generate_swift(&ast);
+        assert!(swift.contains("weak var owner: Person? = nil"));
+        assert!(swift.contains("func fetch() async -> String"));
+        assert!(swift.contains("defer {"));
+        assert!(swift.contains("guard true else {"));
+    }
+
+    #[test]
+    fn emits_kotlin_compose_from_parda() {
+        let src = r#"
+parda ChaiCounter {
+    badlo cups: Int = 0
+    dikhao {
+        uparNeeche {
+            text("Cups: \(cups)")
+            button("Add") { cups = cups + 1 }
+        }
+    }
+}
+"#;
+        let tokens = lexer::tokenize(src).unwrap();
+        let ast = parser::parse(&tokens).unwrap();
+        let kt = codegen::kotlin::generate_kotlin(&ast);
+        assert!(kt.contains("@Composable"));
+        assert!(kt.contains("fun ChaiCounter()"));
+        assert!(kt.contains("Column {"));
+        assert!(kt.contains("Button(onClick ="));
+    }
+}

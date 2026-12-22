@@ -1,0 +1,16 @@
+[package]
+name = "chai"
+version = "0.2.0"
+edition = "2021"
+description = "Chai (.chai) — Native Rust compiler for the everyday Hinglish programming language targeting Native/LLVM, iOS (SwiftUI), Android (Jetpack Compose), and Web."
+license = "MIT"
+repository = "https://github.com/shubhransh-gupta/chai-lang"
+
+[[bin]]
+name = "chai"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true

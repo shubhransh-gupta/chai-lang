@@ -12,11 +12,13 @@ permissions:
 
 jobs:
   daily-chai-gemini-doc:
-    name: Brew Daily Chai Doc (Gemini AI)
+    name: Brew Daily Chai Doc (PR)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: release
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -28,28 +30,38 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node .github/scripts/daily-chai-doc.mjs
 
-      - name: Commit & push daily Chai doc
+      - name: Open Pull Request for daily doc
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git config user.name "chai-helios-bot"
-          git config user.email "54713516+shubhransh-gupta@users.noreply.github.com"
-          git add docs/daily/
-          if git diff --cached --quiet; then
+          DATE=$(date -u +%Y-%m-%d)
+          BRANCH="docs/daily-chai-${DATE}-${{ github.run_number }}"
+          if git diff --quiet docs/daily/ && [ -z "$(git ls-files --others --exclude-standard docs/daily/)" ]; then
             echo "No new daily doc to commit."
             exit 0
           fi
-          DATE=$(date -u +%Y-%m-%d)
-          git commit -m "docs(chai): brew daily journal for ${DATE}"
-          git push origin main
+          git config user.name "chai-helios-bot"
+          git config user.email "54713516+shubhransh-gupta@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add docs/daily/
+          git commit -m "docs(chai): brew daily journal for ${DATE}
+
+          Co-authored-by: Sayana Chand.K <87315927+schand-k@users.noreply.github.com>"
+          git push -u origin "$BRANCH"
+          gh pr create --base release --head "$BRANCH" \
+            --title "docs(chai): daily journal ${DATE}" \
+            --body "Automatically brewed daily Chai journal for ${DATE}.
+
+          Co-authored-by: Sayana Chand.K <87315927+schand-k@users.noreply.github.com>"
 
   helios-daily-pr:
     name: Helios Daily Tech Digest PR
-    needs: daily-chai-gemini-doc
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: release
           fetch-depth: 0
 
       - name: Run Helios Daily PR Action
@@ -57,7 +69,7 @@ jobs:
         with:
           topics: "swift,kotlin,compiler,programming-languages"
           max_items: "5"
-          base_branch: "main"
+          base_branch: "release"
           auto_merge: "true"
           merge_method: "squash"
           github_token: ${{ secrets.GITHUB_TOKEN }}
