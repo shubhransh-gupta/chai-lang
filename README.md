@@ -100,6 +100,21 @@ Every sample project is written **100% in `.chai` files** — run `./build.sh` i
 
 ---
 
+## 🚀 Install Chai (`v0.3.0`)
+
+```bash
+# 1. One-line curl installer (macOS Apple Silicon)
+curl -fsSL https://raw.githubusercontent.com/shubhransh-gupta/chai-lang/release/scripts/install.sh | bash
+
+# 2. Homebrew (macOS)
+brew install --formula https://raw.githubusercontent.com/shubhransh-gupta/chai-lang/release/packaging/homebrew/chai.rb
+
+# 3. Direct download from GitHub Releases
+#    https://github.com/shubhransh-gupta/chai-lang/releases/tag/v0.3.0
+tar -xzf chai-v0.3.0-macos-arm64.tar.gz
+sudo mv chai /usr/local/bin/chai
+```
+
 ## 🚀 Getting Started
 
 ```bash
