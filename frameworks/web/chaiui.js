@@ -1,5 +1,6 @@
 // ChaiUI for Web (Zero-dependency ES Module — Pure Everyday Hinglish APIs)
 // Parity with Apple (frameworks/apple/ChaiUI) and Android (frameworks/android/chaiui/ChaiUI.kt)
+export * from './chaiui-kit.js';
 
 // --- 1. App Jeevan (Browser Lifecycle) ---
 export function jeevanJodo(delegate = {}) {
