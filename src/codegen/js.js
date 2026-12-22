@@ -229,7 +229,7 @@ export function generateJS(ast, options = {}) {
     'toggle', 'slider', 'select', 'avatar', 'chip', 'progress', 'image', 'icon',
     'alert', 'toast', 'modal', 'skeleton', 'emptyState',
     'table', 'stat', 'accordion', 'callout', 'breadcrumbs', 'copyButton',
-    'split', 'zstack', 'scroll',
+    'split', 'zstack', 'scroll', 'sidebar', 'sideGroup', 'sideLink', 'docMain', 'docSection',
   ];
 
   function emitChildren(expr) {
@@ -263,9 +263,12 @@ export function generateJS(ast, options = {}) {
       const containerNodes = [
         'uparNeeche', 'aajuBaju', 'dabba', 'container', 'hero',
         'tabRow', 'codeWindow', 'grid', 'card', 'section', 'footer',
-        'split', 'zstack', 'scroll',
+        'split', 'zstack', 'scroll', 'sidebar', 'docMain',
       ];
       if (containerNodes.includes(name)) return `__boliUI.${name}([${emitChildren(expr)}])`;
+      if (name === 'docSection') return `__boliUI.docSection(${arg(0, '""')}, [${emitChildren(expr)}])`;
+      if (name === 'sideGroup') return `__boliUI.sideGroup(${arg(0, '""')})`;
+      if (name === 'sideLink') return `__boliUI.sideLink(${arg(0, '""')}, ${arg(1, '"#"')})`;
       if (name === 'navbar') return `__boliUI.navbar(${arg(0, '"Chai"')}, ${arg(1, '".chai"')}, [${emitChildren(expr)}])`;
       if (['text', 'badge', 'title', 'heading', 'subtitle', 'codeBlock', 'copyButton', 'toast'].includes(name)) {
         return `__boliUI.${name}(${arg(0)})`;
@@ -678,6 +681,11 @@ const __boliUI = {
     return b;
   },
   split(children) { return this.__el('div', 'chai-split', children); },
+  sidebar(children) { return this.__el('aside', 'chai-sidebar', children); },
+  sideGroup(title) { const d = this.__el('div', 'chai-side-group'); d.textContent = String(title); return d; },
+  sideLink(label, href) { const a = this.__el('a', 'chai-side-link'); a.href = String(href || '#'); a.textContent = String(label); return a; },
+  docMain(children) { return this.__el('main', 'chai-docs-main', children); },
+  docSection(id, children) { const s = this.__el('section', 'chai-doc-section', children); if (id) s.id = String(id); return s; },
   zstack(children) { return this.__el('div', 'chai-zstack', children); },
   scroll(children) { return this.__el('div', 'chai-scroll', children); }
 };`;

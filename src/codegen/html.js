@@ -37,6 +37,7 @@ export function generateHTML(ast, title = 'Chai App') {
       --cream: #fff4e6;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       background: var(--bg);
       color: var(--text);
@@ -46,9 +47,12 @@ export function generateHTML(ast, title = 'Chai App') {
       -webkit-font-smoothing: antialiased;
     }
     .chai-container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .chai-container:has(.chai-sidebar) { max-width: 1360px; padding: 0 32px; }
     .chai-nav {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 24px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 16px;
+      padding: 20px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 16px;
+      position: sticky; top: 0; background: rgba(20, 14, 10, 0.92);
+      backdrop-filter: blur(10px); z-index: 20;
     }
     .chai-logo {
       font-family: 'Instrument Serif', Georgia, serif;
@@ -267,9 +271,36 @@ export function generateHTML(ast, title = 'Chai App') {
     .cn { color: #e5c07b; }
     .cf { color: #8ab4f8; }
 
-    /* Composition Layouts */
-    .chai-split { display: grid; grid-template-columns: 240px 1fr; gap: 28px; align-items: start; width: 100%; }
-    @media (max-width: 820px) { .chai-split { grid-template-columns: 1fr; } }
+    /* Composition & Documentation Sidebar Layouts */
+    .chai-split { display: grid; grid-template-columns: 260px 1fr; gap: 56px; align-items: start; width: 100%; padding: 40px 0 88px; }
+    @media (max-width: 960px) { .chai-split { grid-template-columns: 1fr; gap: 28px; padding: 28px 0 64px; } .chai-sidebar { position: static !important; } }
+    .chai-sidebar { position: sticky; top: 92px; align-self: start; display: flex; flex-direction: column; }
+    .chai-side-group {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--cardamom); margin: 20px 0 8px;
+    }
+    .chai-side-group:first-child { margin-top: 0; }
+    .chai-side-link {
+      display: block; color: var(--muted); text-decoration: none; font-size: 14px;
+      padding: 6px 12px; border-radius: 6px; border-left: 2px solid transparent;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .chai-side-link:hover {
+      color: var(--cream); background: rgba(224, 123, 57, 0.08); border-left-color: var(--chai);
+    }
+    .chai-docs-main { min-width: 0; display: flex; flex-direction: column; }
+    .chai-doc-section { margin-bottom: 64px; scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 14px; }
+    .chai-doc-section > .chai-title { text-align: left; margin: 0 0 4px; max-width: none; font-size: clamp(38px, 4.8vw, 56px); }
+    .chai-doc-section > .chai-heading {
+      text-align: left; font-size: 34px; margin: 0 0 4px; padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .chai-doc-section > .chai-text { font-size: 15.5px; line-height: 1.72; max-width: 820px; }
+    .chai-doc-section > .chai-pre {
+      border: 1px solid var(--border); border-radius: 12px; background: var(--code-bg);
+      padding: 20px 22px; margin: 6px 0;
+    }
+    .chai-doc-section > .chai-grid { margin-top: 8px; }
     .chai-zstack { position: relative; display: inline-grid; }
     .chai-zstack > * { grid-area: 1 / 1; }
     .chai-scroll { overflow-x: auto; overflow-y: auto; max-height: 480px; }

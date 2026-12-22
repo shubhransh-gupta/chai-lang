@@ -1,5 +1,5 @@
 // Chai Deep-Dive Guide — Written 100% in Chai (.chai)!
-// Full unabridged reference restored from git history (5b10b40) and upgraded for v0.5.0.
+// Exact sticky-sidebar layout matching the original HTML docs design.
 // Compiles directly to site/deep-dive.html via: npm run build:site
 
 parda ChaiDeepDivePage {
@@ -10,118 +10,130 @@ parda ChaiDeepDivePage {
                 link("Playground", "playground.html")
                 link("Docs", "docs.html")
                 link("ChaiUI", "chaiui.html")
+                link("ChaiServer", "chaiserver.html")
                 link("Deep Dive", "deep-dive.html")
-                link("Live Docs", "chai-live-docs.html")
                 link("GitHub", "https://github.com/shubhransh-gupta/chai-lang")
             }
 
-            hero {
-                badge("Compiled from site/src/deep-dive.chai • Chai v0.5.0")
-                title("Chai Deep-Dive Guide")
-                subtitle("Every framework, every API, and every technical term explained in simple English — across Web, Backend, RPC, iOS, Android, Chai 2040, and Rust SDKs.")
-            }
+            split {
+                sidebar {
+                    sideGroup("Deep Dive")
+                    sideLink("Glossary (Plain English)", "#glossary")
+                    sideLink("Web Framework", "#web")
+                    sideLink("Backend Framework", "#backend")
+                    sideLink("RPC Framework (JSON-RPC 2.0)", "#rpc")
+                    sideLink("iOS & Android", "#mobile")
+                    sideLink("GitHub Packages", "#packages")
+                    sideLink("Chai 2040 & .md", "#chai-2040")
+                    sideLink("Rust SDKs & FFI", "#rust-sdks")
+                }
 
-            section {
-                heading("Glossary (Plain English)")
-                table(
-                    ["Term", "Plain English Meaning"],
-                    [
-                        ["Compiler (chai-rs)", "Translates .chai files into fast native binaries or platform code before users run them."],
-                        ["AST", "Structured tree of your code produced by the parser so backends can emit Swift, Kotlin, or JS cleanly."],
-                        ["ARC", "Automatic Reference Counting — frees memory as soon as nothing references an object (zero GC pauses)."],
-                        ["kamzor (weak)", "Non-owning reference that stops two objects from keeping each other alive forever (prevents leaks)."],
-                        ["aakhir (defer)", "Runs cleanup code right before a function exits, even on an early return."],
-                        ["pakkaDekh (guard)", "Early-exit safety check at the top of a function."],
-                        ["Optional (Text? / khali)", "A value that may be empty. Forces safe handling with ?? so apps don't crash on nulls."],
-                        ["GCD", "Grand Central Dispatch thread queues (peecheChalaao / mukhyaMeinChalaao)."],
-                        ["Pub/Sub", "One publisher broadcasts (bhejo) to many subscribers (suno) at once."],
-                        ["Middleware (pehle)", "Functions running before every backend route (logging, auth, CORS, rate limit)."],
-                        ["CORS", "Browser security rule defining which origins can call your API."],
-                        ["Rate Limiting", "Caps requests per client window to protect your backend (returns HTTP 429)."],
-                        ["SSE", "Server-Sent Events — live one-way HTTP stream from server to client."],
-                        ["JSON-RPC 2.0", "Call named remote functions over HTTP POST instead of REST URLs."],
-                        ["CSP", "Content Security Policy header/meta tag reducing XSS risk on web pages."]
-                    ]
-                )
-            }
-
-            section {
-                heading("Web Framework (frameworks/web/chaiui.js)")
-                text("Zero-dependency ES module matching iOS and Android APIs: ChaiUparNeeche, ChaiAajuBaju, ChaiDabba, ChaiShabd, ChaiDabaao, jeevanJodo, ChaiPrasar, peecheChalaao/mukhyaMeinChalaao, and rakhoData/laoData. Generated HTML also includes CSP and referrer security meta tags automatically.")
-                codeBlock("<script type=\"text/chai\" src=\"app.chai\"></script>\n<script type=\"module\" src=\"./src/runtime/chai-browser.js\"></script>")
-            }
-
-            section {
-                heading("Backend Framework (frameworks/backend/chaiserver.js)")
-                text("Zero-dependency HTTP server with REST routing, :param paths, pehle middleware, sabkoAllow() CORS, seemaaLagao() rate limiting, dhaar() SSE streaming, gintiChaluKaro('/ginti') metrics, automatic X-Request-Id, security headers, and multi-provider AI (puchho).")
-                codeBlock("import { ChaiServer } from './frameworks/backend/chaiserver.js';\n\nconst app = new ChaiServer({ port: 3000 })\n  .sabkoAllow('*')\n  .seemaaLagao({ max: 60, windowMs: 60000 })\n  .gintiChaluKaro('/ginti');\n\napp.laao('/chai/:flavour', (req) => ({ flavour: req.params.flavour, price: 20 }));\napp.dhaar('/live', async (send) => { send('status', { step: 'ready' }); });\nawait app.chaluKaro();")
-            }
-
-            section {
-                heading("RPC Framework (JSON-RPC 2.0)")
-                text("Register named procedures with app.bulao(name, fn) and expose them with app.rpcChaluKaro('/rpc'). Invalid requests return -32600 (400), unknown methods return -32601 (404), and handler errors return -32000 (500).")
-                codeBlock("app.bulao('chai.bill', ({ cups = 1, price = 20 }) => ({ cups, total: cups * price }))\n   .rpcChaluKaro('/rpc');")
-            }
-
-            section {
-                heading("Native Mobile Frameworks & GitHub Packages")
-                grid {
-                    card {
-                        heading("iOS / macOS (ChaiUI)")
-                        text("Real Swift Package (iOS 16+ / macOS 13+) at frameworks/apple/ChaiUI/. Import with import ChaiUI for SwiftUI components, AppJeevanNiyam, ChaiPrasar<T>, GCD queues, and UserDefaults storage.")
+                docMain {
+                    docSection("glossary") {
+                        title("Chai Deep-Dive Guide")
+                        text("Every framework, every API, and every technical term explained in simple English — across Web, Backend, RPC, iOS, Android, Chai 2040, and Rust SDKs.")
+                        table(
+                            ["Term", "Plain English Meaning"],
+                            [
+                                ["Compiler (chai-rs)", "Translates .chai files into fast native binaries or platform code before users run them."],
+                                ["AST", "Structured tree of your code produced by the parser so backends can emit Swift, Kotlin, or JS cleanly."],
+                                ["ARC", "Automatic Reference Counting — frees memory as soon as nothing references an object (zero GC pauses)."],
+                                ["kamzor (weak)", "Non-owning reference that stops two objects from keeping each other alive forever (prevents leaks)."],
+                                ["aakhir (defer)", "Runs cleanup code right before a function exits, even on an early return."],
+                                ["pakkaDekh (guard)", "Early-exit safety check at the top of a function."],
+                                ["Optional (Text? / khali)", "A value that may be empty. Forces safe handling with ?? so apps don't crash on nulls."],
+                                ["GCD", "Grand Central Dispatch thread queues (peecheChalaao / mukhyaMeinChalaao)."],
+                                ["Pub/Sub", "One publisher broadcasts (bhejo) to many subscribers (suno) at once."],
+                                ["Middleware (pehle)", "Functions running before every backend route (logging, auth, CORS, rate limit)."],
+                                ["CORS", "Browser security rule defining which origins can call your API."],
+                                ["Rate Limiting", "Caps requests per client window to protect your backend (returns HTTP 429)."],
+                                ["SSE", "Server-Sent Events — live one-way HTTP stream from server to client."],
+                                ["JSON-RPC 2.0", "Call named remote functions over HTTP POST instead of REST URLs."],
+                                ["CSP", "Content Security Policy header/meta tag reducing XSS risk on web pages."]
+                            ]
+                        )
                     }
-                    card {
-                        heading("Android (ChaiUI.kt)")
-                        text("Native Kotlin & Jetpack Compose module (import dev.chai.ui.*) at frameworks/android/chaiui/ChaiUI.kt. Use chai init android to scaffold a complete Gradle project.")
+
+                    docSection("web") {
+                        heading("Web Framework (frameworks/web/chaiui.js)")
+                        text("Zero-dependency ES module matching iOS and Android APIs: ChaiUparNeeche, ChaiAajuBaju, ChaiDabba, ChaiShabd, ChaiDabaao, jeevanJodo, ChaiPrasar, peecheChalaao/mukhyaMeinChalaao, and rakhoData/laoData.")
+                        codeBlock("<script type=\"text/chai\" src=\"app.chai\"></script>\n<script type=\"module\" src=\"./src/runtime/chai-browser.js\"></script>")
                     }
-                    card {
-                        heading("GitHub Packages (v0.5.0)")
+
+                    docSection("backend") {
+                        heading("Backend Framework (frameworks/backend/chaiserver.js)")
+                        text("Zero-dependency HTTP server with REST routing, :param paths, pehle middleware, sabkoAllow(), seemaaLagao(), dhaar() SSE, gintiChaluKaro('/ginti'), X-Request-Id, security headers, and multi-provider AI (puchho).")
+                        codeBlock("import { ChaiServer } from './frameworks/backend/chaiserver.js';\n\nconst app = new ChaiServer({ port: 3000 })\n  .sabkoAllow('*')\n  .seemaaLagao({ max: 60, windowMs: 60000 })\n  .gintiChaluKaro('/ginti');\n\napp.laao('/chai/:flavour', (req) => ({ flavour: req.params.flavour, price: 20 }));\napp.dhaar('/live', async (send) => { send('status', { step: 'ready' }); });\nawait app.chaluKaro();")
+                        link("Open Complete ChaiServer Docs →", "chaiserver.html")
+                    }
+
+                    docSection("rpc") {
+                        heading("RPC Framework (JSON-RPC 2.0)")
+                        text("Register named procedures with app.bulao(name, fn) and expose them with app.rpcChaluKaro('/rpc'). Invalid requests return -32600 (400), unknown methods return -32601 (404), and handler errors return -32000 (500).")
+                        codeBlock("app.bulao('chai.bill', ({ cups = 1, price = 20 }) => ({ cups, total: cups * price }))\n   .rpcChaluKaro('/rpc');")
+                    }
+
+                    docSection("mobile") {
+                        heading("Native Mobile Frameworks (iOS & Android)")
+                        grid {
+                            card {
+                                heading("iOS / macOS (ChaiUI)")
+                                text("Real Swift Package (iOS 16+ / macOS 13+) at frameworks/apple/ChaiUI/. Import with import ChaiUI for SwiftUI components, AppJeevanNiyam, ChaiPrasar<T>, GCD queues, and UserDefaults storage.")
+                            }
+                            card {
+                                heading("Android (ChaiUI.kt)")
+                                text("Native Kotlin & Jetpack Compose module (import dev.chai.ui.*) at frameworks/android/chaiui/ChaiUI.kt. Use chai init android to scaffold a complete Gradle project.")
+                            }
+                        }
+                    }
+
+                    docSection("packages") {
+                        heading("GitHub Packages (@shubhransh-gupta/chai-lang)")
                         codeBlock("echo \"@shubhransh-gupta:registry=https://npm.pkg.github.com\" >> ~/.npmrc\nnpm install @shubhransh-gupta/chai-lang@0.5.0")
                     }
+
+                    docSection("chai-2040") {
+                        heading("Chai 2040 & Compile-Time .md")
+                        table(
+                            ["Feature", "Hinglish API", "What It Does"],
+                            [
+                                ["Compile-Time .md", "chai md spec.md -t swift|kotlin|ir", "Compiles Markdown specs directly inside chai-rs at zero AI cost."],
+                                ["Intent-First Invariants", "niyamCheck(md, values)", "Verifies ## Invariants rules (e.g., balance >= 0) before shipping."],
+                                ["Self-Healing Contracts", "surakshitAdapter(payload, schema)", "Adapts drifted JSON keys/types and records drift logs instead of crashing."],
+                                ["Time-Travel Debugging", "chai_ishara_peeche(slot, steps)", "Lock-free 64-slot ring buffer in chai-wasm to rewind reactive state."],
+                                ["Energy-Aware Scheduler", "urjaChalaao(task, opts)", "Routes halka / bhaari tasks by battery, charging & network state."],
+                                ["Shared Distributed State", "saanjhaModel({ name, fields })", "Generates .chai model, RPC, offline cache & live SSE stream from one spec."],
+                                ["Voice-to-.md Compiler", "vaaniSeMd(transcript)", "Turns spoken Hinglish/English into a typed Markdown spec."],
+                                ["Pooled chaiserver-rs", "CHAI_WORKERS / keep-alive", "Bounded worker thread pool, HTTP/1.1 keep-alive & TCP_NODELAY (15,178 req/s)."]
+                            ]
+                        )
+                    }
+
+                    docSection("rust-sdks") {
+                        heading("Rust SDK & Native FFI Ecosystem")
+                        text("Because chai-rs, chaiserver-rs, and chai-wasm are standard Rust crates, you can plug in any Rust SDK from crates.io or any C/C++ library via extern \"C\" FFI:")
+                        table(
+                            ["Category", "Standard Rust SDKs", "How Chai Integrates"],
+                            [
+                                ["Databases & Cache", "sqlx, rusqlite, diesel, redis", "Add to chaiserver-rs/Cargo.toml and expose via rasta / bulao."],
+                                ["Networking & gRPC", "tokio, reqwest, tonic, serde_json", "Power async I/O, binary RPC & live dhaar streams."],
+                                ["Payments & Cloud", "async-stripe, aws-sdk-*, jsonwebtoken, argon2", "Wrap in Rust functions and expose with Hinglish API names."],
+                                ["AI / Local ML", "ort (ONNX), candle-core, qdrant-client", "Run on-device or edge alongside urjaChalaao."],
+                                ["Observability", "tracing, opentelemetry", "Attach straight to /ginti & X-Request-Id."],
+                                ["Mobile & Native FFI", "C ABI (extern \"C\")", "Ship shared logic as .xcframework (iOS), .so (Android JNI), or .wasm (Web)."]
+                            ]
+                        )
+                    }
                 }
-            }
-
-            section {
-                heading("Chai 2040 & Compile-Time .md")
-                text("Zero-dependency forward-looking modules built with pure Hinglish APIs:")
-                table(
-                    ["Feature", "Hinglish API", "What It Does"],
-                    [
-                        ["Compile-Time .md", "chai md spec.md -t swift|kotlin|ir", "Compiles Markdown specs directly inside chai-rs at zero AI cost."],
-                        ["Intent-First Invariants", "niyamCheck(md, values)", "Verifies ## Invariants rules (e.g., balance >= 0) before shipping."],
-                        ["Self-Healing Contracts", "surakshitAdapter(payload, schema)", "Adapts drifted JSON keys/types and records drift logs instead of crashing."],
-                        ["Time-Travel Debugging", "chai_ishara_peeche(slot, steps)", "Lock-free 64-slot ring buffer in chai-wasm to rewind reactive state."],
-                        ["Energy-Aware Scheduler", "urjaChalaao(task, opts)", "Routes halka / bhaari tasks by battery, charging & network state."],
-                        ["Shared Distributed State", "saanjhaModel({ name, fields })", "Generates .chai model, RPC, offline cache & live SSE stream from one spec."],
-                        ["Voice-to-.md Compiler", "vaaniSeMd(transcript)", "Turns spoken Hinglish/English into a typed Markdown spec."],
-                        ["Pooled chaiserver-rs", "CHAI_WORKERS / keep-alive", "Bounded worker thread pool, HTTP/1.1 keep-alive & TCP_NODELAY (15,178 req/s)."]
-                    ]
-                )
-            }
-
-            section {
-                heading("Rust SDK & Native FFI Ecosystem")
-                text("Because chai-rs, chaiserver-rs, and chai-wasm are standard Rust crates, you can plug in any Rust SDK from crates.io or any C/C++ library via extern \"C\" FFI:")
-                table(
-                    ["Category", "Standard Rust SDKs", "How Chai Integrates"],
-                    [
-                        ["Databases & Cache", "sqlx, rusqlite, diesel, redis", "Add to chaiserver-rs/Cargo.toml and expose via rasta / bulao."],
-                        ["Networking & gRPC", "tokio, reqwest, tonic, serde_json", "Power async I/O, binary RPC & live dhaar streams."],
-                        ["Payments & Cloud", "async-stripe, aws-sdk-*, jsonwebtoken, argon2", "Wrap in Rust functions and expose with Hinglish API names."],
-                        ["AI / Local ML", "ort (ONNX), candle-core, qdrant-client", "Run on-device or edge alongside urjaChalaao."],
-                        ["Observability", "tracing, opentelemetry", "Attach straight to /ginti & X-Request-Id."],
-                        ["Mobile & Native FFI", "C ABI (extern \"C\")", "Ship shared logic as .xcframework (iOS), .so (Android JNI), or .wasm (Web)."]
-                    ]
-                )
             }
 
             footer {
                 text("Chai (.chai) • Built by Shubhransh Gupta • Compiled from site/src/deep-dive.chai • MIT License")
                 aajuBaju {
                     link("Home", "index.html")
-                    link("Language Docs", "docs.html")
-                    link("ChaiUI APIs", "chaiui.html")
-                    link("Source: site/src/deep-dive.chai", "https://github.com/shubhransh-gupta/chai-lang/blob/release/site/src/deep-dive.chai")
+                    link("Docs", "docs.html")
+                    link("ChaiUI", "chaiui.html")
+                    link("ChaiServer", "chaiserver.html")
                 }
             }
         }

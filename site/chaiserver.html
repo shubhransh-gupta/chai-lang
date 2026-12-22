@@ -25,6 +25,7 @@
       --cream: #fff4e6;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       background: var(--bg);
       color: var(--text);
@@ -34,9 +35,12 @@
       -webkit-font-smoothing: antialiased;
     }
     .chai-container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .chai-container:has(.chai-sidebar) { max-width: 1360px; padding: 0 32px; }
     .chai-nav {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 24px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 16px;
+      padding: 20px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 16px;
+      position: sticky; top: 0; background: rgba(20, 14, 10, 0.92);
+      backdrop-filter: blur(10px); z-index: 20;
     }
     .chai-logo {
       font-family: 'Instrument Serif', Georgia, serif;
@@ -255,9 +259,36 @@
     .cn { color: #e5c07b; }
     .cf { color: #8ab4f8; }
 
-    /* Composition Layouts */
-    .chai-split { display: grid; grid-template-columns: 240px 1fr; gap: 28px; align-items: start; width: 100%; }
-    @media (max-width: 820px) { .chai-split { grid-template-columns: 1fr; } }
+    /* Composition & Documentation Sidebar Layouts */
+    .chai-split { display: grid; grid-template-columns: 260px 1fr; gap: 56px; align-items: start; width: 100%; padding: 40px 0 88px; }
+    @media (max-width: 960px) { .chai-split { grid-template-columns: 1fr; gap: 28px; padding: 28px 0 64px; } .chai-sidebar { position: static !important; } }
+    .chai-sidebar { position: sticky; top: 92px; align-self: start; display: flex; flex-direction: column; }
+    .chai-side-group {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--cardamom); margin: 20px 0 8px;
+    }
+    .chai-side-group:first-child { margin-top: 0; }
+    .chai-side-link {
+      display: block; color: var(--muted); text-decoration: none; font-size: 14px;
+      padding: 6px 12px; border-radius: 6px; border-left: 2px solid transparent;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .chai-side-link:hover {
+      color: var(--cream); background: rgba(224, 123, 57, 0.08); border-left-color: var(--chai);
+    }
+    .chai-docs-main { min-width: 0; display: flex; flex-direction: column; }
+    .chai-doc-section { margin-bottom: 64px; scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 14px; }
+    .chai-doc-section > .chai-title { text-align: left; margin: 0 0 4px; max-width: none; font-size: clamp(38px, 4.8vw, 56px); }
+    .chai-doc-section > .chai-heading {
+      text-align: left; font-size: 34px; margin: 0 0 4px; padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .chai-doc-section > .chai-text { font-size: 15.5px; line-height: 1.72; max-width: 820px; }
+    .chai-doc-section > .chai-pre {
+      border: 1px solid var(--border); border-radius: 12px; background: var(--code-bg);
+      padding: 20px 22px; margin: 6px 0;
+    }
+    .chai-doc-section > .chai-grid { margin-top: 8px; }
     .chai-zstack { position: relative; display: inline-grid; }
     .chai-zstack > * { grid-area: 1 / 1; }
     .chai-scroll { overflow-x: auto; overflow-y: auto; max-height: 480px; }
@@ -526,6 +557,11 @@ const __boliUI = {
     return b;
   },
   split(children) { return this.__el('div', 'chai-split', children); },
+  sidebar(children) { return this.__el('aside', 'chai-sidebar', children); },
+  sideGroup(title) { const d = this.__el('div', 'chai-side-group'); d.textContent = String(title); return d; },
+  sideLink(label, href) { const a = this.__el('a', 'chai-side-link'); a.href = String(href || '#'); a.textContent = String(label); return a; },
+  docMain(children) { return this.__el('main', 'chai-docs-main', children); },
+  docSection(id, children) { const s = this.__el('section', 'chai-doc-section', children); if (id) s.id = String(id); return s; },
   zstack(children) { return this.__el('div', 'chai-zstack', children); },
   scroll(children) { return this.__el('div', 'chai-scroll', children); }
 };
@@ -533,7 +569,80 @@ const __boliUI = {
 function ChaiServerPage(__mountEl) {
   function __render() {
     const __root = __boliUI.root(__mountEl);
-    __boliUI.append(__boliUI.container([__boliUI.navbar("Chai", ".chai", [__boliUI.link("Home", "index.html"), __boliUI.link("Playground", "playground.html"), __boliUI.link("Docs", "docs.html"), __boliUI.link("ChaiUI", "chaiui.html"), __boliUI.link("ChaiServer", "chaiserver.html"), __boliUI.link("Deep Dive", "deep-dive.html"), __boliUI.link("GitHub", "https://github.com/shubhransh-gupta/chai-lang")]), __boliUI.hero([__boliUI.badge("Compiled from site/src/chaiserver.chai • Zero External Dependencies • 15,178 req/s"), __boliUI.title("ChaiServer Framework"), __boliUI.subtitle("Chai's lightweight, zero-dependency, secure-by-default HTTP, REST, SSE & JSON-RPC 2.0 backend framework — available in both JS (frameworks/backend/chaiserver.js) and native Rust (chaiserver-rs).")]), __boliUI.callout("info", "Complete 4-Platform Coverage: ChaiUI covers iOS (SwiftUI), Android (Jetpack Compose), and Web (ES Module). ChaiServer covers your entire Backend — REST APIs, JSON-RPC 2.0, live SSE streams, rate limiting, metrics, security headers, and multi-provider AI."), __boliUI.section([__boliUI.heading("Quick Start (Full Example)"), __boliUI.text("Spin up a complete HTTP + Middleware + CORS + Rate Limit + Metrics + AI backend in under 20 lines with zero npm packages:"), __boliUI.codeBlock("import { ChaiServer } from './frameworks/backend/chaiserver.js';\n\nconst app = new ChaiServer({ port: 3000, host: '127.0.0.1' })\n  .sabkoAllow('*')\n  .seemaaLagao({ max: 60, windowMs: 60000 })\n  .gintiChaluKaro('/ginti');\n\n// Middleware (runs before every route; return false to stop pipeline)\napp.pehle((req) => {\n  console.log(req.method + ' ' + req.path);\n});\n\n// GET /health\napp.laao('/health', () => ({ status: 'ok', framework: 'ChaiServer' }));\n\n// Dynamic :param segment\napp.laao('/chai/:flavour', (req) => ({\n  flavour: req.params.flavour,\n  price: 20\n}));\n\n// Provider-agnostic AI route (Anthropic, OpenAI, OpenRouter, Gemini, or local Ollama)\napp.laao('/ask', async (req) => app.puchho(req.query.q ?? 'Ek line mein Chai!'));\n\nawait app.chaluKaro();")]), __boliUI.section([__boliUI.heading("Complete Method-by-Method API Reference"), __boliUI.text("Every single public method on ChaiServer, its exact signature, parameters, defaults, and behavior:"), __boliUI.table(["Method / Signature", "Default / Return", "Exact Behavior"], [["new ChaiServer({ port, host })", "port: 3000, host: '127.0.0.1'", "Creates a server instance with empty route table, RPC map, middleware list, rate-limit buckets, and ginti counters."], ["app.pehle(fn)", "returns this (chainable)", "Registers async/sync middleware (req, res) running in order before every route. Return false or end res to stop the pipeline."], ["app.sabkoAllow(origin)", "origin: '*' -> returns this", "Sets Access-Control-Allow-Origin, Methods (GET,POST,PUT,DELETE,OPTIONS), and Headers (Content-Type, Authorization). Auto-responds 204 to OPTIONS."], ["app.rasta(method, pattern, handler)", "returns this (chainable)", "Registers any HTTP method route. Converts :param segments into regex capture groups and URL-decodes them into req.params."], ["app.laao(pattern, handler)", "GET route -> returns this", "Shorthand for app.rasta('GET', pattern, handler)."], ["app.bhejo(pattern, handler)", "POST route -> returns this", "Shorthand for app.rasta('POST', pattern, handler)."], ["app.badloRasta(pattern, handler)", "PUT route -> returns this", "Shorthand for app.rasta('PUT', pattern, handler)."], ["app.hataao(pattern, handler)", "DELETE route -> returns this", "Shorthand for app.rasta('DELETE', pattern, handler)."], ["app.bulao(name, handler)", "returns this (chainable)", "Registers a named JSON-RPC 2.0 procedure inside this.rpcMethods."], ["app.rpcChaluKaro(path)", "path: '/rpc' -> returns this", "Mounts a POST endpoint validating jsonrpc: '2.0' and string method, dispatching to registered procedures."], ["app.dhaar(path, handler)", "SSE stream -> returns this", "Mounts a live Server-Sent Events (text/event-stream) GET route passing bhejoEvent(event, data), req, res."], ["app.seemaaLagao({ max, windowMs })", "max: 60, windowMs: 60000", "Sliding-window rate limiter keyed by x-forwarded-for (fallback 'local'). Returns HTTP 429 when exceeded."], ["app.gintiChaluKaro(path)", "path: '/ginti' -> returns this", "Exposes live uptime (chalteHueSeconds), requests, errors, rpcKaam list, and raste count."], ["await app.puchho(prompt, env)", "{ provider, text }", "Provider-agnostic LLM helper auto-detecting Anthropic, OpenAI, OpenRouter, Gemini, Ollama/LM Studio, or offline fallback."], ["await app.chaluKaro()", "Promise<ChaiServer>", "Starts HTTP server listening on host:port and resolves with this (updating this.port to the bound port)."], ["await app.bandKaro()", "Promise<void>", "Gracefully closes the active HTTP server."]])]), __boliUI.section([__boliUI.heading("Request Object (req) & Body Parsing"), __boliUI.text("Every middleware and route handler receives a clean, pre-parsed req object:"), __boliUI.table(["Property", "Type", "Details"], [["req.method", "String", "Uppercase HTTP verb (GET, POST, PUT, DELETE, OPTIONS)."], ["req.path", "String", "Parsed URL pathname (e.g. '/chai/masala')."], ["req.query", "Object", "Key-value dictionary of URL query parameters (?q=hello)."], ["req.headers", "Object", "Raw Node HTTP request headers (lowercased keys)."], ["req.params", "Object", "Decoded dynamic :param segments extracted from the matched route."], ["req.body", "Object | String | null", "Auto-parsed JSON for POST/PUT/DELETE. Falls back to raw UTF-8 string if invalid JSON; null for GET/HEAD/OPTIONS."]])]), __boliUI.section([__boliUI.heading("JSON-RPC 2.0 Endpoint (bulao & rpcChaluKaro)"), __boliUI.text("Register remote procedures once and expose them over a single POST endpoint with strict JSON-RPC 2.0 validation:"), __boliUI.codeBlock("app.bulao('chai.bill', ({ cups = 1, price = 20 }) => ({\n  cups,\n  total: cups * price\n})).rpcChaluKaro('/rpc');\n\n// Call it with curl:\ncurl -X POST http://127.0.0.1:3000/rpc \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"jsonrpc\":\"2.0\",\"method\":\"chai.bill\",\"params\":{\"cups\":3},\"id\":1}'"), __boliUI.table(["Case", "HTTP Status", "RPC Error Code", "Message Returned"], [["Valid call", "200 OK", "—", "{ jsonrpc: '2.0', result, id }"], ["Missing jsonrpc: '2.0' or method", "400 Bad Request", "-32600", "Galat JSON-RPC 2.0 request"], ["Unknown procedure name", "404 Not Found", "-32601", "Kaam nahi mila: <method>"], ["Handler throws an exception", "500 Server Error", "-32000", "err.message"]])]), __boliUI.section([__boliUI.heading("Live Streaming (SSE dhaar), Rate Limiting & Metrics"), __boliUI.grid([__boliUI.card([__boliUI.heading("Server-Sent Events (dhaar)"), __boliUI.text("Automatically sets Content-Type: text/event-stream; charset=utf-8, Cache-Control: no-cache, and Connection: keep-alive."), __boliUI.codeBlock("app.dhaar('/live', async (bhejoEvent) => {\n  bhejoEvent('status', { step: 'ubal raha hai' });\n  bhejoEvent('status', { step: 'ready' });\n});")]), __boliUI.card([__boliUI.heading("Rate Limiter (seemaaLagao)"), __boliUI.text("Tracks per-client buckets inside the time window. Exceeding max returns HTTP 429 with: 'Bahut zyada requests — thoda ruk jao bhai!'."), __boliUI.codeBlock("app.seemaaLagao({\n  max: 60,\n  windowMs: 60000\n});")]), __boliUI.card([__boliUI.heading("Metrics Endpoint (/ginti)"), __boliUI.text("Returns live JSON telemetry with zero external APM agent required."), __boliUI.codeBlock("{\n  \"chalteHueSeconds\": 142,\n  \"requests\": 1024,\n  \"errors\": 0,\n  \"rpcKaam\": [\"chai.bill\"],\n  \"raste\": 6\n}")])])]), __boliUI.section([__boliUI.heading("Built-In Security Headers & Default Error Responses"), __boliUI.text("Every response applies hardening headers automatically before your middleware or route runs:"), __boliUI.table(["Header", "Value", "Why It Matters"], [["X-Content-Type-Options", "nosniff", "Stops browsers from MIME-sniffing responses."], ["X-Frame-Options", "DENY", "Blocks clickjacking inside iframes."], ["Referrer-Policy", "strict-origin-when-cross-origin", "Protects full URLs from leaking cross-origin."], ["Content-Type", "application/json; charset=utf-8", "Consistent UTF-8 JSON encoding (overridden to event-stream for SSE)."], ["X-Request-Id", "crypto.randomUUID()", "Unique trace ID attached to every single request."]]), __boliUI.callout("tip", "Default Error JSON: Unmatched routes return HTTP 404 { error: 'Rasta nahi mila!', path }. Uncaught exceptions increment ginti.errors and return HTTP 500 { error: 'Server galti', message }.")]), __boliUI.section([__boliUI.heading("Native Rust Backend Engine (chaiserver-rs)"), __boliUI.text("Need raw native throughput? Chai ships a zero-dependency Rust server crate at chaiserver-rs/ with a bounded ThreadPool, HTTP/1.1 keep-alive, and TCP_NODELAY:"), __boliUI.table(["Metric / Env Var", "Value / Behavior"], [["Throughput (Apple Silicon, 1,000 req, 20 concurrent)", "15,178 req/sec"], ["Latency (keep-alive)", "p50: 1.07 ms  •  p95: 1.55 ms  •  p99: 10.49 ms"], ["CHAI_WORKERS", "Configures bounded worker thread pool size."], ["External Rust Crates", "0 (pure Rust std)"]]), __boliUI.codeBlock("# Build and test the native Rust backend engine\ncd chaiserver-rs\ncargo test\ncargo build --release")]), __boliUI.section([__boliUI.heading("ChaiServer vs Express vs Fastify vs Standalone RPC"), __boliUI.table(["Capability", "ChaiServer", "Express", "Fastify", "Standalone RPC"], [["REST (GET/POST/PUT/DELETE + :params)", "Built-in", "Built-in", "Built-in", "Needs add-on"], ["JSON-RPC 2.0 (bulao + rpcChaluKaro)", "Built-in", "Add-on", "Add-on", "Built-in"], ["Live Streaming (SSE dhaar)", "Built-in", "Manual", "Plugin", "Stream RPC"], ["Rate Limiting (seemaaLagao)", "Built-in", "Add-on", "Plugin", "Proxy/Add-on"], ["Metrics (/ginti)", "Built-in", "Add-on", "Plugin", "Add-on"], ["Request ID (X-Request-Id)", "Built-in", "Add-on", "Built-in", "Add-on"], ["Security Headers (default)", "Built-in", "helmet", "Plugin", "Manual"], ["Multi-Provider LLM (puchho)", "Built-in", "Manual", "Manual", "Manual"], ["External npm dependencies", "0", "30+", "20+", "Varies"]])]), __boliUI.footer([__boliUI.text("ChaiServer • Zero-Dependency Backend & RPC • Built by Shubhransh Gupta • Compiled from site/src/chaiserver.chai • MIT License"), __boliUI.aajuBaju([__boliUI.link("Home", "index.html"), __boliUI.link("Docs", "docs.html"), __boliUI.link("ChaiUI", "chaiui.html"), __boliUI.link("Deep Dive", "deep-dive.html"), __boliUI.link("Source: site/src/chaiserver.chai", "https://github.com/shubhransh-gupta/chai-lang/blob/release/site/src/chaiserver.chai")])])]));
+    __boliUI.append(__boliUI.container([__boliUI.navbar("Chai", ".chai", [__boliUI.link("Home", "index.html"), __boliUI.link("Playground", "playground.html"), __boliUI.link("Docs", "docs.html"), __boliUI.link("ChaiUI", "chaiui.html"), __boliUI.link("ChaiServer", "chaiserver.html"), __boliUI.link("Deep Dive", "deep-dive.html"), __boliUI.link("GitHub", "https://github.com/shubhransh-gupta/chai-lang")]), __boliUI.split([sidebar, () => {
+      sideGroup("Overview");
+      sideLink("What is ChaiServer?", "#intro");
+      sideLink("Quick Start Example", "#quickstart");
+      sideGroup("REST & Routing");
+      sideLink("Complete API Reference", "#api-ref");
+      sideLink("Request Object (req)", "#req-object");
+      sideGroup("RPC & Real-Time");
+      sideLink("JSON-RPC 2.0", "#rpc");
+      sideLink("SSE, Rate Limit & Metrics", "#realtime");
+      sideGroup("Hardening & Rust");
+      sideLink("Security Headers & Errors", "#security");
+      sideLink("Native chaiserver-rs", "#rust-engine");
+      sideLink("Framework Comparison", "#compare");
+    }, docMain, () => {
+      docSection("intro", () => {
+        title("ChaiServer Framework");
+        text("Chai's lightweight, zero-dependency, secure-by-default HTTP, REST, SSE & JSON-RPC 2.0 backend framework — available in both JS (frameworks/backend/chaiserver.js) and native Rust (chaiserver-rs).");
+        callout("info", "Complete 4-Platform Coverage: ChaiUI covers iOS, Android, and Web. ChaiServer covers your entire Backend with 0 external dependencies and 15,178 req/s keep-alive throughput on Apple Silicon.");
+      });
+      docSection("quickstart", () => {
+        heading("Quick Start (Full Example)");
+        text("Spin up a complete HTTP + Middleware + CORS + Rate Limit + Metrics + AI backend in under 20 lines:");
+        codeBlock("import { ChaiServer } from './frameworks/backend/chaiserver.js';\n\nconst app = new ChaiServer({ port: 3000, host: '127.0.0.1' })\n  .sabkoAllow('*')\n  .seemaaLagao({ max: 60, windowMs: 60000 })\n  .gintiChaluKaro('/ginti');\n\napp.pehle((req) => {\n  console.log(req.method + ' ' + req.path);\n});\n\napp.laao('/health', () => ({ status: 'ok', framework: 'ChaiServer' }));\napp.laao('/chai/:flavour', (req) => ({ flavour: req.params.flavour, price: 20 }));\napp.laao('/ask', async (req) => app.puchho(req.query.q ?? 'Ek line mein Chai!'));\n\nawait app.chaluKaro();");
+      });
+      docSection("api-ref", () => {
+        heading("Complete Method-by-Method API Reference");
+        text("Every single public method on ChaiServer, its exact signature, parameters, defaults, and behavior:");
+        table(["Method / Signature", "Default / Return", "Exact Behavior"], [["new ChaiServer({ port, host })", "port: 3000, host: '127.0.0.1'", "Creates a server instance with empty route table, RPC map, middleware list, rate-limit buckets, and ginti counters."], ["app.pehle(fn)", "returns this (chainable)", "Registers async/sync middleware (req, res) running before every route. Return false or end res to stop."], ["app.sabkoAllow(origin)", "origin: '*' -> returns this", "Sets CORS headers and auto-responds 204 to OPTIONS preflight requests."], ["app.rasta(method, pattern, handler)", "returns this (chainable)", "Registers any HTTP method route with dynamic :param regex capture groups decoded into req.params."], ["app.laao(pattern, handler)", "GET -> returns this", "Shorthand for app.rasta('GET', pattern, handler)."], ["app.bhejo(pattern, handler)", "POST -> returns this", "Shorthand for app.rasta('POST', pattern, handler)."], ["app.badloRasta(pattern, handler)", "PUT -> returns this", "Shorthand for app.rasta('PUT', pattern, handler)."], ["app.hataao(pattern, handler)", "DELETE -> returns this", "Shorthand for app.rasta('DELETE', pattern, handler)."], ["app.bulao(name, handler)", "returns this (chainable)", "Registers a named JSON-RPC 2.0 procedure inside this.rpcMethods."], ["app.rpcChaluKaro(path)", "path: '/rpc' -> returns this", "Mounts a POST endpoint validating jsonrpc: '2.0' and string method."], ["app.dhaar(path, handler)", "SSE stream -> returns this", "Mounts a live Server-Sent Events (text/event-stream) GET route."], ["app.seemaaLagao({ max, windowMs })", "max: 60, windowMs: 60000", "Sliding-window rate limiter returning HTTP 429 when exceeded."], ["app.gintiChaluKaro(path)", "path: '/ginti' -> returns this", "Exposes live uptime, requests, errors, rpcKaam list, and raste count."], ["await app.puchho(prompt, env)", "{ provider, text }", "Provider-agnostic LLM helper (Anthropic, OpenAI, OpenRouter, Gemini, Ollama, offline)."], ["await app.chaluKaro()", "Promise<ChaiServer>", "Starts HTTP server listening on host:port and resolves with this."], ["await app.bandKaro()", "Promise<void>", "Gracefully closes the active HTTP server."]]);
+      });
+      docSection("req-object", () => {
+        heading("Request Object (req) & Body Parsing");
+        table(["Property", "Type", "Details"], [["req.method", "String", "Uppercase HTTP verb (GET, POST, PUT, DELETE, OPTIONS)."], ["req.path", "String", "Parsed URL pathname (e.g. '/chai/masala')."], ["req.query", "Object", "Key-value dictionary of URL query parameters (?q=hello)."], ["req.headers", "Object", "Raw Node HTTP request headers (lowercased keys)."], ["req.params", "Object", "Decoded dynamic :param segments extracted from matched route."], ["req.body", "Object | String | null", "Auto-parsed JSON for POST/PUT/DELETE; raw string fallback; null for GET/HEAD/OPTIONS."]]);
+      });
+      docSection("rpc", () => {
+        heading("JSON-RPC 2.0 (bulao & rpcChaluKaro)");
+        codeBlock("app.bulao('chai.bill', ({ cups = 1, price = 20 }) => ({\n  cups,\n  total: cups * price\n})).rpcChaluKaro('/rpc');\n\ncurl -X POST http://127.0.0.1:3000/rpc \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"jsonrpc\":\"2.0\",\"method\":\"chai.bill\",\"params\":{\"cups\":3},\"id\":1}'");
+        table(["Case", "HTTP Status", "RPC Error Code", "Message Returned"], [["Valid call", "200 OK", "—", "{ jsonrpc: '2.0', result, id }"], ["Missing jsonrpc: '2.0' or method", "400 Bad Request", "-32600", "Galat JSON-RPC 2.0 request"], ["Unknown procedure name", "404 Not Found", "-32601", "Kaam nahi mila: <method>"], ["Handler throws exception", "500 Server Error", "-32000", "err.message"]]);
+      });
+      docSection("realtime", () => {
+        heading("SSE Streaming, Rate Limiting & Metrics");
+        grid(() => {
+          card(() => {
+            heading("Server-Sent Events (dhaar)");
+            text("Sets text/event-stream; charset=utf-8, Cache-Control: no-cache, and Connection: keep-alive.");
+            codeBlock("app.dhaar('/live', async (bhejoEvent) => {\n  bhejoEvent('status', { step: 'ubal raha hai' });\n  bhejoEvent('status', { step: 'ready' });\n});");
+          });
+          card(() => {
+            heading("Rate Limiter (seemaaLagao)");
+            text("Returns HTTP 429: 'Bahut zyada requests — thoda ruk jao bhai!'.");
+            codeBlock("app.seemaaLagao({ max: 60, windowMs: 60000 });");
+          });
+          card(() => {
+            heading("Metrics Endpoint (/ginti)");
+            text("Live JSON telemetry with zero external APM agent.");
+            codeBlock("{\n  \"chalteHueSeconds\": 142,\n  \"requests\": 1024,\n  \"errors\": 0,\n  \"rpcKaam\": [\"chai.bill\"],\n  \"raste\": 6\n}");
+          });
+        });
+      });
+      docSection("security", () => {
+        heading("Built-In Security Headers & Default Errors");
+        table(["Header", "Value", "Why It Matters"], [["X-Content-Type-Options", "nosniff", "Stops browsers from MIME-sniffing responses."], ["X-Frame-Options", "DENY", "Blocks clickjacking inside iframes."], ["Referrer-Policy", "strict-origin-when-cross-origin", "Protects full URLs from leaking cross-origin."], ["Content-Type", "application/json; charset=utf-8", "Consistent UTF-8 JSON (overridden for SSE)."], ["X-Request-Id", "crypto.randomUUID()", "Unique trace ID attached to every request."]]);
+        callout("tip", "Default Error JSON: Unmatched routes return HTTP 404 { error: 'Rasta nahi mila!', path }. Uncaught exceptions increment ginti.errors and return HTTP 500 { error: 'Server galti', message }.");
+      });
+      docSection("rust-engine", () => {
+        heading("Native Rust Backend Engine (chaiserver-rs)");
+        table(["Metric / Env Var", "Value / Behavior"], [["Throughput (Apple Silicon, 1,000 req, 20 concurrent)", "15,178 req/sec"], ["Latency (keep-alive)", "p50: 1.07 ms  •  p95: 1.55 ms  •  p99: 10.49 ms"], ["CHAI_WORKERS", "Configures bounded worker thread pool size."], ["External Rust Crates", "0 (pure Rust std)"]]);
+        codeBlock("cd chaiserver-rs\ncargo test\ncargo build --release");
+      });
+      docSection("compare", () => {
+        heading("ChaiServer vs Express vs Fastify vs Standalone RPC");
+        table(["Capability", "ChaiServer", "Express", "Fastify", "Standalone RPC"], [["REST (GET/POST/PUT/DELETE + :params)", "Built-in", "Built-in", "Built-in", "Needs add-on"], ["JSON-RPC 2.0 (bulao + rpcChaluKaro)", "Built-in", "Add-on", "Add-on", "Built-in"], ["Live Streaming (SSE dhaar)", "Built-in", "Manual", "Plugin", "Stream RPC"], ["Rate Limiting (seemaaLagao)", "Built-in", "Add-on", "Plugin", "Proxy/Add-on"], ["Metrics (/ginti)", "Built-in", "Add-on", "Plugin", "Add-on"], ["Request ID (X-Request-Id)", "Built-in", "Add-on", "Built-in", "Add-on"], ["Security Headers (default)", "Built-in", "helmet", "Plugin", "Manual"], ["Multi-Provider LLM (puchho)", "Built-in", "Manual", "Manual", "Manual"], ["External npm dependencies", "0", "30+", "20+", "Varies"]]);
+      });
+    }]), __boliUI.footer([__boliUI.text("ChaiServer • Zero-Dependency Backend & RPC • Built by Shubhransh Gupta • Compiled from site/src/chaiserver.chai • MIT License"), __boliUI.aajuBaju([__boliUI.link("Home", "index.html"), __boliUI.link("Docs", "docs.html"), __boliUI.link("ChaiUI", "chaiui.html"), __boliUI.link("Deep Dive", "deep-dive.html")])])]));
     return __root;
   }
   const __rerun = () => { if (__mountEl) { __mountEl.innerHTML = ''; __mountEl.appendChild(__render()); } };
