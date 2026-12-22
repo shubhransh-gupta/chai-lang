@@ -199,7 +199,20 @@
 
         <section id="install">
           <h2>Install &amp; Run Your First Program</h2>
-          <p>You can run Chai in two ways: using the <strong>native Rust compiler</strong> (recommended for speed and binary builds) or the <strong>zero-dependency CLI</strong>.</p>
+          <p>Install the native <code>chai</code> binary (<strong>v0.3.0</strong>) using whichever method you prefer:</p>
+          <pre><code># 1. One-line curl installer (macOS Apple Silicon)
+curl -fsSL https://raw.githubusercontent.com/shubhransh-gupta/chai-lang/release/scripts/install.sh | bash
+
+# 2. Homebrew (macOS)
+brew install --formula https://raw.githubusercontent.com/shubhransh-gupta/chai-lang/release/packaging/homebrew/chai.rb
+
+# 3. Direct download from GitHub Releases
+#    https://github.com/shubhransh-gupta/chai-lang/releases/tag/v0.3.0
+tar -xzf chai-v0.3.0-macos-arm64.tar.gz
+sudo mv chai /usr/local/bin/chai
+
+# 4. Build from source (any OS with Rust)
+cd chai-rs &amp;&amp; cargo build --release</code></pre>
           <pre><code># 1. Build the native Rust compiler (inside chai-rs/)
 cd chai-rs
 cargo test
