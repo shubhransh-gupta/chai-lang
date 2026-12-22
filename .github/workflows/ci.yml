@@ -2,13 +2,34 @@ name: CI
 
 on:
   push:
-    branches: [release, main]
+    branches: [release]
   pull_request:
-    branches: [release, main]
+    branches: [release]
 
 jobs:
-  test:
-    name: Test Chai Compiler (macOS + Swift)
+  rust-compiler:
+    name: Rust Compiler (chai-rs)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Test & build chai-rs
+        working-directory: chai-rs
+        run: |
+          cargo test
+          cargo build --release
+
+      - name: Compile concurrency.chai to native binary via chai-rs
+        run: |
+          ./chai-rs/target/release/chai compile examples/concurrency.chai -o /tmp/chai_concurrency
+          /tmp/chai_concurrency
+
+  tooling-tests:
+    name: Tooling & Sample Tests
     runs-on: macos-latest
     steps:
       - name: Checkout repository
