@@ -1,4 +1,5 @@
 mod ast;
+mod cache;
 mod codegen;
 mod lexer;
 mod parser;
@@ -48,9 +49,7 @@ fn read_chai(file_path: &str) -> (String, ast::Program) {
 }
 
 fn compile_native(file_path: &str, out_path: Option<String>) {
-    let (_, program) = read_chai(file_path);
-    let swift_code = codegen::swift::generate_swift(&program);
-    let tmp_swift = env::temp_dir().join(format!("chai_native_{}.swift", process::id()));
+    let (source, program) = read_chai(file_path);
     let stem = Path::new(file_path)
         .file_stem()
         .and_then(|s| s.to_str())
@@ -63,6 +62,17 @@ fn compile_native(file_path: &str, out_path: Option<String>) {
             let _ = fs::create_dir_all(parent);
         }
     }
+
+    let hash = cache::content_hash(&source);
+    if let Some(cached) = cache::lookup(&hash) {
+        if fs::copy(&cached, &target_bin).is_ok() {
+            println!("Cache hit! Instant native binary: {}", target_bin.display());
+            return;
+        }
+    }
+
+    let swift_code = codegen::swift::generate_swift(&program);
+    let tmp_swift = env::temp_dir().join(format!("chai_native_{}.swift", process::id()));
     fs::write(&tmp_swift, swift_code).expect("Failed to write temp Swift file");
     let status = Command::new("swiftc")
         .arg("-O")
@@ -75,6 +85,7 @@ fn compile_native(file_path: &str, out_path: Option<String>) {
     if !status.success() {
         process::exit(status.code().unwrap_or(1));
     }
+    cache::store(&hash, &target_bin);
     println!("Compiled native binary: {}", target_bin.display());
 }
 

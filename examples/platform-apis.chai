@@ -1,0 +1,33 @@
+// Chai Native Platform APIs Demo
+// App Lifecycle Delegate • Multi-Subscriber Pub/Sub • Storage • GCD
+
+class ChaiAppDelegate: AppLifecycleDelegate {
+    kaam appShuruHua() {
+        likho("App shuru hua! ☕")
+    }
+
+    kaam appActiveHua() {
+        likho("App foreground mein aa gaya!")
+    }
+
+    kaam appBackgroundGaya() {
+        likho("App background mein chala gaya — saving state...")
+        rakhoData(key: "lastState", value: "background")
+    }
+
+    kaam memoryKamHai() {
+        likho("Memory kam hai — clearing cache!")
+    }
+
+    kaam appBandHua() {
+        likho("App band ho raha hai — bye!")
+    }
+}
+
+pakka delegate = ChaiAppDelegate()
+delegate.appShuruHua()
+delegate.appActiveHua()
+delegate.appBackgroundGaya()
+likho("Saved state: \(laoData(key: "lastState") ?? "none")")
+delegate.memoryKamHai()
+delegate.appBandHua()
