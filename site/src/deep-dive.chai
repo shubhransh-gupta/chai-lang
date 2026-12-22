@@ -1,0 +1,92 @@
+// Chai Deep-Dive Architecture Guide — Written 100% in Chai (.chai)!
+// Compiles directly to site/deep-dive.html via: npm run build:site
+
+parda ChaiDeepDivePage {
+    badlo tab: Int = 1
+    badlo headingText: Text = "ChaiServer (Native Rust HTTP + JSON-RPC 2.0)"
+    badlo summaryText: Text = "Bounded ThreadPool, HTTP/1.1 keep-alive, TCP_NODELAY, rate limiting, metrics, SSE streaming, and LLM helper puchho()."
+    badlo codeText: Text = "server(3000) {\n    rasta GET \"/health\"(req) {\n        wapas [\"status\": \"garma-garam\", \"reqPerSec\": 15178]\n    }\n    rasta GET \"/ask\"(req) {\n        pakka jawab = intezar puchho(req.query.q ?? \"Chai kya hai?\")\n        wapas [\"jawab\": jawab]\n    }\n}"
+
+    dikhao {
+        container {
+            navbar("Chai", ".chai") {
+                link("Home", "index.html")
+                link("Playground", "playground.html")
+                link("Docs", "docs.html")
+                link("ChaiUI", "chaiui.html")
+                link("Deep Dive", "deep-dive.html")
+                link("GitHub", "https://github.com/shubhransh-gupta/chai-lang")
+            }
+
+            hero {
+                badge("Compiled from site/src/deep-dive.chai • Architecture")
+                title("Deep Dive into Chai")
+                subtitle("How a zero-dependency Rust compiler, native HTTP/RPC engine, Wasm runtime, and compile-time .md specs work together.")
+            }
+
+            section {
+                heading("Architecture Layers")
+                codeWindow {
+                    tabRow {
+                        tabButton("ChaiServer (Backend/RPC)", tab == 1) {
+                            tab = 1
+                            headingText = "ChaiServer (Native Rust HTTP + JSON-RPC 2.0)"
+                            summaryText = "Bounded ThreadPool, HTTP/1.1 keep-alive, TCP_NODELAY, rate limiting, metrics, SSE streaming, and LLM helper puchho()."
+                            codeText = "server(3000) {\n    rasta GET \"/health\"(req) {\n        wapas [\"status\": \"garma-garam\", \"reqPerSec\": 15178]\n    }\n    rasta GET \"/ask\"(req) {\n        pakka jawab = intezar puchho(req.query.q ?? \"Chai kya hai?\")\n        wapas [\"jawab\": jawab]\n    }\n}"
+                        }
+                        tabButton("ChaiWasm (Web Engine)", tab == 2) {
+                            tab = 2
+                            headingText = "Zero-Dependency WebAssembly Signal Core"
+                            summaryText = "Fine-grained ChaiIshara reactivity with ring-buffer time-travel debugging compiled straight to wasm32-unknown-unknown."
+                            codeText = "cargo build --target wasm32-unknown-unknown --release\n# Produces tiny chai_wasm.wasm with zero external crates"
+                        }
+                        tabButton("Compile-Time .md", tab == 3) {
+                            tab = 3
+                            headingText = "Markdown as a Compile-Time Spec Language"
+                            summaryText = "Write structured .md feature specs and compile straight to .chai, Swift, Kotlin, or IR with zero AI token cost."
+                            codeText = "chai md specs/profile-screen.md -t chai\nchai md specs/profile-screen.md -t swift\nchai md specs/profile-screen.md -t kotlin\nchai md specs/profile-screen.md -t ir"
+                        }
+                        tabButton("Chai 2040", tab == 4) {
+                            tab = 4
+                            headingText = "Next-Generation Language Modules"
+                            summaryText = "Intent proofs (niyamCheck), self-healing API adapters (surakshitAdapter), energy-aware scheduling (urjaChalaao), shared models (saanjhaModel), and voice-to-spec (vaaniSeMd)."
+                            codeText = "niyamCheck(order) { order.total >= 0 }\npack = surakshitAdapter(driftedPayload, schema)\nurjaChalaao(task, batteryLevel, isCharging)"
+                        }
+                    }
+                    card {
+                        heading(headingText)
+                        text(summaryText)
+                    }
+                    codeBlock(codeText)
+                }
+            }
+
+            section {
+                heading("Why Chai Beats Heavy Cross-Platform Stacks")
+                grid {
+                    card {
+                        heading("No Heavy Runtime Engine")
+                        text("Compiles straight to native SwiftUI, Jetpack Compose, machine code, or tiny 16 KB HTML/JS bundles.")
+                    }
+                    card {
+                        heading("Rust SDK Interop")
+                        text("Because the compiler and server live in Rust, any ecosystem Rust crate integrates cleanly into native extensions.")
+                    }
+                    card {
+                        heading("Built for Scale")
+                        text("Designed for large consumer apps like food delivery, travel, and commerce with minimal bundle budgets.")
+                    }
+                }
+            }
+
+            footer {
+                text("Built by Shubhransh Gupta • Compiled from site/src/deep-dive.chai • MIT License")
+                aajuBaju {
+                    link("Home", "index.html")
+                    link("Source: site/src/deep-dive.chai", "https://github.com/shubhransh-gupta/chai-lang/blob/release/site/src/deep-dive.chai")
+                    link("Download v0.5.0", "https://github.com/shubhransh-gupta/chai-lang/releases/tag/v0.5.0")
+                }
+            }
+        }
+    }
+}

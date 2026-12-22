@@ -9,7 +9,7 @@
   "scripts": {
     "test": "node --test tests/chai.test.js tests/future.test.js tests/budget.test.js tests/scale-ui.test.js tests/complete-ui.test.js",
     "chai": "node ./src/cli.js",
-    "build:site": "node ./src/cli.js build site/chai-docs-app.chai -t html -o site/chai-live-docs.html"
+    "build:site": "node scripts/build-site.mjs"
   },
   "keywords": [
     "chai",

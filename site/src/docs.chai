@@ -1,0 +1,100 @@
+// Chai Full Documentation — Written 100% in Chai (.chai)!
+// Compiles directly to site/docs.html via: npm run build:site
+
+parda ChaiDocsPage {
+    badlo topic: Int = 1
+    badlo topicTitle: Text = "Variables, Constants & Optionals"
+    badlo topicDesc: Text = "Use pakka for immutable values, badlo for mutable state, and Text? / khali / ?? for null safety."
+    badlo topicCode: Text = "pakka naam: Text = \"Aarav\"\nbadlo cups: Int = 2\nbadlo nick: Text? = khali\n\nlikho(\"Namaste \\(nick ?? naam)!\")\ncups = cups + 1\nlikho(\"Total cups: \\(cups)\")"
+
+    dikhao {
+        container {
+            navbar("Chai", ".chai") {
+                link("Home", "index.html")
+                link("Playground", "playground.html")
+                link("Docs", "docs.html")
+                link("ChaiUI", "chaiui.html")
+                link("Deep Dive", "deep-dive.html")
+                link("GitHub", "https://github.com/shubhransh-gupta/chai-lang")
+            }
+
+            hero {
+                badge("Compiled from site/src/docs.chai • Chai v0.5.0")
+                title("Chai Documentation")
+                subtitle("Everything you need to write everyday Hinglish apps for iOS, Android, Web, Backend, and native binaries — explained simply.")
+            }
+
+            section {
+                heading("Explore Language Guides")
+                codeWindow {
+                    tabRow {
+                        tabButton("Variables & Optionals", topic == 1) {
+                            topic = 1
+                            topicTitle = "Variables, Constants & Optionals"
+                            topicDesc = "Use pakka for immutable values, badlo for mutable state, and Text? / khali / ?? for null safety."
+                            topicCode = "pakka naam: Text = \"Aarav\"\nbadlo cups: Int = 2\nbadlo nick: Text? = khali\n\nlikho(\"Namaste \\(nick ?? naam)!\")\ncups = cups + 1\nlikho(\"Total cups: \\(cups)\")"
+                        }
+                        tabButton("Functions & Control", topic == 2) {
+                            topic = 2
+                            topicTitle = "Functions, Conditions & Loops"
+                            topicDesc = "Declare functions with kaam, return with wapas, branch with agar/warna, and match with dekh/jab/baaki."
+                            topicCode = "kaam calculateBill(cups: Int) -> Int {\n    agar cups >= 5 {\n        wapas cups * 18\n    } warna {\n        wapas cups * 20\n    }\n}\n\nlikho(\"Bill: ₹\\(calculateBill(cups: 3))\")"
+                        }
+                        tabButton("ARC & Concurrency", topic == 3) {
+                            topic = 3
+                            topicTitle = "ARC Memory, Defer & Async/Await"
+                            topicDesc = "Prevent cycles with kamzor / binaMalik, guarantee cleanup with aakhir, and write async code with saath kaam / intezar."
+                            topicCode = "class Cup {\n    pakka naam: Text\n    kamzor badlo owner: Person? = khali\n}\n\nsaath kaam fetchMenu() -> Text {\n    aakhir { likho(\"Cleanup done!\") }\n    pakkaDekh sahi warna { wapas \"\" }\n    wapas \"Masala, Adrak, Cutting\"\n}"
+                        }
+                        tabButton("Declarative UI", topic == 4) {
+                            topic = 4
+                            topicTitle = "Cross-Platform UI (parda & dikhao)"
+                            topicDesc = "One parda screen compiles to iOS SwiftUI, Android Jetpack Compose, and HTML/CSS automatically."
+                            topicCode = "parda ChaiCounter {\n    badlo cups: Int = 0\n    dikhao {\n        uparNeeche {\n            text(\"Chai Counter: \\(cups)\")\n            button(\"Ek aur Chai!\") { cups = cups + 1 }\n        }\n    }\n}"
+                        }
+                        tabButton("LSP, Pkg & CLI", topic == 5) {
+                            topic = 5
+                            topicTitle = "CLI, LSP Server & Package Manager"
+                            topicDesc = "Chai v0.5.0 ships with built-in stdio JSON-RPC LSP, chai.toml manifest tooling, and compile-time Markdown specs."
+                            topicCode = "chai check app.chai\nchai compile app.chai -o dist/app\nchai init ios build/ios app.chai\nchai init android build/android app.chai\nchai md spec.md -t swift\nchai pkg init my-chai-app\nchai lsp"
+                        }
+                    }
+                    card {
+                        heading(topicTitle)
+                        text(topicDesc)
+                    }
+                    codeBlock(topicCode)
+                }
+            }
+
+            section {
+                heading("Quick Reference")
+                grid {
+                    card {
+                        heading("Friendly Hinglish Diagnostics")
+                        text("Mistakes get helpful suggestions in Hinglish — e.g. reassigning pakka x prompts: 'Kya aap badlo x likhna chahte the?'.")
+                    }
+                    card {
+                        heading("Zero-Install Playground")
+                        text("Test ideas, inspect ASTs, and compare Swift/Kotlin outputs live in your browser without installing anything.")
+                        link("Open Playground →", "playground.html")
+                    }
+                    card {
+                        heading("ChaiUI & Deep Dive")
+                        text("Explore all 40+ cross-platform UI components, ChaiServer RPC, WebAssembly, and Chai 2040 features.")
+                        link("Open ChaiUI →", "chaiui.html")
+                    }
+                }
+            }
+
+            footer {
+                text("Built by Shubhransh Gupta • Compiled from site/src/docs.chai • MIT License")
+                aajuBaju {
+                    link("Home", "index.html")
+                    link("Source: site/src/docs.chai", "https://github.com/shubhransh-gupta/chai-lang/blob/release/site/src/docs.chai")
+                    link("Download v0.5.0", "https://github.com/shubhransh-gupta/chai-lang/releases/tag/v0.5.0")
+                }
+            }
+        }
+    }
+}

@@ -27,6 +27,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Compile Chai website (.chai -> .html)
+        run: npm run build:site
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 

@@ -3,179 +3,543 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chai Deep-Dive Guide — Web, Backend, RPC, iOS &amp; Android</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'; base-uri 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Chai Deep Dive — Architecture (.chai)</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg: #140e0a; --surface: #1e1510; --border: rgba(244,189,130,0.14); --text: #f7efe6; --muted: #b8a390; --chai: #e07b39; --cardamom: #d4a359; --cream: #fff4e6; }
+    :root {
+      --bg: #140e0a;
+      --surface: #1e1510;
+      --code-bg: #0d0906;
+      --border: rgba(244, 189, 130, 0.14);
+      --border-strong: rgba(244, 189, 130, 0.32);
+      --text: #f7efe6;
+      --muted: #b8a390;
+      --chai: #e07b39;
+      --chai-hover: #eb8c4c;
+      --cardamom: #d4a359;
+      --cream: #fff4e6;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.7; }
-    .container { max-width: 1360px; margin: 0 auto; padding: 0 32px; }
-    nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: rgba(20,14,10,0.92); backdrop-filter: blur(10px); z-index: 20; }
-    .logo { font-family: 'Instrument Serif', Georgia, serif; font-size: 28px; color: var(--cream); text-decoration: none; }
-    .logo span { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--chai); margin-left: 6px; }
-    .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
-    .nav-links a:hover, .nav-links a.active { color: var(--cream); }
-    .layout { display: grid; grid-template-columns: 250px 1fr; gap: 56px; padding: 44px 0 96px; }
-    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } aside { position: static; } }
-    aside { position: sticky; top: 96px; align-self: start; }
-    aside .gt { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cardamom); margin: 18px 0 8px; }
-    aside a { display: block; color: var(--muted); text-decoration: none; font-size: 14px; padding: 5px 10px; border-radius: 6px; border-left: 2px solid transparent; }
-    aside a:hover { color: var(--cream); background: rgba(224,123,57,0.08); border-left-color: var(--chai); }
-    main { min-width: 0; }
-    main section { margin-bottom: 64px; scroll-margin-top: 96px; }
-    h1 { font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(40px, 5vw, 56px); font-weight: 400; color: var(--cream); margin-bottom: 14px; }
-    h2 { font-family: 'Instrument Serif', Georgia, serif; font-size: 34px; font-weight: 400; color: var(--cream); margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
-    h3 { font-size: 18px; color: var(--cream); margin: 20px 0 8px; }
-    p, li { color: var(--muted); font-size: 15.5px; margin-bottom: 10px; max-width: 860px; }
-    ul, ol { margin: 8px 0 18px 22px; }
-    pre { background: #0d0906; border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; overflow-x: auto; margin: 12px 0 20px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.65; color: #f3e6d8; }
-    code { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--cardamom); background: rgba(212,163,89,0.1); padding: 2px 6px; border-radius: 4px; }
-    pre code { background: none; padding: 0; color: inherit; }
-    table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 14px; }
-    th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); }
-    th { color: var(--cardamom); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; background: var(--surface); }
-    footer { padding: 34px 0; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 14px; }
-    footer a { color: var(--cardamom); text-decoration: none; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    .chai-container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .chai-nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 24px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 16px;
+    }
+    .chai-logo {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 28px; color: var(--cream); text-decoration: none;
+      letter-spacing: -0.01em; display: inline-flex; align-items: baseline; gap: 8px;
+    }
+    .chai-logo span { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: var(--chai); }
+    .chai-nav-links { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+    .chai-link {
+      color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500;
+      transition: color 0.15s ease;
+    }
+    .chai-link:hover { color: var(--cream); }
+    .chai-hero { padding: 72px 0 48px; text-align: center; }
+    .chai-eyebrow {
+      display: inline-block; font-size: 12px; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--cardamom); padding: 6px 14px; border-radius: 999px;
+      border: 1px solid var(--border); background: rgba(212, 163, 89, 0.08);
+      margin-bottom: 22px;
+    }
+    .chai-title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(42px, 6.5vw, 72px);
+      line-height: 1.06; font-weight: 400; color: var(--cream);
+      max-width: 820px; margin: 0 auto 20px;
+    }
+    .chai-heading {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(28px, 4vw, 38px);
+      line-height: 1.15; font-weight: 400; color: var(--cream);
+      margin-bottom: 12px;
+    }
+    .chai-subtitle {
+      color: var(--muted); font-size: 18px; max-width: 660px;
+      margin: 0 auto 28px;
+    }
+    .chai-text { color: var(--muted); font-size: 14.5px; line-height: 1.65; }
+    .chai-vstack { display: flex; flex-direction: column; gap: 12px; }
+    .chai-hstack { display: flex; flex-direction: row; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; }
+    .chai-code-window {
+      margin: 36px auto 0; max-width: 880px; text-align: left;
+      background: var(--code-bg); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .chai-tabs {
+      display: flex; gap: 6px; padding: 12px 14px; flex-wrap: wrap;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+    }
+    .chai-tab {
+      background: transparent; border: 1px solid transparent; color: var(--muted);
+      font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12.5px;
+      padding: 7px 14px; border-radius: 7px; cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .chai-tab:hover { color: var(--cream); background: rgba(255, 255, 255, 0.04); }
+    .chai-tab.active {
+      background: rgba(224, 123, 57, 0.18); color: var(--cream);
+      border-color: rgba(224, 123, 57, 0.4);
+    }
+    .chai-pre {
+      padding: 24px; overflow-x: auto; white-space: pre-wrap; word-break: break-word;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13.5px; line-height: 1.7; color: #f3e6d8;
+    }
+    .chai-section { padding: 64px 0; border-top: 1px solid var(--border); }
+    .chai-section > .chai-heading { text-align: center; margin-bottom: 36px; }
+    .chai-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px; text-align: left;
+    }
+    .chai-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px;
+      display: flex; flex-direction: column; gap: 8px;
+      transition: border-color 0.15s ease;
+    }
+    .chai-card:hover { border-color: var(--border-strong); }
+    .chai-card .chai-heading { font-size: 24px; margin-bottom: 4px; }
+    .chai-btn {
+      padding: 12px 24px; border-radius: 10px; font-size: 15px; font-weight: 600;
+      cursor: pointer; border: 1px solid transparent;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .chai-btn-primary { background: var(--chai); color: #140e0a; }
+    .chai-btn-primary:hover { transform: translateY(-1px); background: var(--chai-hover); }
+    .chai-btn-secondary { background: var(--surface); color: var(--cream); border-color: var(--border); }
+    .chai-btn-secondary:hover { border-color: var(--border-strong); }
+    .chai-footer {
+      padding: 36px 0; border-top: 1px solid var(--border);
+      text-align: center; color: var(--muted); font-size: 14px;
+      display: flex; flex-direction: column; gap: 10px; align-items: center;
+    }
+    .chai-footer .chai-hstack { gap: 18px; }
+
+    /* Theme Presets */
+    body[data-theme="chaiCream"] { --bg: #faf3ea; --surface: #fff8f0; --code-bg: #1e1510; --border: rgba(90, 52, 30, 0.16); --text: #2a180d; --muted: #6e5240; --cream: #1e1510; }
+    body[data-theme="minimalLight"] { --bg: #ffffff; --surface: #f7f7f8; --code-bg: #111827; --border: rgba(0, 0, 0, 0.1); --text: #111827; --muted: #6b7280; --cream: #111827; --chai: #ea580c; }
+
+    /* Rhythm */
+    .chai-spacer { width: 100%; flex-shrink: 0; }
+    .chai-divider { border: none; border-top: 1px solid var(--border); width: 100%; margin: 12px 0; }
+
+    /* Core UI Components */
+    .chai-input, .chai-select {
+      width: 100%; padding: 10px 14px; border-radius: 10px; font-size: 14.5px;
+      background: var(--code-bg); color: var(--text); border: 1px solid var(--border);
+      outline: none; transition: border-color 0.15s ease;
+    }
+    .chai-input:focus, .chai-select:focus { border-color: var(--chai); }
+    .chai-toggle { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; color: var(--text); }
+    .chai-toggle input { display: none; }
+    .chai-toggle-track {
+      width: 40px; height: 22px; border-radius: 999px; background: rgba(255,255,255,0.14);
+      position: relative; transition: background 0.15s ease; border: 1px solid var(--border);
+    }
+    .chai-toggle-track::after {
+      content: ''; width: 16px; height: 16px; border-radius: 50%; background: var(--cream);
+      position: absolute; top: 2px; left: 2px; transition: transform 0.15s ease;
+    }
+    .chai-toggle input:checked + .chai-toggle-track { background: var(--chai); }
+    .chai-toggle input:checked + .chai-toggle-track::after { transform: translateX(18px); }
+    .chai-slider { width: 100%; accent-color: var(--chai); cursor: pointer; }
+    .chai-avatar { border-radius: 50%; object-fit: cover; border: 1px solid var(--border); }
+    .chai-avatar-fallback {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(224, 123, 57, 0.2); color: var(--cream); font-weight: 600;
+    }
+    .chai-chip {
+      display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.05); color: var(--muted);
+    }
+    .chai-chip-accent { background: rgba(224, 123, 57, 0.18); color: var(--chai); border-color: rgba(224, 123, 57, 0.35); }
+    .chai-chip-success { background: rgba(34, 197, 94, 0.14); color: #86efac; border-color: rgba(34, 197, 94, 0.35); }
+    .chai-progress { width: 100%; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
+    .chai-progress-bar { height: 100%; background: var(--chai); border-radius: 999px; transition: width 0.25s ease; }
+    .chai-image { max-width: 100%; height: auto; border: 1px solid var(--border); }
+    .chai-icon { display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+
+    /* Feedback & Overlays */
+    .chai-alert {
+      padding: 14px 18px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface); display: flex; flex-direction: column; gap: 4px; text-align: left;
+    }
+    .chai-alert strong { color: var(--cream); font-size: 14px; }
+    .chai-alert span { color: var(--muted); font-size: 13.5px; }
+    .chai-alert-success { border-color: rgba(34, 197, 94, 0.35); background: rgba(34, 197, 94, 0.08); }
+    .chai-alert-warning { border-color: rgba(212, 163, 89, 0.45); background: rgba(212, 163, 89, 0.1); }
+    .chai-alert-danger { border-color: rgba(239, 68, 68, 0.4); background: rgba(239, 68, 68, 0.08); }
+    .chai-toast {
+      display: inline-block; padding: 10px 18px; border-radius: 999px; font-size: 13.5px;
+      background: var(--surface); color: var(--cream); border: 1px solid var(--border-strong);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    }
+    .chai-modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.68); display: flex;
+      align-items: center; justify-content: center; padding: 20px; z-index: 50;
+    }
+    .chai-modal {
+      width: min(520px, 100%); background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 16px; padding: 28px; box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    }
+    .chai-skeleton-group { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+    .chai-skeleton {
+      height: 14px; border-radius: 6px; width: 100%;
+      background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0.05) 75%);
+      background-size: 200% 100%; animation: chaiShimmer 1.4s infinite;
+    }
+    @keyframes chaiShimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    .chai-empty {
+      padding: 40px 24px; border: 1px dashed var(--border-strong);
+      border-radius: 14px; text-align: center;
+    }
+
+    /* Data Display & Docs */
+    .chai-table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    .chai-table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
+    .chai-table th {
+      padding: 12px 14px; background: var(--surface); color: var(--cardamom);
+      font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em;
+      border-bottom: 1px solid var(--border);
+    }
+    .chai-table td { padding: 11px 14px; border-bottom: 1px solid var(--border); color: var(--text); }
+    .chai-table tr:last-child td { border-bottom: none; }
+    .chai-stat-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .chai-stat-value { font-family: 'Instrument Serif', Georgia, serif; font-size: 40px; color: var(--cream); line-height: 1.1; }
+    .chai-stat-delta { font-size: 12.5px; color: #86efac; font-weight: 600; }
+    .chai-accordion {
+      width: 100%; border: 1px solid var(--border); border-radius: 12px;
+      background: var(--surface); overflow: hidden; text-align: left;
+    }
+    .chai-accordion summary { padding: 14px 18px; cursor: pointer; font-weight: 600; color: var(--cream); font-size: 14.5px; }
+    .chai-accordion-body { padding: 0 18px 16px; border-top: 1px solid var(--border); padding-top: 12px; }
+    .chai-callout {
+      padding: 14px 18px; border-left: 3px solid var(--cardamom);
+      background: rgba(212, 163, 89, 0.08); border-radius: 0 10px 10px 0; text-align: left;
+    }
+    .chai-callout-tip { border-left-color: #22c55e; background: rgba(34, 197, 94, 0.08); }
+    .chai-callout-warning { border-left-color: var(--chai); background: rgba(224, 123, 57, 0.1); }
+    .chai-callout-danger { border-left-color: #ef4444; background: rgba(239, 68, 68, 0.08); }
+    .chai-callout-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--cardamom); display: block; margin-bottom: 4px; }
+    .chai-breadcrumbs { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+    .chai-crumb-sep { opacity: 0.45; }
+    .chai-copy-btn {
+      padding: 5px 12px; border-radius: 7px; font-size: 12px; font-weight: 600;
+      background: rgba(255,255,255,0.06); color: var(--cream); border: 1px solid var(--border); cursor: pointer;
+    }
+    .chai-copy-btn:hover { border-color: var(--chai); color: var(--chai); }
+
+    /* Composition Layouts */
+    .chai-split { display: grid; grid-template-columns: 240px 1fr; gap: 28px; align-items: start; width: 100%; }
+    @media (max-width: 820px) { .chai-split { grid-template-columns: 1fr; } }
+    .chai-zstack { position: relative; display: inline-grid; }
+    .chai-zstack > * { grid-area: 1 / 1; }
+    .chai-scroll { overflow-x: auto; overflow-y: auto; max-height: 480px; }
+    #console {
+      max-width: 880px; margin: 24px auto 40px; padding: 16px 20px;
+      border-radius: 12px; background: var(--code-bg);
+      border: 1px solid var(--border);
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 13px; color: #9bc19a; white-space: pre-wrap;
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <nav>
-      <a class="logo" href="index.html">Chai<span>.chai</span></a>
-      <div class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="docs.html">Docs</a>
-        <a href="chaiui.html">ChaiUI</a>
-        <a href="deep-dive.html" class="active">Deep Dive</a>
-        <a href="chai-live-docs.html">Live .chai Docs</a>
-        <a href="https://github.com/shubhransh-gupta/chai-lang">GitHub</a>
-      </div>
-    </nav>
-    <div class="layout">
-      <aside>
-        <div class="gt">Deep Dive</div>
-        <a href="#glossary">Glossary (Plain English)</a>
-        <a href="#web">Web Framework</a>
-        <a href="#backend">Backend Framework</a>
-        <a href="#rpc">RPC Framework (JSON-RPC 2.0)</a>
-        <a href="#ios">iOS / macOS Deep Dive</a>
-        <a href="#android">Android Deep Dive</a>
-        <a href="#packages">GitHub Packages</a>
-        <a href="#chai-2040">Chai 2040 &amp; .md</a>
-        <a href="#rust-sdks">Rust SDKs &amp; FFI</a>
-      </aside>
-      <main>
-        <section id="glossary">
-          <h1>Chai Deep-Dive Guide</h1>
-          <p>Every framework, every API, and every technical term explained in simple English — across <strong>Web, Backend, RPC, iOS, and Android</strong>.</p>
-          <table>
-            <thead><tr><th>Term</th><th>Plain English Meaning</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Compiler (<code>chai-rs</code>)</strong></td><td>Translates <code>.chai</code> files into fast native binaries or platform code before users run them.</td></tr>
-              <tr><td><strong>AST</strong></td><td>Structured tree of your code produced by the parser so backends can emit Swift, Kotlin, or JS cleanly.</td></tr>
-              <tr><td><strong>ARC</strong></td><td>Automatic Reference Counting — frees memory as soon as nothing references an object (zero GC pauses).</td></tr>
-              <tr><td><strong><code>kamzor</code> (weak)</strong></td><td>Non-owning reference that stops two objects from keeping each other alive forever (prevents leaks).</td></tr>
-              <tr><td><strong><code>aakhir</code> (defer)</strong></td><td>Runs cleanup code right before a function exits, even on an early return.</td></tr>
-              <tr><td><strong><code>pakkaDekh</code> (guard)</strong></td><td>Early-exit safety check at the top of a function.</td></tr>
-              <tr><td><strong>Optional (<code>Text?</code> / <code>khali</code>)</strong></td><td>A value that may be empty. Forces safe handling with <code>??</code> so apps don't crash on nulls.</td></tr>
-              <tr><td><strong>GCD</strong></td><td>Apple's Grand Central Dispatch thread queues (<code>peecheChalaao</code> / <code>mukhyaMeinChalaao</code>).</td></tr>
-              <tr><td><strong>Pub/Sub</strong></td><td>One publisher broadcasts (<code>bhejo</code>) to many subscribers (<code>suno</code>) at once.</td></tr>
-              <tr><td><strong>Middleware (<code>pehle</code>)</strong></td><td>Functions running before every backend route (logging, auth, CORS, rate limit).</td></tr>
-              <tr><td><strong>CORS</strong></td><td>Browser security rule defining which origins can call your API.</td></tr>
-              <tr><td><strong>Rate Limiting</strong></td><td>Caps requests per client window to protect your backend (returns HTTP <code>429</code>).</td></tr>
-              <tr><td><strong>SSE</strong></td><td>Server-Sent Events — live one-way HTTP stream from server to client.</td></tr>
-              <tr><td><strong>JSON-RPC 2.0</strong></td><td>Call named remote functions over HTTP POST instead of REST URLs.</td></tr>
-              <tr><td><strong>CSP</strong></td><td>Content Security Policy header/meta tag reducing XSS risk on web pages.</td></tr>
-            </tbody>
-          </table>
-        </section>
+  <div id="app"></div>
+  <pre id="console"></pre>
+  <script>
+    const __consoleEl = document.getElementById('console');
+    const __logs = [];
+    globalThis.__boliPrint = (line) => {
+      __logs.push(line);
+      __consoleEl.textContent = __logs.join('\n');
+      console.log(line);
+    };
+    // Chai Runtime v0.1
+function likho(...args) {
+  if (typeof globalThis.__boliPrint === 'function') {
+    globalThis.__boliPrint(args.map(a => typeof a === 'object' && a !== null ? JSON.stringify(a) : String(a)).join(' '));
+  } else {
+    console.log(...args);
+  }
+}
+function __boliRange(start, end, inclusive) {
+  const out = [];
+  for (let i = start; inclusive ? i <= end : i < end; i++) out.push(i);
+  return out;
+}
+const __boliUI = {
+  __rerun: null,
+  __container: null,
+  setRerun(fn) { this.__rerun = fn; },
+  triggerRerun() { if (this.__rerun) this.__rerun(); },
+  root(el) { this.__container = el; return document.createDocumentFragment(); },
+  append(node) { if (this.__container && node) this.__container.appendChild(node); },
+  __el(tag, cls, children) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (children) children.filter(Boolean).forEach(c => el.appendChild(c));
+    return el;
+  },
+  container(children) { return this.__el('div', 'chai-container', children); },
+  navbar(brand, ext, children) {
+    const nav = this.__el('nav', 'chai-nav');
+    const logo = this.__el('a', 'chai-logo');
+    logo.href = 'index.html';
+    logo.textContent = String(brand);
+    const span = document.createElement('span');
+    span.textContent = String(ext);
+    logo.appendChild(span);
+    const links = this.__el('div', 'chai-nav-links', children);
+    nav.appendChild(logo);
+    nav.appendChild(links);
+    return nav;
+  },
+  hero(children) { return this.__el('section', 'chai-hero', children); },
+  section(children) { return this.__el('section', 'chai-section', children); },
+  footer(children) { return this.__el('footer', 'chai-footer', children); },
+  tabRow(children) { return this.__el('div', 'chai-tabs', children); },
+  codeWindow(children) { return this.__el('div', 'chai-code-window', children); },
+  grid(children) { return this.__el('div', 'chai-grid', children); },
+  card(children) { return this.__el('div', 'chai-card', children); },
+  uparNeeche(children) { return this.__el('div', 'chai-vstack', children); },
+  aajuBaju(children) { return this.__el('div', 'chai-hstack', children); },
+  dabba(children) { return this.__el('div', 'chai-card', children); },
+  badge(content) {
+    const el = this.__el('div', 'chai-eyebrow');
+    el.textContent = String(content);
+    return el;
+  },
+  title(content) {
+    const el = this.__el('h1', 'chai-title');
+    el.textContent = String(content);
+    return el;
+  },
+  heading(content) {
+    const el = this.__el('h2', 'chai-heading');
+    el.textContent = String(content);
+    return el;
+  },
+  subtitle(content) {
+    const el = this.__el('p', 'chai-subtitle');
+    el.textContent = String(content);
+    return el;
+  },
+  text(content) {
+    const el = this.__el('p', 'chai-text');
+    el.textContent = String(content);
+    return el;
+  },
+  codeBlock(content) {
+    const pre = this.__el('pre', 'chai-pre');
+    pre.textContent = String(content);
+    return pre;
+  },
+  link(label, href) {
+    const a = this.__el('a', 'chai-link');
+    a.href = String(href);
+    a.textContent = String(label);
+    return a;
+  },
+  tabButton(label, isActive, onClick) {
+    const b = this.__el('button', isActive ? 'chai-tab active' : 'chai-tab');
+    b.type = 'button';
+    b.textContent = String(label);
+    b.addEventListener('click', onClick);
+    return b;
+  },
+  button(label, onClick, variant = 'primary') {
+    const b = this.__el('button', variant === 'secondary' ? 'chai-btn chai-btn-secondary' : 'chai-btn chai-btn-primary');
+    b.type = 'button';
+    b.textContent = String(label);
+    b.addEventListener('click', onClick);
+    return b;
+  },
+  theme(preset) { document.body.dataset.theme = String(preset || 'chaiDark'); return null; },
+  spacer(size = 16) { const d = this.__el('div', 'chai-spacer'); d.style.height = Number(size) + 'px'; return d; },
+  divider() { return this.__el('hr', 'chai-divider'); },
+  input(placeholder, value, onChange) {
+    const el = this.__el('input', 'chai-input');
+    el.type = 'text'; el.placeholder = String(placeholder); el.value = String(value ?? '');
+    el.addEventListener('input', (e) => { if (onChange) onChange(e.target.value); });
+    return el;
+  },
+  toggle(label, isOn, onChange) {
+    const wrap = this.__el('label', 'chai-toggle');
+    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = Boolean(isOn);
+    cb.addEventListener('change', (e) => { if (onChange) onChange(e.target.checked); });
+    const track = this.__el('span', 'chai-toggle-track');
+    const txt = document.createElement('span'); txt.textContent = String(label);
+    wrap.append(cb, track, txt);
+    return wrap;
+  },
+  slider(value, min, max, onChange) {
+    const el = this.__el('input', 'chai-slider');
+    el.type = 'range'; el.min = String(min); el.max = String(max); el.value = String(value);
+    el.addEventListener('input', (e) => { if (onChange) onChange(Number(e.target.value)); });
+    return el;
+  },
+  select(options, selected, onChange) {
+    const el = this.__el('select', 'chai-select');
+    (Array.isArray(options) ? options : []).forEach((opt) => {
+      const o = document.createElement('option'); o.value = String(opt); o.textContent = String(opt);
+      if (String(opt) === String(selected)) o.selected = true;
+      el.appendChild(o);
+    });
+    el.addEventListener('change', (e) => { if (onChange) onChange(e.target.value); });
+    return el;
+  },
+  avatar(src, name, size = 40) {
+    const s = Number(size) || 40;
+    if (src) {
+      const img = this.__el('img', 'chai-avatar');
+      img.src = String(src); img.alt = String(name || '');
+      img.style.width = s + 'px'; img.style.height = s + 'px';
+      return img;
+    }
+    const initials = String(name || 'C').split(/s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase();
+    const d = this.__el('div', 'chai-avatar chai-avatar-fallback');
+    d.textContent = initials; d.style.width = s + 'px'; d.style.height = s + 'px'; d.style.fontSize = Math.round(s * 0.38) + 'px';
+    return d;
+  },
+  chip(label, variant = 'default') { const sp = this.__el('span', 'chai-chip chai-chip-' + String(variant)); sp.textContent = String(label); return sp; },
+  progress(value, max = 100) {
+    const wrap = this.__el('div', 'chai-progress');
+    const bar = this.__el('div', 'chai-progress-bar');
+    bar.style.width = Math.max(0, Math.min(100, (Number(value) / (Number(max) || 100)) * 100)) + '%';
+    wrap.appendChild(bar); return wrap;
+  },
+  image(src, alt, radius = 12) {
+    const img = this.__el('img', 'chai-image');
+    img.src = String(src); img.alt = String(alt || ''); img.loading = 'lazy'; img.style.borderRadius = Number(radius) + 'px';
+    return img;
+  },
+  icon(name, size = 20) {
+    const map = { cup: '☕', check: '✓', warn: '⚠', info: 'ℹ', code: '</>', star: '★', bolt: '⚡', shield: '🛡', sparkle: '✦' };
+    const sp = this.__el('span', 'chai-icon'); sp.textContent = map[String(name)] ?? String(name); sp.style.fontSize = Number(size) + 'px';
+    return sp;
+  },
+  alert(title, message, kind = 'info') {
+    const box = this.__el('div', 'chai-alert chai-alert-' + String(kind));
+    const h = this.__el('strong'); h.textContent = String(title);
+    const p = document.createElement('span'); p.textContent = String(message);
+    box.append(h, p); return box;
+  },
+  toast(message) { const el = this.__el('div', 'chai-toast'); el.textContent = String(message); return el; },
+  modal(isOpen, children, onClose) {
+    if (!isOpen) return null;
+    const ov = this.__el('div', 'chai-modal-overlay');
+    const dlg = this.__el('div', 'chai-modal', children);
+    ov.addEventListener('click', (e) => { if (e.target === ov && onClose) onClose(); });
+    ov.appendChild(dlg); return ov;
+  },
+  skeleton(lines = 3) {
+    const wrap = this.__el('div', 'chai-skeleton-group');
+    for (let i = 0; i < Number(lines); i++) {
+      const l = this.__el('div', 'chai-skeleton');
+      if (i === Number(lines) - 1) l.style.width = '68%';
+      wrap.appendChild(l);
+    }
+    return wrap;
+  },
+  emptyState(title, subtitle) {
+    const box = this.__el('div', 'chai-empty');
+    const h = this.__el('div', 'chai-heading'); h.textContent = String(title);
+    const p = this.__el('p', 'chai-text'); p.textContent = String(subtitle);
+    box.append(h, p); return box;
+  },
+  table(headers, rows) {
+    const wrap = this.__el('div', 'chai-table-wrap');
+    const t = this.__el('table', 'chai-table');
+    const thead = document.createElement('thead'); const htr = document.createElement('tr');
+    (Array.isArray(headers) ? headers : []).forEach((h) => { const th = document.createElement('th'); th.textContent = String(h); htr.appendChild(th); });
+    thead.appendChild(htr);
+    const tbody = document.createElement('tbody');
+    (Array.isArray(rows) ? rows : []).forEach((r) => {
+      const tr = document.createElement('tr');
+      (Array.isArray(r) ? r : []).forEach((cell) => { const td = document.createElement('td'); td.textContent = String(cell); tr.appendChild(td); });
+      tbody.appendChild(tr);
+    });
+    t.append(thead, tbody); wrap.appendChild(t); return wrap;
+  },
+  stat(label, value, delta = '') {
+    const box = this.__el('div', 'chai-card chai-stat');
+    const l = this.__el('span', 'chai-stat-label'); l.textContent = String(label);
+    const v = this.__el('div', 'chai-stat-value'); v.textContent = String(value);
+    box.append(l, v);
+    if (delta) { const d = this.__el('span', 'chai-stat-delta'); d.textContent = String(delta); box.appendChild(d); }
+    return box;
+  },
+  accordion(title, children) {
+    const d = this.__el('details', 'chai-accordion');
+    const s = document.createElement('summary'); s.textContent = String(title);
+    const body = this.__el('div', 'chai-accordion-body', children);
+    d.append(s, body); return d;
+  },
+  callout(kind, text) {
+    const box = this.__el('div', 'chai-callout chai-callout-' + String(kind || 'info'));
+    const tag = this.__el('span', 'chai-callout-tag'); tag.textContent = String(kind || 'info').toUpperCase();
+    const p = this.__el('p', 'chai-text'); p.textContent = String(text);
+    box.append(tag, p); return box;
+  },
+  breadcrumbs(items) {
+    const nav = this.__el('nav', 'chai-breadcrumbs');
+    (Array.isArray(items) ? items : []).forEach((it, idx) => {
+      const sp = document.createElement('span'); sp.textContent = String(it); nav.appendChild(sp);
+      if (idx < items.length - 1) { const sep = this.__el('span', 'chai-crumb-sep'); sep.textContent = '/'; nav.appendChild(sep); }
+    });
+    return nav;
+  },
+  copyButton(text) {
+    const b = this.__el('button', 'chai-copy-btn'); b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', () => {
+      if (navigator.clipboard) navigator.clipboard.writeText(String(text)).catch(() => {});
+      b.textContent = 'Copied!';
+      setTimeout(() => { b.textContent = 'Copy'; }, 1400);
+    });
+    return b;
+  },
+  split(children) { return this.__el('div', 'chai-split', children); },
+  zstack(children) { return this.__el('div', 'chai-zstack', children); },
+  scroll(children) { return this.__el('div', 'chai-scroll', children); }
+};
 
-        <section id="web">
-          <h2>Web Framework (<code>frameworks/web/chaiui.js</code>)</h2>
-          <p>Zero-dependency ES module matching iOS and Android APIs: <code>ChaiUparNeeche</code>, <code>ChaiAajuBaju</code>, <code>ChaiDabba</code>, <code>ChaiShabd</code>, <code>ChaiDabaao</code>, <code>jeevanJodo</code>, <code>ChaiPrasar</code>, <code>peecheChalaao</code>/<code>mukhyaMeinChalaao</code>, and <code>rakhoData</code>/<code>laoData</code>. Generated HTML also includes CSP and referrer security meta tags automatically.</p>
-          <pre><code>&lt;script type="text/chai" src="app.chai"&gt;&lt;/script&gt;
-&lt;script type="module" src="./src/runtime/chai-browser.js"&gt;&lt;/script&gt;</code></pre>
-        </section>
-
-        <section id="backend">
-          <h2>Backend Framework (<code>frameworks/backend/chaiserver.js</code>)</h2>
-          <p>Zero-dependency HTTP server with REST routing, <code>:param</code> paths, <code>pehle</code> middleware, <code>cors()</code>, <code>seemaaLagao()</code>, <code>stream()</code> SSE, <code>gintiChaluKaro('/ginti')</code>, automatic <code>X-Request-Id</code>, security headers, and multi-provider AI (<code>puchho</code>).</p>
-          <pre><code>import { ChaiServer } from './frameworks/backend/chaiserver.js';
-
-const app = new ChaiServer({ port: 3000 })
-  .sabkoAllow('*')
-  .seemaaLagao({ max: 60, windowMs: 60_000 })
-  .gintiChaluKaro('/ginti');
-
-app.laao('/chai/:flavour', (req) =&gt; ({ flavour: req.params.flavour, price: 20 }));
-app.dhaar('/live', async (send) =&gt; { send('status', { step: 'ready' }); });
-await app.chaluKaro();</code></pre>
-        </section>
-
-        <section id="rpc">
-          <h2>RPC Framework (JSON-RPC 2.0)</h2>
-          <p>Register named procedures with <code>app.bulao(name, fn)</code> and expose them with <code>app.rpcChaluKaro('/rpc')</code>. Invalid requests return <code>-32600</code> (400), unknown methods return <code>-32601</code> (404), and handler errors return <code>-32000</code> (500).</p>
-          <pre><code>app.bulao('chai.bill', ({ cups = 1, price = 20 }) =&gt; ({ cups, total: cups * price }))
-   .rpcChaluKaro('/rpc');</code></pre>
-        </section>
-
-        <section id="ios">
-          <h2>iOS / macOS Deep Dive (<code>frameworks/apple/ChaiUI/</code>)</h2>
-          <p>Real Swift Package (iOS 16+ / macOS 13+). Import with <code>import ChaiUI</code> for SwiftUI components (<code>ChaiUparNeeche</code>, <code>ChaiAajuBaju</code>, <code>ChaiDabba</code>, <code>ChaiShabd</code>, <code>ChaiDabaao</code>), <code>AppJeevanNiyam</code>, <code>ChaiPrasar&lt;T&gt;</code>, GCD queues, and <code>UserDefaults</code> storage.</p>
-        </section>
-
-        <section id="android">
-          <h2>Android Deep Dive (<code>frameworks/android/chaiui/ChaiUI.kt</code>)</h2>
-          <p>Native Kotlin &amp; Jetpack Compose module (<code>import dev.chai.ui.*</code>) with parity UI components, <code>AppJeevanNiyam</code>, <code>ChaiPrasar&lt;T&gt;</code>, and storage. Use <code>chai-rs init android</code> or <code>samples/android-chai-counter/build.sh</code> to generate a complete Gradle project.</p>
-        </section>
-
-        <section id="packages">
-          <h2>GitHub Packages (<code>@shubhransh-gupta/chai-lang</code>)</h2>
-          <pre><code>echo "@shubhransh-gupta:registry=https://npm.pkg.github.com" &gt;&gt; ~/.npmrc
-npm install @shubhransh-gupta/chai-lang</code></pre>
-        </section>
-
-        <section id="chai-2040">
-          <h2>Chai 2040 &amp; Compile-Time <code>.md</code></h2>
-          <p>Zero-dependency forward-looking modules built with pure Hinglish APIs:</p>
-          <table>
-            <thead><tr><th>Feature</th><th>Hinglish API</th><th>What It Does</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Compile-Time <code>.md</code></strong></td><td><code>chai md spec.md -t swift|kotlin|ir</code></td><td>Compiles Markdown specs directly inside <code>chai-rs</code> at zero AI cost.</td></tr>
-              <tr><td><strong>Intent-First Invariants</strong></td><td><code>niyamCheck(md, values)</code></td><td>Verifies <code>## Invariants</code> rules (e.g., <code>balance &gt;= 0</code>) before shipping.</td></tr>
-              <tr><td><strong>Self-Healing Contracts</strong></td><td><code>surakshitAdapter(payload, schema)</code></td><td>Adapts drifted JSON keys/types and records drift logs instead of crashing.</td></tr>
-              <tr><td><strong>Time-Travel Debugging</strong></td><td><code>chai_ishara_peeche(slot, steps)</code></td><td>Lock-free 64-slot ring buffer in <code>chai-wasm</code> to rewind reactive state.</td></tr>
-              <tr><td><strong>Energy-Aware Scheduler</strong></td><td><code>urjaChalaao(task, opts)</code></td><td>Routes <code>halka</code> / <code>bhaari</code> tasks by battery, charging &amp; network state.</td></tr>
-              <tr><td><strong>Shared Distributed State</strong></td><td><code>saanjhaModel({ name, fields })</code></td><td>Generates <code>.chai</code> model, RPC, offline cache &amp; live SSE stream from one spec.</td></tr>
-              <tr><td><strong>Voice-to-<code>.md</code> Compiler</strong></td><td><code>vaaniSeMd(transcript)</code></td><td>Turns spoken Hinglish/English into a typed Markdown spec.</td></tr>
-              <tr><td><strong>Pooled <code>chaiserver-rs</code></strong></td><td><code>CHAI_WORKERS</code> / keep-alive</td><td>Bounded worker thread pool, HTTP/1.1 <code>keep-alive</code> &amp; <code>TCP_NODELAY</code>.</td></tr>
-            </tbody>
-          </table>
-        </section>
-
-        <section id="rust-sdks">
-          <h2>Rust SDK &amp; Native FFI Ecosystem</h2>
-          <p>Because <code>chai-rs</code>, <code>chaiserver-rs</code>, and <code>chai-wasm</code> are standard Rust crates, you can plug in <strong>any Rust SDK from crates.io</strong> or any C/C++ library via <code>extern "C"</code> FFI:</p>
-          <table>
-            <thead><tr><th>Category</th><th>Standard Rust SDKs</th><th>How Chai Integrates</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Databases &amp; Cache</strong></td><td><code>sqlx</code>, <code>rusqlite</code>, <code>diesel</code>, <code>redis</code></td><td>Add to <code>chaiserver-rs/Cargo.toml</code> and expose via <code>rasta</code> / <code>bulao</code>.</td></tr>
-              <tr><td><strong>Networking &amp; gRPC</strong></td><td><code>tokio</code>, <code>reqwest</code>, <code>tonic</code>, <code>serde_json</code></td><td>Power async I/O, binary RPC &amp; live <code>dhaar</code> streams.</td></tr>
-              <tr><td><strong>Payments &amp; Cloud</strong></td><td><code>async-stripe</code>, <code>aws-sdk-*</code>, <code>jsonwebtoken</code>, <code>argon2</code></td><td>Wrap in Rust functions and expose with Hinglish API names.</td></tr>
-              <tr><td><strong>AI / Local ML</strong></td><td><code>ort</code> (ONNX), <code>candle-core</code>, <code>qdrant-client</code></td><td>Run on-device or edge alongside <code>urjaChalaao</code>.</td></tr>
-              <tr><td><strong>Observability</strong></td><td><code>tracing</code>, <code>opentelemetry</code></td><td>Attach straight to <code>/ginti</code> &amp; <code>X-Request-Id</code>.</td></tr>
-              <tr><td><strong>Mobile &amp; Native FFI</strong></td><td>C ABI (<code>extern "C"</code>)</td><td>Ship shared logic as <code>.xcframework</code> (iOS), <code>.so</code> (Android JNI), or <code>.wasm</code> (Web).</td></tr>
-            </tbody>
-          </table>
-        </section>
-      </main>
-    </div>
-    <footer>Chai (.chai) &bull; <a href="https://github.com/shubhransh-gupta/chai-lang">GitHub</a> &bull; MIT License</footer>
-  </div>
+function ChaiDeepDivePage(__mountEl) {
+  let tab = 1;
+  let headingText = "ChaiServer (Native Rust HTTP + JSON-RPC 2.0)";
+  let summaryText = "Bounded ThreadPool, HTTP/1.1 keep-alive, TCP_NODELAY, rate limiting, metrics, SSE streaming, and LLM helper puchho().";
+  let codeText = "server(3000) {\n    rasta GET \"/health\"(req) {\n        wapas [\"status\": \"garma-garam\", \"reqPerSec\": 15178]\n    }\n    rasta GET \"/ask\"(req) {\n        pakka jawab = intezar puchho(req.query.q ?? \"Chai kya hai?\")\n        wapas [\"jawab\": jawab]\n    }\n}";
+  function __render() {
+    const __root = __boliUI.root(__mountEl);
+    __boliUI.append(__boliUI.container([__boliUI.navbar("Chai", ".chai", [__boliUI.link("Home", "index.html"), __boliUI.link("Playground", "playground.html"), __boliUI.link("Docs", "docs.html"), __boliUI.link("ChaiUI", "chaiui.html"), __boliUI.link("Deep Dive", "deep-dive.html"), __boliUI.link("GitHub", "https://github.com/shubhransh-gupta/chai-lang")]), __boliUI.hero([__boliUI.badge("Compiled from site/src/deep-dive.chai • Architecture"), __boliUI.title("Deep Dive into Chai"), __boliUI.subtitle("How a zero-dependency Rust compiler, native HTTP/RPC engine, Wasm runtime, and compile-time .md specs work together.")]), __boliUI.section([__boliUI.heading("Architecture Layers"), __boliUI.codeWindow([__boliUI.tabRow([__boliUI.tabButton("ChaiServer (Backend/RPC)", (tab == 1), () => { tab = 1; headingText = "ChaiServer (Native Rust HTTP + JSON-RPC 2.0)"; summaryText = "Bounded ThreadPool, HTTP/1.1 keep-alive, TCP_NODELAY, rate limiting, metrics, SSE streaming, and LLM helper puchho()."; codeText = "server(3000) {\n    rasta GET \"/health\"(req) {\n        wapas [\"status\": \"garma-garam\", \"reqPerSec\": 15178]\n    }\n    rasta GET \"/ask\"(req) {\n        pakka jawab = intezar puchho(req.query.q ?? \"Chai kya hai?\")\n        wapas [\"jawab\": jawab]\n    }\n}"; __boliUI.triggerRerun(); }), __boliUI.tabButton("ChaiWasm (Web Engine)", (tab == 2), () => { tab = 2; headingText = "Zero-Dependency WebAssembly Signal Core"; summaryText = "Fine-grained ChaiIshara reactivity with ring-buffer time-travel debugging compiled straight to wasm32-unknown-unknown."; codeText = "cargo build --target wasm32-unknown-unknown --release\n# Produces tiny chai_wasm.wasm with zero external crates"; __boliUI.triggerRerun(); }), __boliUI.tabButton("Compile-Time .md", (tab == 3), () => { tab = 3; headingText = "Markdown as a Compile-Time Spec Language"; summaryText = "Write structured .md feature specs and compile straight to .chai, Swift, Kotlin, or IR with zero AI token cost."; codeText = "chai md specs/profile-screen.md -t chai\nchai md specs/profile-screen.md -t swift\nchai md specs/profile-screen.md -t kotlin\nchai md specs/profile-screen.md -t ir"; __boliUI.triggerRerun(); }), __boliUI.tabButton("Chai 2040", (tab == 4), () => { tab = 4; headingText = "Next-Generation Language Modules"; summaryText = "Intent proofs (niyamCheck), self-healing API adapters (surakshitAdapter), energy-aware scheduling (urjaChalaao), shared models (saanjhaModel), and voice-to-spec (vaaniSeMd)."; codeText = "niyamCheck(order) { order.total >= 0 }\npack = surakshitAdapter(driftedPayload, schema)\nurjaChalaao(task, batteryLevel, isCharging)"; __boliUI.triggerRerun(); })]), __boliUI.card([__boliUI.heading(headingText), __boliUI.text(summaryText)]), __boliUI.codeBlock(codeText)])]), __boliUI.section([__boliUI.heading("Why Chai Beats Heavy Cross-Platform Stacks"), __boliUI.grid([__boliUI.card([__boliUI.heading("No Heavy Runtime Engine"), __boliUI.text("Compiles straight to native SwiftUI, Jetpack Compose, machine code, or tiny 16 KB HTML/JS bundles.")]), __boliUI.card([__boliUI.heading("Rust SDK Interop"), __boliUI.text("Because the compiler and server live in Rust, any ecosystem Rust crate integrates cleanly into native extensions.")]), __boliUI.card([__boliUI.heading("Built for Scale"), __boliUI.text("Designed for large consumer apps like food delivery, travel, and commerce with minimal bundle budgets.")])])]), __boliUI.footer([__boliUI.text("Built by Shubhransh Gupta • Compiled from site/src/deep-dive.chai • MIT License"), __boliUI.aajuBaju([__boliUI.link("Home", "index.html"), __boliUI.link("Source: site/src/deep-dive.chai", "https://github.com/shubhransh-gupta/chai-lang/blob/release/site/src/deep-dive.chai"), __boliUI.link("Download v0.5.0", "https://github.com/shubhransh-gupta/chai-lang/releases/tag/v0.5.0")])])]));
+    return __root;
+  }
+  const __rerun = () => { if (__mountEl) { __mountEl.innerHTML = ''; __mountEl.appendChild(__render()); } };
+  __boliUI.setRerun(__rerun);
+  if (__mountEl) __rerun();
+  return { render: __render };
+}
+    ChaiDeepDivePage(document.getElementById('app'));
+    if (__logs.length === 0) __consoleEl.style.display = 'none';
+    
+  </script>
 </body>
 </html>
