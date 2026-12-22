@@ -3,8 +3,10 @@ mod cache;
 mod codegen;
 mod ir;
 mod lexer;
+mod lsp;
 mod md;
 mod parser;
+mod pkg;
 mod tokens;
 mod typecheck;
 
@@ -24,6 +26,8 @@ Usage:
   chai build <file.chai> -t <swift|kotlin|ast>   Transpile to target language
   chai compile <file.chai> [-o <binary>]         Compile to native machine-code binary
   chai init <ios|android> <dir> [file.chai]      Scaffold runnable Xcode or Android Gradle project
+  chai lsp                                       Start stdio JSON-RPC 2.0 Language Server
+  chai pkg <init|list> [name]                    Create chai.toml manifest or list dependencies
   chai help                                      Show this help"
     );
 }
@@ -275,6 +279,49 @@ fn main() {
             let file = args.get(4).map(String::as_str);
             init_project(platform, dir, file);
         }
+        "lsp" => {
+            lsp::run_stdio();
+        }
+        "pkg" => {
+            let sub = args.get(2).map(String::as_str).unwrap_or("list");
+            let cwd = env::current_dir().unwrap_or_else(|_| PathBuf::from("."));
+            match sub {
+                "init" => {
+                    let default_name = cwd
+                        .file_name()
+                        .and_then(|s| s.to_str())
+                        .unwrap_or("chai-app");
+                    let name = args.get(3).map(String::as_str).unwrap_or(default_name);
+                    match pkg::init_manifest(&cwd, name) {
+                        Ok(path) => println!("Sahi hai! Created {path}"),
+                        Err(err) => {
+                            eprintln!("PkgError: {err}");
+                            process::exit(1);
+                        }
+                    }
+                }
+                "list" => match pkg::list_dependencies(&cwd) {
+                    Ok(deps) => {
+                        if deps.is_empty() {
+                            println!("chai.toml mein abhi koi active dependency nahi hai.");
+                        } else {
+                            println!("Chai Dependencies:");
+                            for (k, v) in deps {
+                                println!("  - {k} = \"{v}\"");
+                            }
+                        }
+                    }
+                    Err(err) => {
+                        eprintln!("PkgError: {err}");
+                        process::exit(1);
+                    }
+                },
+                other => {
+                    eprintln!("Unknown pkg command '{other}'. Use: init or list");
+                    process::exit(1);
+                }
+            }
+        }
         other => {
             eprintln!("Unknown command '{other}'. Run 'chai help'.");
             process::exit(1);
@@ -360,6 +407,7 @@ x = 20
         let mut tc = typecheck::TypeChecker::new();
         let err = tc.check_program(&ast).unwrap_err();
         assert!(err[0].message.contains("immutable 'pakka'"));
+        assert!(err[0].message.contains("Kya aap 'badlo x'"));
     }
 
     #[test]

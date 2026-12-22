@@ -174,7 +174,7 @@ impl TypeChecker {
                     let expected = Ty::from_ann(ann);
                     if v.init.is_some() && !inferred.is_compatible(&expected) {
                         self.error(format!(
-                            "Type mismatch for '{}': expected '{:?}', got '{:?}'",
+                            "Type mail nahi khata '{}' ke liye: '{:?}' chahiye tha, par '{:?}' mila. Kya aap value ya type badalna chahte hain?",
                             v.name, expected, inferred
                         ));
                     }
@@ -341,7 +341,8 @@ impl TypeChecker {
                     sym.ty.clone()
                 } else {
                     self.error(format!(
-                        "Unknown variable '{name}' — declare it with 'pakka' or 'badlo' first."
+                        "Arre! '{}' pehle se define nahi hai — isse 'pakka {name} = ...' ya 'badlo {name} = ...' se declare karein.",
+                        name
                     ));
                     Ty::Unknown
                 }
@@ -351,12 +352,12 @@ impl TypeChecker {
                     if let Some(sym) = self.lookup(name) {
                         if !sym.mutable {
                             self.error(format!(
-                                "Cannot reassign immutable 'pakka' constant '{name}' — use 'badlo' if it needs to change."
+                                "Arre! immutable 'pakka' constant '{name}' ko dobara assign nahi kar sakte — Kya aap 'badlo {name}' likhna chahte the?"
                             ));
                         }
                     } else {
                         self.error(format!(
-                            "Cannot assign to undeclared variable '{name}'."
+                            "Arre! '{name}' variable abhi tak declare nahi hua hai — pehle 'badlo {name} = ...' likhein."
                         ));
                     }
                 }

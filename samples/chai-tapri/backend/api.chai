@@ -1,0 +1,19 @@
+// ChaiTapri — Lightweight Backend API in pure .chai
+
+kaam calculateBill(masala: Int, adrak: Int, samosa: Int) -> Int {
+    pakka subtotal: Int = masala * 25 + adrak * 30 + samosa * 20
+    badlo delivery: Int = 20
+    agar subtotal >= 149 {
+        delivery = 0
+    }
+    wapas subtotal + delivery
+}
+
+saath kaam placeOrder(customer: Text, masala: Int, adrak: Int, samosa: Int) -> Text {
+    pakka total: Int = calculateBill(masala, adrak, samosa)
+    likho("Order confirmed for \(customer) — Total: ₹\(total)")
+    wapas "Order confirmed! Total: ₹\(total)"
+}
+
+pakka demoTotal: Int = calculateBill(2, 1, 2)
+likho("ChaiTapri API ready. Sample bill: ₹\(demoTotal)")

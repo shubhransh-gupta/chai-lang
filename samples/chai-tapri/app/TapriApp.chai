@@ -1,0 +1,43 @@
+// ChaiTapri — Flagship food/chai ordering screen written in pure .chai
+// Compiles to native iOS SwiftUI and Android Jetpack Compose.
+
+parda TapriApp {
+    badlo masalaCups: Int = 1
+    badlo adrakCups: Int = 0
+    badlo samosaQty: Int = 1
+    badlo orderPlaced: Bool = galat
+
+    dikhao {
+        uparNeeche {
+            text("☕ ChaiTapri — Garma-Garam Delivery")
+            text("Free delivery on orders ₹149+")
+
+            aajuBaju {
+                text("Masala Chai (₹25): \(masalaCups)")
+                button("+ Masala") { masalaCups = masalaCups + 1 }
+            }
+
+            aajuBaju {
+                text("Adrak Chai (₹30): \(adrakCups)")
+                button("+ Adrak") { adrakCups = adrakCups + 1 }
+            }
+
+            aajuBaju {
+                text("Punjabi Samosa (₹20): \(samosaQty)")
+                button("+ Samosa") { samosaQty = samosaQty + 1 }
+            }
+
+            text("Subtotal: ₹\(masalaCups * 25 + adrakCups * 30 + samosaQty * 20)")
+
+            aajuBaju {
+                button("Order Lagao") { orderPlaced = sahi }
+                button("Reset Cart") {
+                    masalaCups = 0
+                    adrakCups = 0
+                    samosaQty = 0
+                    orderPlaced = galat
+                }
+            }
+        }
+    }
+}
