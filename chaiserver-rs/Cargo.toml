@@ -1,0 +1,16 @@
+[package]
+name = "chaiserver-rs"
+version = "0.1.0"
+edition = "2021"
+description = "Native zero-dependency Rust HTTP & JSON-RPC 2.0 backend engine for Chai (.chai)."
+license = "MIT"
+repository = "https://github.com/shubhransh-gupta/chai-lang"
+
+[[bin]]
+name = "chaiserver"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true
