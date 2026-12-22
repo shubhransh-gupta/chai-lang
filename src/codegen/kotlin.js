@@ -199,20 +199,25 @@ export function generateKotlin(ast) {
   function emitUIExpr(expr) {
     if (expr.type === 'CallExpr' && expr.callee.type === 'Identifier') {
       const name = expr.callee.name;
-      if (name === 'uparNeeche' || name === 'aajuBaju' || name === 'dabba') {
-        const kt = name === 'aajuBaju' ? 'Row' : 'Column';
+      const stackMap = {
+        uparNeeche: 'Column', aajuBaju: 'Row', dabba: 'Column',
+        container: 'Column', hero: 'Column', navbar: 'Row',
+        tabRow: 'Row', codeWindow: 'Column', grid: 'Column',
+        card: 'Column', section: 'Column', footer: 'Column',
+      };
+      if (stackMap[name]) {
         indent++;
         const inner = expr.trailingClosure
           ? expr.trailingClosure.body.statements.map((s) => `${pad()}${emitUIStmt(s)}`).join('\n')
           : '';
         indent--;
-        return `${kt} {\n${inner}\n${pad()}}`;
+        return `${stackMap[name]} {\n${inner}\n${pad()}}`;
       }
-      if (name === 'text') {
+      if (['text', 'badge', 'title', 'heading', 'subtitle', 'codeBlock', 'link'].includes(name)) {
         const arg = expr.args[0] ? emitExpr(expr.args[0].value) : '""';
         return `Text(${arg})`;
       }
-      if (name === 'button') {
+      if (name === 'button' || name === 'tabButton') {
         const label = expr.args[0] ? emitExpr(expr.args[0].value) : '"Button"';
         const body = expr.trailingClosure ? emitBlock(expr.trailingClosure.body) : '{}';
         return `Button(onClick = ${body}) { Text(${label}) }`;

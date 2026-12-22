@@ -220,10 +220,17 @@ export function generateJS(ast, options = {}) {
     return lines.join('\n');
   }
 
+  const UI_NODES = [
+    'uparNeeche', 'aajuBaju', 'dabba', 'text', 'button', 'input',
+    'container', 'navbar', 'hero', 'tabRow', 'codeWindow', 'grid',
+    'card', 'section', 'footer', 'badge', 'title', 'heading',
+    'subtitle', 'codeBlock', 'link', 'tabButton',
+  ];
+
   function emitUIStmt(stmt) {
     if (stmt.type === 'ExprStmt' && stmt.expr.type === 'CallExpr' && stmt.expr.callee.type === 'Identifier') {
       const name = stmt.expr.callee.name;
-      if (['uparNeeche', 'aajuBaju', 'dabba', 'text', 'button', 'input'].includes(name)) {
+      if (UI_NODES.includes(name)) {
         return `__boliUI.append(${emitUIExpr(stmt.expr)});`;
       }
     }
@@ -233,7 +240,8 @@ export function generateJS(ast, options = {}) {
   function emitUIExpr(expr) {
     if (expr.type === 'CallExpr' && expr.callee.type === 'Identifier') {
       const name = expr.callee.name;
-      if (name === 'uparNeeche' || name === 'aajuBaju' || name === 'dabba') {
+      const containerNodes = ['uparNeeche', 'aajuBaju', 'dabba', 'container', 'hero', 'tabRow', 'codeWindow', 'grid', 'card', 'section', 'footer'];
+      if (containerNodes.includes(name)) {
         const children = expr.trailingClosure
           ? expr.trailingClosure.body.statements.map((s) =>
               s.type === 'ExprStmt' ? emitUIExpr(s.expr) : `(() => { ${emitStmt(s)} })()`
@@ -241,16 +249,40 @@ export function generateJS(ast, options = {}) {
           : '';
         return `__boliUI.${name}([${children}])`;
       }
-      if (name === 'text') {
-        const arg = expr.args[0] ? emitExpr(expr.args[0].value) : '""';
-        return `__boliUI.text(${arg})`;
+      if (name === 'navbar') {
+        const brand = expr.args[0] ? emitExpr(expr.args[0].value) : '"Chai"';
+        const ext = expr.args[1] ? emitExpr(expr.args[1].value) : '".chai"';
+        const children = expr.trailingClosure
+          ? expr.trailingClosure.body.statements.map((s) =>
+              s.type === 'ExprStmt' ? emitUIExpr(s.expr) : `(() => { ${emitStmt(s)} })()`
+            ).join(', ')
+          : '';
+        return `__boliUI.navbar(${brand}, ${ext}, [${children}])`;
       }
-      if (name === 'button') {
-        const label = expr.args[0] ? emitExpr(expr.args[0].value) : '"Button"';
+      if (['text', 'badge', 'title', 'heading', 'subtitle', 'codeBlock'].includes(name)) {
+        const arg = expr.args[0] ? emitExpr(expr.args[0].value) : '""';
+        return `__boliUI.${name}(${arg})`;
+      }
+      if (name === 'link') {
+        const label = expr.args[0] ? emitExpr(expr.args[0].value) : '""';
+        const href = expr.args[1] ? emitExpr(expr.args[1].value) : '"#"';
+        return `__boliUI.link(${label}, ${href})`;
+      }
+      if (name === 'tabButton') {
+        const label = expr.args[0] ? emitExpr(expr.args[0].value) : '"Tab"';
+        const active = expr.args[1] ? emitExpr(expr.args[1].value) : 'false';
         const handler = expr.trailingClosure
           ? `() => { ${expr.trailingClosure.body.statements.map(emitStmt).join(' ')} __boliUI.triggerRerun(); }`
           : '() => {}';
-        return `__boliUI.button(${label}, ${handler})`;
+        return `__boliUI.tabButton(${label}, ${active}, ${handler})`;
+      }
+      if (name === 'button') {
+        const label = expr.args[0] ? emitExpr(expr.args[0].value) : '"Button"';
+        const variant = expr.args[1] ? emitExpr(expr.args[1].value) : '"primary"';
+        const handler = expr.trailingClosure
+          ? `() => { ${expr.trailingClosure.body.statements.map(emitStmt).join(' ')} __boliUI.triggerRerun(); }`
+          : '() => {}';
+        return `__boliUI.button(${label}, ${handler}, ${variant})`;
       }
     }
     return emitExpr(expr);
@@ -411,35 +443,83 @@ const __boliUI = {
   triggerRerun() { if (this.__rerun) this.__rerun(); },
   root(el) { this.__container = el; return document.createDocumentFragment(); },
   append(node) { if (this.__container && node) this.__container.appendChild(node); },
-  uparNeeche(children) {
-    const d = document.createElement('div');
-    d.style.display = 'flex'; d.style.flexDirection = 'column'; d.style.gap = '12px'; d.style.alignItems = 'center';
-    children.filter(Boolean).forEach(c => d.appendChild(c));
-    return d;
+  __el(tag, cls, children) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (children) children.filter(Boolean).forEach(c => el.appendChild(c));
+    return el;
   },
-  aajuBaju(children) {
-    const d = document.createElement('div');
-    d.style.display = 'flex'; d.style.flexDirection = 'row'; d.style.gap = '12px'; d.style.alignItems = 'center';
-    children.filter(Boolean).forEach(c => d.appendChild(c));
-    return d;
+  container(children) { return this.__el('div', 'chai-container', children); },
+  navbar(brand, ext, children) {
+    const nav = this.__el('nav', 'chai-nav');
+    const logo = this.__el('a', 'chai-logo');
+    logo.href = 'index.html';
+    logo.textContent = String(brand);
+    const span = document.createElement('span');
+    span.textContent = String(ext);
+    logo.appendChild(span);
+    const links = this.__el('div', 'chai-nav-links', children);
+    nav.appendChild(logo);
+    nav.appendChild(links);
+    return nav;
   },
-  dabba(children) {
-    const d = document.createElement('div');
-    d.style.padding = '16px'; d.style.borderRadius = '12px'; d.style.background = 'rgba(255,255,255,0.06)';
-    children.filter(Boolean).forEach(c => d.appendChild(c));
-    return d;
+  hero(children) { return this.__el('section', 'chai-hero', children); },
+  section(children) { return this.__el('section', 'chai-section', children); },
+  footer(children) { return this.__el('footer', 'chai-footer', children); },
+  tabRow(children) { return this.__el('div', 'chai-tabs', children); },
+  codeWindow(children) { return this.__el('div', 'chai-code-window', children); },
+  grid(children) { return this.__el('div', 'chai-grid', children); },
+  card(children) { return this.__el('div', 'chai-card', children); },
+  uparNeeche(children) { return this.__el('div', 'chai-vstack', children); },
+  aajuBaju(children) { return this.__el('div', 'chai-hstack', children); },
+  dabba(children) { return this.__el('div', 'chai-card', children); },
+  badge(content) {
+    const el = this.__el('div', 'chai-eyebrow');
+    el.textContent = String(content);
+    return el;
+  },
+  title(content) {
+    const el = this.__el('h1', 'chai-title');
+    el.textContent = String(content);
+    return el;
+  },
+  heading(content) {
+    const el = this.__el('h2', 'chai-heading');
+    el.textContent = String(content);
+    return el;
+  },
+  subtitle(content) {
+    const el = this.__el('p', 'chai-subtitle');
+    el.textContent = String(content);
+    return el;
   },
   text(content) {
-    const p = document.createElement('p');
-    p.textContent = String(content);
-    p.style.margin = '0'; p.style.fontSize = '18px';
-    return p;
+    const el = this.__el('p', 'chai-text');
+    el.textContent = String(content);
+    return el;
   },
-  button(label, onClick) {
-    const b = document.createElement('button');
+  codeBlock(content) {
+    const pre = this.__el('pre', 'chai-pre');
+    pre.textContent = String(content);
+    return pre;
+  },
+  link(label, href) {
+    const a = this.__el('a', 'chai-link');
+    a.href = String(href);
+    a.textContent = String(label);
+    return a;
+  },
+  tabButton(label, isActive, onClick) {
+    const b = this.__el('button', isActive ? 'chai-tab active' : 'chai-tab');
+    b.type = 'button';
     b.textContent = String(label);
-    b.style.padding = '10px 20px'; b.style.borderRadius = '10px'; b.style.border = 'none';
-    b.style.background = '#ff6b35'; b.style.color = '#fff'; b.style.fontWeight = '600'; b.style.cursor = 'pointer';
+    b.addEventListener('click', onClick);
+    return b;
+  },
+  button(label, onClick, variant = 'primary') {
+    const b = this.__el('button', variant === 'secondary' ? 'chai-btn chai-btn-secondary' : 'chai-btn chai-btn-primary');
+    b.type = 'button';
+    b.textContent = String(label);
     b.addEventListener('click', onClick);
     return b;
   }
