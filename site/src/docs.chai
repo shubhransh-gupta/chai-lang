@@ -71,7 +71,7 @@ parda ChaiDocsPage {
                         heading("Install & Run Your First Program (v0.5.0)")
                         text("Install the native chai binary (v0.5.0) using whichever method you prefer:")
                         codeBlock("# 1. One-line curl installer (macOS arm64 & Linux x86_64)\ncurl -fsSL https://raw.githubusercontent.com/shubhransh-gupta/chai-lang/release/scripts/install.sh | bash\n\n# 2. Homebrew (macOS Apple Silicon)\nbrew install --formula https://raw.githubusercontent.com/shubhransh-gupta/chai-lang/release/packaging/homebrew/chai.rb\n\n# 3. GitHub Packages (npm)\nnpm install @shubhransh-gupta/chai-lang@0.5.0 --registry=https://npm.pkg.github.com\n\n# 4. Direct download from GitHub Releases (macOS arm64, Linux x86_64, Windows x86_64)\n#    https://github.com/shubhransh-gupta/chai-lang/releases/tag/v0.5.0\ntar -xzf chai-macos-arm64.tar.gz\nsudo mv chai /usr/local/bin/chai")
-                        codeBlock("# Check syntax & friendly Hinglish type diagnostics\nchai check examples/hello.chai\n\n# Compile to a fast native machine-code binary (cached in .chai-cache/)\nchai compile examples/concurrency.chai -o dist/concurrency\n./dist/concurrency\n\n# Inspect IR, compile Markdown specs, start LSP, manage chai.toml\nchai ir examples/hello.chai\nchai md specs/profile-screen.md -t swift\nchai lsp\nchai pkg init my-chai-app\n\n# Or run instantly with the Node CLI (no Rust needed)\nnode src/cli.js run examples/hello.chai")
+                        codeBlock("# Check syntax & friendly Hinglish type diagnostics\nchai check examples/hello.chai\n\n# Compile (cached) & run natively in one command\nchai run examples/hello.chai\n\n# Compile to a fast native machine-code binary (cached in .chai-cache/)\nchai compile examples/concurrency.chai -o dist/concurrency\n./dist/concurrency\n\n# Verify .chai files or compile/check .md test specs\nchai test examples/hello.chai\nchai test specs/cart-tests.md\n\n# Generate SQLite DDL directly from a Markdown spec\nchai schema specs/order.md\n\n# Inspect IR, compile Markdown file or folder, start LSP, manage chai.toml + chai.lock\nchai ir examples/hello.chai\nchai md specs/profile-screen.md -t swift\nchai md specs/ -o generated/\nchai lsp\nchai pkg init my-chai-app\nchai pkg add chaiui 0.5.0\nchai pkg install\n\n# Or run instantly with the Node CLI (no Rust needed)\nnode src/cli.js run examples/hello.chai")
                     }
 
                     docSection("keywords") {
@@ -180,8 +180,8 @@ parda ChaiDocsPage {
                     }
 
                     docSection("agents") {
-                        heading("Agent-Friendly .md Feature Specs")
-                        text("Describe any feature in a simple Markdown file and let Chai generate .chai code and platform outputs automatically — not locked to any single AI provider:")
+                        heading("Full-Stack .md Feature Specs (Zero AI Cost + Multi-Provider)")
+                        text("Markdown (.md) is a first-class compile-time language in Chai: compile model, ui, screen, api, server, rpc, and test specs — including ## Rules, ## Invariants, and ## Cases — straight into .chai, Swift, Kotlin, IR, or SQLite DDL with zero AI cost. Try the .md Spec preset right inside the Playground! Or pair with any AI provider below:")
                         table(
                             ["Provider", "Environment Variable", "Optional Model Override"],
                             [
@@ -190,10 +190,11 @@ parda ChaiDocsPage {
                                 ["OpenRouter", "OPENROUTER_API_KEY", "OPENROUTER_MODEL"],
                                 ["Gemini", "GEMINI_API_KEY", "GEMINI_MODEL"],
                                 ["Offline / Local (Ollama, LM Studio)", "CHAI_LOCAL_LLM_URL", "CHAI_LOCAL_MODEL"],
-                                ["Zero-Key Fallback", "None needed", "Built-in deterministic generator"]
+                                ["Zero-Key Fallback", "None needed", "Built-in deterministic compiler"]
                             ]
                         )
-                        codeBlock("node src/cli.js agent specs/profile-screen.md -o generated/profile\n# Or zero AI cost directly inside chai-rs:\nchai md specs/profile-screen.md -t swift")
+                        codeBlock("# Compile a single .md spec or an entire specs/ folder (zero AI cost)\nchai md specs/profile-screen.md -t swift\nchai md specs/ -o generated/\nchai schema specs/order.md\nchai test specs/cart-tests.md\n\n# Or run the multi-provider AI agent generator\nnode src/cli.js agent specs/profile-screen.md -o generated/profile")
+                        link("Try .md Spec Mode in Browser Playground →", "playground.html")
                     }
 
                     docSection("plugins") {
