@@ -28,6 +28,22 @@ jobs:
           ./chai-rs/target/release/chai compile examples/concurrency.chai -o /tmp/chai_concurrency
           /tmp/chai_concurrency
 
+  chaiserver-rs:
+    name: Native Rust Server (chaiserver-rs)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Test & build chaiserver-rs
+        working-directory: chaiserver-rs
+        run: |
+          cargo test
+          cargo build --release
+
   tooling-tests:
     name: Tooling & Sample Tests
     runs-on: macos-latest
