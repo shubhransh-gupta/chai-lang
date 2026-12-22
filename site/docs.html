@@ -416,7 +416,20 @@ open build/Package.swift</code></pre>
 
         <section id="agents">
           <h2>Agent-Friendly <code>.md</code> Feature Specs</h2>
-          <p>Describe any feature in a simple Markdown file and let Chai generate the <code>.chai</code> code and platform outputs automatically (uses Gemini AI when <code>GEMINI_API_KEY</code> is set).</p>
+          <p>Describe any feature in a simple Markdown file and let Chai generate the <code>.chai</code> code and platform outputs automatically. Chai is <strong>not locked to any single AI provider</strong> — bring whichever model you prefer, or run 100% offline:</p>
+          <table>
+            <thead>
+              <tr><th>Provider</th><th>Environment Variable</th><th>Optional Model Override</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Anthropic (Claude)</strong></td><td><code>ANTHROPIC_API_KEY</code></td><td><code>ANTHROPIC_MODEL</code></td></tr>
+              <tr><td><strong>OpenAI</strong></td><td><code>OPENAI_API_KEY</code></td><td><code>OPENAI_MODEL</code></td></tr>
+              <tr><td><strong>OpenRouter</strong></td><td><code>OPENROUTER_API_KEY</code></td><td><code>OPENROUTER_MODEL</code></td></tr>
+              <tr><td><strong>Gemini</strong></td><td><code>GEMINI_API_KEY</code></td><td><code>GEMINI_MODEL</code></td></tr>
+              <tr><td><strong>Offline / Local (Ollama, LM Studio)</strong></td><td><code>CHAI_LOCAL_LLM_URL</code></td><td><code>CHAI_LOCAL_MODEL</code></td></tr>
+              <tr><td><strong>Zero-Key Fallback</strong></td><td><em>None needed</em></td><td>Built-in deterministic generator</td></tr>
+            </tbody>
+          </table>
           <pre><code>---
 title: Profile Screen
 classification: ui

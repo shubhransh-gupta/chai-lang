@@ -5,6 +5,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { execFileSync } from 'node:child_process';
 import { compile, tokenize, parse } from '../src/index.js';
+import { detectProvider } from '../src/agent/providers.js';
 
 function runChai(source) {
   const logs = [];
@@ -191,4 +192,14 @@ test('init scaffolds runnable iOS and Android sample projects', () => {
 
   fs.rmSync(iosDir, { recursive: true, force: true });
   fs.rmSync(androidDir, { recursive: true, force: true });
+});
+
+test('agent provider detection supports Anthropic, OpenAI, OpenRouter, Gemini, local & offline', () => {
+  assert.equal(detectProvider({}), 'offline-fallback');
+  assert.equal(detectProvider({ ANTHROPIC_API_KEY: 'test' }), 'anthropic');
+  assert.equal(detectProvider({ OPENAI_API_KEY: 'test' }), 'openai');
+  assert.equal(detectProvider({ OPENROUTER_API_KEY: 'test' }), 'openrouter');
+  assert.equal(detectProvider({ GEMINI_API_KEY: 'test' }), 'gemini');
+  assert.equal(detectProvider({ CHAI_LOCAL_LLM_URL: 'http://localhost:11434/v1/chat/completions' }), 'local');
+  assert.equal(detectProvider({ OPENAI_API_KEY: 'x', CHAI_AI_PROVIDER: 'ollama' }), 'ollama');
 });

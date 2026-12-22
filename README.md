@@ -51,7 +51,7 @@ You **write `.chai` source files** — never Swift or Kotlin by hand. The compil
 - **🧵 Concurrency & GCD** — `saath kaam` (`async`) and `intezar` (`await`) with Dispatch/GCD support.
 - **🛡️ Optionals & safety** — `Text?`, `khali`, `??`, `?.`, and `pakkaDekh` early-exit checks.
 - **📱 Declarative cross-platform UI** — `parda` & `dikhao` compile directly to iOS, Android, and Web UI.
-- **🤖 Agent-friendly `.md` specs** — Describe a feature in Markdown (`specs/`) and run `chai agent` to generate `.chai` + platform builds.
+- **🤖 Agent-friendly `.md` specs** — Describe a feature in Markdown (`specs/`) and run `chai agent` with **Anthropic, OpenAI, OpenRouter, Gemini, local/offline models (Ollama / LM Studio)**, or zero-key fallback.
 - **🫖 LLM-ready backend** — Built-in `puchho(prompt)` async helper inside `server` blocks.
 
 ---

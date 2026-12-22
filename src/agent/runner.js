@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseMarkdownSpec } from './spec-parser.js';
+import { generateWithAnyLLM } from './providers.js';
 import { compile } from '../index.js';
 
 // Generates .chai source + multi-platform outputs from an agent-friendly .md feature spec
@@ -12,8 +13,9 @@ export async function runAgentSpec(specPath, outDir = 'generated') {
   const markdown = fs.readFileSync(absSpec, 'utf8');
   const spec = parseMarkdownSpec(markdown, absSpec);
 
-  // Use Gemini AI when available; fall back to deterministic compiler-safe generation
-  const chaiSource = (await generateChaiWithGemini(spec, markdown)) ?? generateDeterministicChai(spec);
+  // Use any configured LLM (Anthropic, OpenAI, OpenRouter, Gemini, or local Ollama/LM Studio)
+  // and fall back cleanly to deterministic compiler-safe generation offline
+  const chaiSource = (await generateChaiWithAI(spec, markdown)) ?? generateDeterministicChai(spec);
 
   const absOut = path.resolve(outDir);
   fs.mkdirSync(absOut, { recursive: true });
@@ -37,10 +39,7 @@ export async function runAgentSpec(specPath, outDir = 'generated') {
   return { spec, chaiFile, written };
 }
 
-async function generateChaiWithGemini(spec, markdown) {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) return null;
-
+async function generateChaiWithAI(spec, markdown) {
   const prompt = `Convert this Markdown feature spec into valid Chai (.chai) code.
 Use only these keywords: pakka, badlo, kamzor, binaMalik, kaam, saath, intezar, wapas, aakhir, pakkaDekh, agar, warna, har, mein, jabtak, dekh, jab, baaki, sahi, galat, khali, aur, ya, nahi, model, class, chunaav, niyam, khud, shuru, koshish, pakdo, pheko, parda, dikhao, uparNeeche, aajuBaju, text, button, server, rasta, likho.
 Types: Int, Double, Text, Bool (optional with ?).
@@ -49,23 +48,9 @@ Return ONLY raw .chai code (no markdown fences).
 Spec:
 ${markdown}`;
 
-  try {
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
-      }
-    );
-    if (!res.ok) return null;
-    const data = await res.json();
-    const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!raw) return null;
-    return raw.replace(/^```[a-z]*\n?/i, '').replace(/```$/i, '').trim() + '\n';
-  } catch {
-    return null;
-  }
+  const { text } = await generateWithAnyLLM(prompt);
+  if (!text) return null;
+  return text.replace(/^```[a-z]*\n?/i, '').replace(/```$/i, '').trim() + '\n';
 }
 
 export function generateDeterministicChai(spec) {
