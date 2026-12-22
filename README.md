@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/chai-banner.svg" alt="Chai (.chai) — Warm Steaming Banner" width="100%" />
+  <img src="https://raw.githubusercontent.com/shubhransh-gupta/chai-lang/release/assets/chai-banner.svg" alt="Chai (.chai) — Warm Steaming Banner" width="100%" />
 </p>
 
 <p align="center">
@@ -7,7 +7,7 @@
   <a href="https://shubhransh-gupta.github.io/chai-lang/"><img src="https://img.shields.io/badge/Website-Live_Site-d4a359?style=flat-square" alt="Website" /></a>
   <a href="https://shubhransh-gupta.github.io/chai-lang/playground.html"><img src="https://img.shields.io/badge/Playground-Try_in_Browser-86c79a?style=flat-square" alt="Playground" /></a>
   <a href="https://github.com/shubhransh-gupta/chai-lang/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/shubhransh-gupta/chai-lang/ci.yml?style=flat-square&label=CI" alt="CI" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-22c55e?style=flat-square" alt="MIT License" /></a>
+  <a href="https://github.com/shubhransh-gupta/chai-lang/blob/release/LICENSE"><img src="https://img.shields.io/badge/License-MIT-22c55e?style=flat-square" alt="MIT License" /></a>
 </p>
 
 <p align="center">
@@ -19,8 +19,8 @@
   <a href="https://shubhransh-gupta.github.io/chai-lang/#download">Download v0.5.0</a> &nbsp;·&nbsp;
   <a href="https://shubhransh-gupta.github.io/chai-lang/playground.html">Playground</a> &nbsp;·&nbsp;
   <a href="https://shubhransh-gupta.github.io/chai-lang/docs.html">Full Docs</a> &nbsp;·&nbsp;
-  <a href="samples/chai-tapri/">ChaiTapri Demo</a> &nbsp;·&nbsp;
-  <a href="docs/daily/INDEX.md">Daily Chai Journal</a>
+  <a href="https://github.com/shubhransh-gupta/chai-lang/tree/release/samples/chai-tapri/">ChaiTapri Demo</a> &nbsp;·&nbsp;
+  <a href="https://github.com/shubhransh-gupta/chai-lang/blob/release/docs/daily/INDEX.md">Daily Chai Journal</a>
 </p>
 
 ---
@@ -117,9 +117,9 @@ Every sample is written in pure **`.chai`** — never Swift or Kotlin by hand.
 
 | Sample Project | What It Shows | How to Build |
 | --- | --- | --- |
-| **[ChaiTapri](samples/chai-tapri/)** | Mini Swiggy/Zomato-style ordering app (`Models.chai`, `TapriApp.chai`, `backend/api.chai`, `chai.toml`) | `cd samples/chai-tapri && ./build.sh` |
-| **[iOS Counter](samples/ios-chai-counter/)** | Declarative iOS SwiftUI app generated from `.chai` | `cd samples/ios-chai-counter && ./build.sh` |
-| **[Android Counter](samples/android-chai-counter/)** | Declarative Android Jetpack Compose app generated from `.chai` | `cd samples/android-chai-counter && ./build.sh` |
+| **[ChaiTapri](https://github.com/shubhransh-gupta/chai-lang/tree/release/samples/chai-tapri/)** | Mini Swiggy/Zomato-style ordering app (`Models.chai`, `TapriApp.chai`, `backend/api.chai`, `chai.toml`) | `cd samples/chai-tapri && ./build.sh` |
+| **[iOS Counter](https://github.com/shubhransh-gupta/chai-lang/tree/release/samples/ios-chai-counter/)** | Declarative iOS SwiftUI app generated from `.chai` | `cd samples/ios-chai-counter && ./build.sh` |
+| **[Android Counter](https://github.com/shubhransh-gupta/chai-lang/tree/release/samples/android-chai-counter/)** | Declarative Android Jetpack Compose app generated from `.chai` | `cd samples/android-chai-counter && ./build.sh` |
 
 ---
 
@@ -150,8 +150,9 @@ code --install-extension chai-lang-0.1.0.vsix
 - **[Full Website Documentation](https://shubhransh-gupta.github.io/chai-lang/docs.html)** — Simple English, visual diagrams, complete examples
 - **[ChaiUI Complete Kit](https://shubhransh-gupta.github.io/chai-lang/chaiui.html)** — 40+ cross-platform Hinglish UI components & APIs
 - **[Deep-Dive Guide](https://shubhransh-gupta.github.io/chai-lang/deep-dive.html)** — Web, Backend, RPC, iOS, Android, Compile-Time `.md` & Chai 2040
-- **[Chai 2040 Features](docs/CHAI_2040_FEATURES.md)** & **[Enterprise Scale Blueprint](docs/ENTERPRISE_SCALE_BLUEPRINT.md)**
-- **[Daily Chai Journal](docs/daily/INDEX.md)** — Brewed daily via Helios & Gemini AI
+- **[Hinglish API Map](https://github.com/shubhransh-gupta/chai-lang/blob/release/docs/HINGLISH_API_MAP.md)** & **[Language Guide](https://github.com/shubhransh-gupta/chai-lang/blob/release/docs/LANGUAGE_GUIDE.md)**
+- **[Chai 2040 Features](https://github.com/shubhransh-gupta/chai-lang/blob/release/docs/CHAI_2040_FEATURES.md)** & **[Enterprise Scale Blueprint](https://github.com/shubhransh-gupta/chai-lang/blob/release/docs/ENTERPRISE_SCALE_BLUEPRINT.md)**
+- **[Daily Chai Journal](https://github.com/shubhransh-gupta/chai-lang/blob/release/docs/daily/INDEX.md)** — Brewed daily via Helios & Gemini AI
 
 ## ☕ Credits
 
@@ -159,4 +160,4 @@ Created by **Shubhransh Gupta** (`@shubhransh-gupta`).
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/shubhransh-gupta/chai-lang/blob/release/LICENSE)

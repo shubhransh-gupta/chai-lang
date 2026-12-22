@@ -24,7 +24,7 @@ jobs:
           registry-url: "https://npm.pkg.github.com"
           scope: "@shubhransh-gupta"
 
-      - name: Prepare scoped package name
+      - name: Prepare scoped package name and absolute README links
         run: |
           node -e "
             const fs = require('fs');
@@ -33,6 +33,17 @@ jobs:
             pkg.repository = { type: 'git', url: 'https://github.com/shubhransh-gupta/chai-lang.git' };
             pkg.publishConfig = { registry: 'https://npm.pkg.github.com' };
             fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\n');
+
+            // Ensure README links never 404 under /pkgs/npm/
+            const repoBlob = 'https://github.com/shubhransh-gupta/chai-lang/blob/release/';
+            const repoTree = 'https://github.com/shubhransh-gupta/chai-lang/tree/release/';
+            const rawBase = 'https://raw.githubusercontent.com/shubhransh-gupta/chai-lang/release/';
+            let readme = fs.readFileSync('README.md', 'utf8');
+            readme = readme
+              .replace(/src=\"(?!https?:)([^\"]+)\"/g, (_, p) => 'src=\"' + rawBase + p + '\"')
+              .replace(/href=\"(?!https?:|#)([^\"]+)\"/g, (_, p) => 'href=\"' + (p.endsWith('/') ? repoTree : repoBlob) + p + '\"')
+              .replace(/\]\((?!https?:|#)([^)]+)\)/g, (_, p) => '](' + (p.endsWith('/') ? repoTree : repoBlob) + p + ')');
+            fs.writeFileSync('README.md', readme);
           "
 
       - name: Publish to GitHub Packages
