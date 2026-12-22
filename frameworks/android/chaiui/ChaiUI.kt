@@ -76,3 +76,34 @@ fun ChaiDabaao(label: String, onClick: () -> Unit) {
         Text(text = label)
     }
 }
+
+// Large-Scale Commerce APIs (ChaiSoochi, ChaiNaksha, ChaiYatra)
+@Composable
+fun <T> ChaiSoochi(items: List<T>, renderItem: @Composable (T) -> Unit) {
+    androidx.compose.foundation.lazy.LazyColumn(
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        items(items.size) { index ->
+            renderItem(items[index])
+        }
+    }
+}
+
+@Composable
+fun ChaiNaksha(lat: Double, lng: Double, label: String = "Live Location") {
+    ChaiDabba {
+        ChaiShabd("📍 $label")
+        ChaiShabd("Lat: %.4f • Lng: %.4f".format(lat, lng))
+    }
+}
+
+class ChaiYatra(initial: String = "home") {
+    private val stack = mutableListOf(initial)
+    fun aage(screen: String) { stack.add(screen) }
+    fun peeche(): String {
+        if (stack.size > 1) stack.removeAt(stack.lastIndex)
+        return abhi()
+    }
+    fun abhi(): String = stack.last()
+    fun gahrai(): Int = stack.size
+}

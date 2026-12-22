@@ -134,3 +134,83 @@ public struct ChaiDabaao: View {
             .tint(Color(red: 0.88, green: 0.48, blue: 0.22))
     }
 }
+
+// MARK: - Large-Scale Commerce APIs (ChaiSoochi, ChaiTasveer, ChaiTabBaar, ChaiNaksha, ChaiYatra)
+
+public struct ChaiSoochi<Item: Identifiable, Row: View>: View {
+    private let items: [Item]
+    private let row: (Item) -> Row
+
+    public init(_ items: [Item], @ViewBuilder row: @escaping (Item) -> Row) {
+        self.items = items
+        self.row = row
+    }
+
+    public var body: some View {
+        ScrollView {
+            LazyVStack(spacing: 10) {
+                ForEach(items) { item in
+                    row(item)
+                }
+            }
+        }
+    }
+}
+
+public struct ChaiTasveer: View {
+    private let url: URL?
+    private let cornerRadius: CGFloat
+
+    public init(_ urlString: String, cornerRadius: CGFloat = 12) {
+        self.url = URL(string: urlString)
+        self.cornerRadius = cornerRadius
+    }
+
+    public var body: some View {
+        AsyncImage(url: url) { image in
+            image.resizable().scaledToFill()
+        } placeholder: {
+            Color(red: 0.16, green: 0.11, blue: 0.08)
+        }
+        .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
+    }
+}
+
+public struct ChaiNaksha: View {
+    private let lat: Double
+    private let lng: Double
+    private let label: String
+
+    public init(lat: Double, lng: Double, label: String = "Live Location") {
+        self.lat = lat
+        self.lng = lng
+        self.label = label
+    }
+
+    public var body: some View {
+        ChaiDabba {
+            ChaiShabd("📍 \(label)")
+            ChaiShabd(String(format: "Lat: %.4f • Lng: %.4f", lat, lng))
+        }
+    }
+}
+
+public final class ChaiYatra: ObservableObject {
+    @Published public private(set) var stack: [String]
+
+    public init(initial: String = "home") {
+        self.stack = [initial]
+    }
+
+    public func aage(_ screen: String) {
+        stack.append(screen)
+    }
+
+    public func peeche() {
+        if stack.count > 1 { stack.removeLast() }
+    }
+
+    public var abhi: String {
+        stack.last ?? "home"
+    }
+}
