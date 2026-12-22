@@ -198,21 +198,24 @@
 
         <section id="install">
           <h2>Install &amp; Run Your First Program</h2>
-          <p>You can run Chai in two ways: using the <strong>native Rust compiler</strong> (recommended for speed and binary builds) or the <strong>zero-dependency CLI</strong>.</p>
-          <pre><code># 1. Build the native Rust compiler (inside chai-rs/)
-cd chai-rs
-cargo test
-cargo build --release
+          <p>Install the native <code>chai</code> binary (v0.2.0) using whichever method you prefer:</p>
+          <pre><code># 1. One-line curl installer (macOS Apple Silicon)
+curl -fsSL https://raw.githubusercontent.com/shubhransh-gupta/chai-lang/release/scripts/install.sh | bash
 
-# 2. Check syntax of a .chai file
-./target/release/chai check ../examples/hello.chai
+# 2. Homebrew (macOS)
+brew install --formula https://raw.githubusercontent.com/shubhransh-gupta/chai-lang/release/packaging/homebrew/chai.rb
 
-# 3. Compile to a fast native machine-code binary
-./target/release/chai compile ../examples/concurrency.chai -o ../dist/concurrency
-../dist/concurrency
+# 3. Direct download from GitHub Releases
+#    https://github.com/shubhransh-gupta/chai-lang/releases/latest
+tar -xzf chai-v0.2.0-macos-arm64.tar.gz
+sudo mv chai /usr/local/bin/chai
 
-# 4. Run instantly with the Node CLI (no Rust needed)
-node src/cli.js run examples/hello.chai</code></pre>
+# 4. Build from source (any OS with Rust)
+cd chai-rs &amp;&amp; cargo build --release
+
+# Verify &amp; run your first .chai file
+chai check examples/hello.chai
+chai compile examples/concurrency.chai -o dist/concurrency</code></pre>
         </section>
 
         <section id="keywords">

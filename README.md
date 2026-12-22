@@ -100,10 +100,28 @@ Every sample project is written **100% in `.chai` files** — run `./build.sh` i
 
 ---
 
-## 🚀 Getting Started
+## 🚀 Install Chai (`v0.2.0`)
 
+### 1. One-line `curl` installer (macOS Apple Silicon)
 ```bash
-# Build the native Rust compiler
+curl -fsSL https://raw.githubusercontent.com/shubhransh-gupta/chai-lang/release/scripts/install.sh | bash
+```
+
+### 2. Homebrew (`brew`)
+```bash
+brew install --formula https://raw.githubusercontent.com/shubhransh-gupta/chai-lang/release/packaging/homebrew/chai.rb
+```
+
+### 3. Direct Package Download
+Download **`chai-v0.2.0-macos-arm64.tar.gz`** (and `.sha256` checksum) from the **[Releases Page](https://github.com/shubhransh-gupta/chai-lang/releases/latest)**:
+```bash
+tar -xzf chai-v0.2.0-macos-arm64.tar.gz
+sudo mv chai /usr/local/bin/chai
+chai help
+```
+
+### 4. Build from source (any OS — Rust `chai-rs`)
+```bash
 cd chai-rs
 cargo test
 cargo build --release
