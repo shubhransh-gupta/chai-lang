@@ -1,33 +1,33 @@
-// Chai Native Platform APIs Demo
-// App Lifecycle Delegate • Multi-Subscriber Pub/Sub • Storage • GCD
+// Chai Native Platform APIs Demo (Pure Everyday Hinglish)
+// AppJeevanNiyam • ChaiPrasar (Pub/Sub) • Storage • GCD
 
-class ChaiAppDelegate: AppLifecycleDelegate {
+class ChaiAppJeevan: AppJeevanNiyam {
     kaam appShuruHua() {
         likho("App shuru hua! ☕")
     }
 
-    kaam appActiveHua() {
-        likho("App foreground mein aa gaya!")
+    kaam appSaamneAaya() {
+        likho("App saamne aa gaya!")
     }
 
-    kaam appBackgroundGaya() {
-        likho("App background mein chala gaya — saving state...")
-        rakhoData(key: "lastState", value: "background")
+    kaam appPeecheGaya() {
+        likho("App peeche chala gaya — state rakh rahe hain...")
+        rakhoData(key: "aakhriState", value: "peeche")
     }
 
     kaam memoryKamHai() {
-        likho("Memory kam hai — clearing cache!")
+        likho("Memory kam hai — cache saaf kar rahe hain!")
     }
 
     kaam appBandHua() {
-        likho("App band ho raha hai — bye!")
+        likho("App band ho raha hai — alvida!")
     }
 }
 
-pakka delegate = ChaiAppDelegate()
-delegate.appShuruHua()
-delegate.appActiveHua()
-delegate.appBackgroundGaya()
-likho("Saved state: \(laoData(key: "lastState") ?? "none")")
-delegate.memoryKamHai()
-delegate.appBandHua()
+pakka jeevan = ChaiAppJeevan()
+jeevan.appShuruHua()
+jeevan.appSaamneAaya()
+jeevan.appPeecheGaya()
+likho("Rakha hua state: \(laoData(key: "aakhriState") ?? "kuch nahi")")
+jeevan.memoryKamHai()
+jeevan.appBandHua()

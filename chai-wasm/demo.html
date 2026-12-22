@@ -19,15 +19,15 @@
     const { instance } = await WebAssembly.instantiateStreaming(
       fetch('./target/wasm32-unknown-unknown/release/chai_wasm.wasm')
     );
-    const { chai_bill, chai_fib, chai_signal_get, chai_signal_set } = instance.exports;
+    const { chai_hisaab, chai_shreni, chai_ishara_lo, chai_ishara_rakho } = instance.exports;
     const render = () => {
-      const cups = chai_signal_get(0);
-      const bill = chai_bill(cups, 20n);
+      const cups = chai_ishara_lo(0);
+      const bill = chai_hisaab(cups, 20n);
       document.getElementById('out').textContent =
-        `Cups: ${cups} | Bill: Rs. ${bill} | fib(35): ${chai_fib(35n)}`;
+        `Cups: ${cups} | Hisaab: Rs. ${bill} | shreni(35): ${chai_shreni(35n)}`;
     };
     document.getElementById('btn').onclick = () => {
-      chai_signal_set(0, chai_signal_get(0) + 1n);
+      chai_ishara_rakho(0, chai_ishara_lo(0) + 1n);
       render();
     };
     render();

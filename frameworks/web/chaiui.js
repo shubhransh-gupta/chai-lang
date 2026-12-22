@@ -1,15 +1,15 @@
-// ChaiUI for Web (Zero-dependency ES Module)
+// ChaiUI for Web (Zero-dependency ES Module — Pure Everyday Hinglish APIs)
 // Parity with Apple (frameworks/apple/ChaiUI) and Android (frameworks/android/chaiui/ChaiUI.kt)
 
-// --- 1. App Lifecycle (Browser Page Visibility & Unload) ---
-export function registerAppLifecycle(delegate = {}) {
+// --- 1. App Jeevan (Browser Lifecycle) ---
+export function jeevanJodo(delegate = {}) {
   if (typeof delegate.appShuruHua === 'function') delegate.appShuruHua();
   if (typeof document !== 'undefined') {
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
-        delegate.appBackgroundGaya?.();
+        delegate.appPeecheGaya?.();
       } else {
-        delegate.appActiveHua?.();
+        delegate.appSaamneAaya?.();
       }
     });
   }
@@ -18,32 +18,32 @@ export function registerAppLifecycle(delegate = {}) {
   }
 }
 
-// --- 2. Multi-Subscriber Pub/Sub ---
-export class ChaiPublisher {
+// --- 2. ChaiPrasar (Multi-Subscriber Pub/Sub) ---
+export class ChaiPrasar {
   constructor() {
-    this._subscribers = [];
+    this._sunneWale = [];
   }
   suno(handler) {
-    this._subscribers.push(handler);
+    this._sunneWale.push(handler);
   }
   bhejo(value) {
-    for (const sub of this._subscribers) sub(value);
+    for (const sub of this._sunneWale) sub(value);
   }
-  subscriberCount() {
-    return this._subscribers.length;
+  sunneWaleGinti() {
+    return this._sunneWale.length;
   }
 }
 
-// --- 3. Async / Main Thread Helpers ---
-export function backgroundMein(work) {
-  queueMicrotask(work);
+// --- 3. Threading / Async Helpers ---
+export function peecheChalaao(kaam) {
+  queueMicrotask(kaam);
 }
 
-export function mainMein(work) {
+export function mukhyaMeinChalaao(kaam) {
   if (typeof requestAnimationFrame === 'function') {
-    requestAnimationFrame(work);
+    requestAnimationFrame(kaam);
   } else {
-    queueMicrotask(work);
+    queueMicrotask(kaam);
   }
 }
 
@@ -88,7 +88,7 @@ export function ChaiAajuBaju(children = [], spacing = 12) {
   return el;
 }
 
-export function ChaiCard(children = []) {
+export function ChaiDabba(children = []) {
   const el = document.createElement('div');
   el.style.padding = '20px';
   el.style.borderRadius = '14px';
@@ -102,7 +102,7 @@ export function ChaiCard(children = []) {
   return el;
 }
 
-export function ChaiText(value) {
+export function ChaiShabd(value) {
   const el = document.createElement('p');
   el.textContent = String(value);
   el.style.margin = '0';
@@ -111,7 +111,7 @@ export function ChaiText(value) {
   return el;
 }
 
-export function ChaiButton(label, onClick) {
+export function ChaiDabaao(label, onClick) {
   const btn = document.createElement('button');
   btn.textContent = String(label);
   btn.style.padding = '10px 20px';
