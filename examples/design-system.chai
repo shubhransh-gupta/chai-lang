@@ -1,0 +1,108 @@
+// Chai Design System Showcase — Written 100% in Chai (.chai)
+// Demonstrates all 5 tiers: Tokens, Core UI, Feedback, Data/Docs & Layout Composition.
+
+parda DesignSystemShowcase {
+    badlo name: Text = "Shubhransh"
+    badlo darkMode: Bool = sahi
+    badlo cups: Int = 3
+    badlo flavour: Text = "Masala"
+
+    dikhao {
+        container {
+            navbar("Chai", ".chai") {
+                link("Home", "index.html")
+                link("Live Docs", "chai-live-docs.html")
+                link("Docs", "docs.html")
+                link("GitHub", "https://github.com/shubhransh-gupta/chai-lang")
+            }
+
+            hero {
+                breadcrumbs(["Home", "ChaiUI", "Design System"])
+                spacer(8)
+                badge("Experimental Component Library • 25+ Native APIs")
+                title("Every component you need, declared in Chai.")
+                subtitle("One unified API compiling cleanly to Web/HTML, SwiftUI (iOS), and Jetpack Compose (Android).")
+                aajuBaju {
+                    chip("Tokens & Themes", "accent")
+                    chip("Forms & Controls", "success")
+                    chip("Overlays & Feedback", "default")
+                    chip("Docs & Data", "accent")
+                }
+            }
+
+            section {
+                heading("Stats & Feedback")
+                grid {
+                    stat("Design APIs", "26+", "Web • iOS • Android")
+                    stat("Runtime Deps", "0", "Pure compiler output")
+                    stat("Brand Themes", "3", "Dark • Cream • Light")
+                }
+                spacer(16)
+                callout("tip", "Use callout(\"tip\", ...) inside documentation pages to highlight best practices cleanly.")
+                spacer(12)
+                alert("Build Complete", "Your .chai design system compiled cleanly with zero errors.", "success")
+            }
+
+            divider()
+
+            section {
+                heading("Core Interactive Controls")
+                grid {
+                    card {
+                        heading("Inputs & Toggles")
+                        input("Your name...", name)
+                        toggle("Dark roast mode", darkMode)
+                        slider(cups, 1, 10)
+                        select(["Masala", "Adrak", "Cutting", "Elaichi"], flavour)
+                    }
+                    card {
+                        heading("Identity & Progress")
+                        aajuBaju {
+                            avatar("", "Shubhransh Gupta", 44)
+                            avatar("", "Sayana Chand", 44)
+                            icon("cup", 26)
+                            icon("sparkle", 24)
+                        }
+                        spacer(8)
+                        progress(72, 100)
+                        spacer(8)
+                        copyButton("node src/cli.js build examples/design-system.chai -t html")
+                    }
+                }
+            }
+
+            section {
+                heading("Data Tables, Accordions & States")
+                table(
+                    ["API", "Web / HTML", "SwiftUI", "Compose"],
+                    [
+                        ["input", "<input>", "TextField", "OutlinedTextField"],
+                        ["toggle", "checkbox switch", "Toggle", "Switch"],
+                        ["callout", "tinted banner", "Text", "Text"],
+                        ["accordion", "<details>", "DisclosureGroup", "Column"],
+                        ["split", "CSS Grid sidebar", "HStack", "Row"]
+                    ]
+                )
+                spacer(16)
+                accordion("How do themes work across platforms?") {
+                    text("Call theme(\"chaiDark\"), theme(\"chaiCream\"), or theme(\"minimalLight\") inside any parda screen to switch design tokens globally.")
+                }
+                spacer(12)
+                accordion("Skeleton & Empty State preview") {
+                    skeleton(3)
+                    spacer(12)
+                    emptyState("No orders yet", "Order your first cutting chai to see it appear here.")
+                }
+            }
+
+            footer {
+                text("Built 100% with Chai (.chai) — Experimental Design System")
+                aajuBaju {
+                    link("Marketing Home", "index.html")
+                    link("Live Docs", "chai-live-docs.html")
+                    link("GitHub", "https://github.com/shubhransh-gupta/chai-lang")
+                }
+            }
+        }
+    }
+}

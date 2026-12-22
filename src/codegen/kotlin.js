@@ -199,11 +199,14 @@ export function generateKotlin(ast) {
   function emitUIExpr(expr) {
     if (expr.type === 'CallExpr' && expr.callee.type === 'Identifier') {
       const name = expr.callee.name;
+      const arg = (i, def = '""') => (expr.args[i] ? emitExpr(expr.args[i].value) : def);
       const stackMap = {
         uparNeeche: 'Column', aajuBaju: 'Row', dabba: 'Column',
         container: 'Column', hero: 'Column', navbar: 'Row',
         tabRow: 'Row', codeWindow: 'Column', grid: 'Column',
         card: 'Column', section: 'Column', footer: 'Column',
+        split: 'Row', zstack: 'Box', scroll: 'Column',
+        accordion: 'Column', modal: 'Box',
       };
       if (stackMap[name]) {
         indent++;
@@ -213,14 +216,29 @@ export function generateKotlin(ast) {
         indent--;
         return `${stackMap[name]} {\n${inner}\n${pad()}}`;
       }
-      if (['text', 'badge', 'title', 'heading', 'subtitle', 'codeBlock', 'link'].includes(name)) {
-        const arg = expr.args[0] ? emitExpr(expr.args[0].value) : '""';
-        return `Text(${arg})`;
+      if (['text', 'badge', 'title', 'heading', 'subtitle', 'codeBlock', 'link', 'chip', 'callout', 'toast', 'alert', 'emptyState'].includes(name)) {
+        const val = name === 'callout' ? arg(1) : arg(0);
+        return `Text(${val})`;
       }
+      if (name === 'spacer') return `Spacer(modifier = Modifier.height(${arg(0, '16')}.dp))`;
+      if (name === 'divider') return 'HorizontalDivider()';
+      if (name === 'theme') return `// theme preset: ${arg(0)}`;
+      if (name === 'input') return `OutlinedTextField(value = ${arg(1)}, onValueChange = {}, label = { Text(${arg(0)}) })`;
+      if (name === 'toggle') return `Switch(checked = ${arg(1, 'false')}, onCheckedChange = {})`;
+      if (name === 'slider') return `Slider(value = ${arg(0, '50')}f, onValueChange = {}, valueRange = ${arg(1, '0')}f..${arg(2, '100')}f)`;
+      if (name === 'progress') return `LinearProgressIndicator(progress = { ${arg(0, '0')}f / ${arg(1, '100')}f })`;
+      if (name === 'stat') return `Column { Text(${arg(0)}); Text(${arg(1)}) }`;
+      if (name === 'avatar') return `Text(${arg(1, '"C"')})`;
+      if (name === 'image') return `// image(${arg(0)}, ${arg(1)})`;
+      if (name === 'icon') return `// icon(${arg(0)})`;
+      if (name === 'select') return `// select(${arg(0)}, ${arg(1)})`;
+      if (name === 'skeleton') return `LinearProgressIndicator()`;
+      if (name === 'table') return `// table(${arg(0)}, ${arg(1)})`;
+      if (name === 'breadcrumbs') return `// breadcrumbs(${arg(0)})`;
+      if (name === 'copyButton') return `Button(onClick = {}) { Text("Copy") }`;
       if (name === 'button' || name === 'tabButton') {
-        const label = expr.args[0] ? emitExpr(expr.args[0].value) : '"Button"';
         const body = expr.trailingClosure ? emitBlock(expr.trailingClosure.body) : '{}';
-        return `Button(onClick = ${body}) { Text(${label}) }`;
+        return `Button(onClick = ${body}) { Text(${arg(0, '"Button"')}) }`;
       }
     }
     return emitExpr(expr);

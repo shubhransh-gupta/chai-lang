@@ -627,6 +627,7 @@ export function parse(tokens) {
           'uparNeeche', 'aajuBaju', 'dabba', 'button', 'scroll',
           'container', 'hero', 'navbar', 'tabRow', 'codeWindow',
           'grid', 'card', 'section', 'footer',
+          'split', 'zstack', 'modal', 'accordion', 'theme',
         ].includes(expr.name)
       ) {
         const trailingClosure = parseClosure();

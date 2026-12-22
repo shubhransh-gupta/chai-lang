@@ -272,3 +272,32 @@ test('ChaiServer supports JSON-RPC 2.0, Request ID, metrics & rate limiting', as
     await app.bandKaro();
   }
 });
+
+
+test('design-system.chai compiles all 5 UI tiers across HTML, SwiftUI & Compose', () => {
+  const src = fs.readFileSync(path.resolve('examples/design-system.chai'), 'utf8');
+  const html = compile(src, 'html', { title: 'Chai Design System' });
+  assert.match(html, /chai-table/);
+  assert.match(html, /chai-callout/);
+  assert.match(html, /chai-accordion/);
+  assert.match(html, /chai-input/);
+  assert.match(html, /chai-toggle/);
+  assert.match(html, /chai-progress/);
+  assert.match(html, /chai-skeleton/);
+  assert.match(html, /chai-breadcrumbs/);
+  assert.match(html, /chai-copy-btn/);
+  assert.match(html, /chai-stat/);
+
+  const swift = compile(src, 'swift');
+  assert.match(swift, /DisclosureGroup/);
+  assert.match(swift, /TextField/);
+  assert.match(swift, /Toggle/);
+  assert.match(swift, /ProgressView/);
+  assert.match(swift, /Divider\(\)/);
+
+  const kt = compile(src, 'kotlin');
+  assert.match(kt, /OutlinedTextField/);
+  assert.match(kt, /Switch\(/);
+  assert.match(kt, /LinearProgressIndicator/);
+  assert.match(kt, /HorizontalDivider\(\)/);
+});
