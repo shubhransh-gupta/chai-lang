@@ -17,7 +17,7 @@ use std::process::{self, Command};
 
 fn print_help() {
     println!(
-        "Chai v0.2.0 (Native Rust Compiler)
+        "Chai v0.5.0 (Native Rust Compiler)
 
 Usage:
   chai check <file.chai>                         Syntax & static type-check a Chai file
@@ -155,7 +155,7 @@ fn init_project(platform: &str, dir: &str, file_path: Option<&str>) {
             .unwrap();
             fs::write(
                 root.join("app/build.gradle.kts"),
-                "plugins {\n    id(\"com.android.application\") version \"8.5.0\"\n    id(\"org.jetbrains.kotlin.android\") version \"2.0.0\"\n    id(\"org.jetbrains.kotlin.plugin.compose\") version \"2.0.0\"\n}\n\nandroid {\n    namespace = \"dev.chai.app\"\n    compileSdk = 35\n\n    defaultConfig {\n        applicationId = \"dev.chai.app\"\n        minSdk = 24\n        targetSdk = 35\n        versionCode = 1\n        versionName = \"0.2.0\"\n    }\n\n    buildFeatures { compose = true }\n    compileOptions {\n        sourceCompatibility = JavaVersion.VERSION_17\n        targetCompatibility = JavaVersion.VERSION_17\n    }\n    kotlinOptions { jvmTarget = \"17\" }\n}\n\ndependencies {\n    implementation(platform(\"androidx.compose:compose-bom:2024.09.00\"))\n    implementation(\"androidx.activity:activity-compose:1.9.2\")\n    implementation(\"androidx.compose.material3:material3\")\n    implementation(\"androidx.compose.ui:ui\")\n}\n",
+                "plugins {\n    id(\"com.android.application\") version \"8.5.0\"\n    id(\"org.jetbrains.kotlin.android\") version \"2.0.0\"\n    id(\"org.jetbrains.kotlin.plugin.compose\") version \"2.0.0\"\n}\n\nandroid {\n    namespace = \"dev.chai.app\"\n    compileSdk = 35\n\n    defaultConfig {\n        applicationId = \"dev.chai.app\"\n        minSdk = 24\n        targetSdk = 35\n        versionCode = 1\n        versionName = \"0.5.0\"\n    }\n\n    buildFeatures { compose = true }\n    compileOptions {\n        sourceCompatibility = JavaVersion.VERSION_17\n        targetCompatibility = JavaVersion.VERSION_17\n    }\n    kotlinOptions { jvmTarget = \"17\" }\n}\n\ndependencies {\n    implementation(platform(\"androidx.compose:compose-bom:2024.09.00\"))\n    implementation(\"androidx.activity:activity-compose:1.9.2\")\n    implementation(\"androidx.compose.material3:material3\")\n    implementation(\"androidx.compose.ui:ui\")\n}\n",
             )
             .unwrap();
             fs::write(

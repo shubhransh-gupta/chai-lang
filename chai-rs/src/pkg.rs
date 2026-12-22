@@ -16,9 +16,9 @@ edition = "2026"
 entry = "src/main.chai"
 
 [dependencies]
-# chaiui = "0.4.0"
-# chaiserver = "0.4.0"
-# chaidrishya = "0.4.0"
+# chaiui = "0.5.0"
+# chaiserver = "0.5.0"
+# chaidrishya = "0.5.0"
 "#
     )
 }
