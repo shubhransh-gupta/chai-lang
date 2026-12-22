@@ -1,0 +1,7 @@
+Target dependency graph (3 targets)
+Target 'AllExcludingTests' in project 'Aggregate'
+➜ Explicit dependency on target 'ChaiUI-product' in project 'ChaiUI'
+➜ Explicit dependency on target 'ChaiUI' in project 'ChaiUI'
+Target 'ChaiUI-product' in project 'ChaiUI'
+➜ Explicit dependency on target 'ChaiUI' in project 'ChaiUI'
+Target 'ChaiUI' in project 'ChaiUI' (no dependencies)
