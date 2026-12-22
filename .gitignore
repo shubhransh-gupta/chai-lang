@@ -1,6 +1,7 @@
 node_modules/
 dist/
 chai-rs/target/
+chaiserver-rs/target/
 .chai-cache/
 .build/
 .DS_Store
