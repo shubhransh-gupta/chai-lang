@@ -89,6 +89,7 @@ jobs:
       - name: Upload assets to GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
         run: |
           gh release upload "${GITHUB_REF_NAME}" artifacts/* --clobber || \
           gh release create "${GITHUB_REF_NAME}" artifacts/* --generate-notes --title "Chai ${GITHUB_REF_NAME}" --latest

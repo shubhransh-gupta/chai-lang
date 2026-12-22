@@ -2,7 +2,7 @@ class Chai < Formula
   desc "Compiled, everyday Hinglish programming language targeting Native, iOS, Android, and Web"
   homepage "https://shubhransh-gupta.github.io/chai-lang/"
   url "https://github.com/shubhransh-gupta/chai-lang/releases/download/v0.5.0/chai-macos-arm64.tar.gz"
-  sha256 "ba440aab1ac3c4de07b7ebb1146649ad657b7b3030c947b54c7f8578c5e4044c"
+  sha256 "188563a92d36f7fc2a27cd8aeb19875928af1c53956b99c86266a6f03bf80a41"
   license "MIT"
   version "0.5.0"
 
