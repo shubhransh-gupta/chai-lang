@@ -13,7 +13,7 @@ const command = args[0];
 
 function printHelp() {
   console.log(`
-Chai v0.2.0 — Compiled Everyday Hinglish Language
+Chai v0.5.0 — Compiled Everyday Hinglish Language
 ARC • GCD & Concurrency • Optionals • Declarative UI • Agent .md Specs • iOS • Android • Web • Backend
 
 Usage:

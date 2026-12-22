@@ -1,6 +1,6 @@
 [package]
 name = "chai"
-version = "0.2.0"
+version = "0.5.0"
 edition = "2021"
 description = "Chai (.chai) — Native Rust compiler for the everyday Hinglish programming language targeting Native/LLVM, iOS (SwiftUI), Android (Jetpack Compose), and Web."
 license = "MIT"

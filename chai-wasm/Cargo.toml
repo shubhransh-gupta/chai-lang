@@ -1,6 +1,6 @@
 [package]
 name = "chai-wasm"
-version = "0.1.0"
+version = "0.5.0"
 edition = "2021"
 description = "Chai WebAssembly (wasm32) runtime & fine-grained ChaiSignal core."
 license = "MIT"

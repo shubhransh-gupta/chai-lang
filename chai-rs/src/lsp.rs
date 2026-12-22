@@ -257,7 +257,7 @@ pub fn handle_message(msg: &str) -> (Vec<String>, bool) {
         "initialize" => {
             if let Some(id_raw) = id {
                 replies.push(format!(
-                    r#"{{"jsonrpc":"2.0","id":{},"result":{{"capabilities":{{"textDocumentSync":1,"completionProvider":{{"resolveProvider":false}}}},"serverInfo":{{"name":"chai-lsp","version":"0.4.0"}}}}}}"#,
+                    r#"{{"jsonrpc":"2.0","id":{},"result":{{"capabilities":{{"textDocumentSync":1,"completionProvider":{{"resolveProvider":false}}}},"serverInfo":{{"name":"chai-lsp","version":"0.5.0"}}}}}}"#,
                     id_raw
                 ));
             }

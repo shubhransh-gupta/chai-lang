@@ -81,12 +81,14 @@ jobs:
           path: artifacts
           merge-multiple: true
 
-      - name: List release assets
-        run: ls -lh artifacts/
+      - name: List release assets and SHA-256 checksums
+        run: |
+          ls -lh artifacts/
+          sha256sum artifacts/*
 
       - name: Upload assets to GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release upload "${GITHUB_REF_NAME}" artifacts/* --clobber || \
-          gh release create "${GITHUB_REF_NAME}" artifacts/* --generate-notes --title "Chai ${GITHUB_REF_NAME}"
+          gh release create "${GITHUB_REF_NAME}" artifacts/* --generate-notes --title "Chai ${GITHUB_REF_NAME}" --latest
