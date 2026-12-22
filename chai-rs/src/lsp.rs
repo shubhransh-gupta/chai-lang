@@ -9,7 +9,7 @@
 //!
 //! Emits `textDocument/publishDiagnostics` powered by `lexer`, `parser`, and `typecheck`.
 
-use std::io::{self, BufRead, Read, Write};
+use std::io::{self, BufRead, Write};
 
 use crate::{lexer, parser, typecheck};
 

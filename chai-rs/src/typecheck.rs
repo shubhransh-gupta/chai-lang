@@ -352,7 +352,7 @@ impl TypeChecker {
                     if let Some(sym) = self.lookup(name) {
                         if !sym.mutable {
                             self.error(format!(
-                                "Arre! Immutable 'pakka' constant '{name}' ko dobara assign nahi kar sakte — Kya aap 'badlo {name}' likhna chahte the?"
+                                "Arre! immutable 'pakka' constant '{name}' ko dobara assign nahi kar sakte — Kya aap 'badlo {name}' likhna chahte the?"
                             ));
                         }
                     } else {
