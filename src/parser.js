@@ -623,7 +623,11 @@ export function parse(tokens) {
       } else if (
         check(TokenType.LBRACE) &&
         expr.type === 'Identifier' &&
-        ['uparNeeche', 'aajuBaju', 'dabba', 'button', 'scroll'].includes(expr.name)
+        [
+          'uparNeeche', 'aajuBaju', 'dabba', 'button', 'scroll',
+          'container', 'hero', 'navbar', 'tabRow', 'codeWindow',
+          'grid', 'card', 'section', 'footer',
+        ].includes(expr.name)
       ) {
         const trailingClosure = parseClosure();
         expr = Node.CallExpr(expr, [], trailingClosure);
