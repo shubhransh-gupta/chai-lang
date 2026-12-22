@@ -1,4 +1,4 @@
-// ChaiServer — Lightweight, zero-dependency, secure-by-default backend framework for Chai
+// ChaiServer — Lightweight, zero-dependency, Hinglish backend framework for Chai
 import http from 'node:http';
 import crypto from 'node:crypto';
 import { generateWithAnyLLM } from '../../src/agent/providers.js';
@@ -11,24 +11,24 @@ export class ChaiServer {
     this.rpcMethods = new Map();
     this.middlewares = [];
     this.server = null;
-    this.metrics = { requests: 0, errors: 0, startedAt: Date.now() };
+    this.ginti = { requests: 0, errors: 0, startedAt: Date.now() };
     this._rateBuckets = new Map();
   }
 
-  /** Register a JSON-RPC 2.0 procedure (call via POST /rpc) */
-  rpc(name, handler) {
+  /** Register a JSON-RPC 2.0 procedure */
+  bulao(name, handler) {
     this.rpcMethods.set(name, handler);
     return this;
   }
 
   /** Mount the built-in JSON-RPC 2.0 endpoint (POST /rpc) */
-  enableRPC(path = '/rpc') {
-    return this.post(path, async (req, res) => {
+  rpcChaluKaro(path = '/rpc') {
+    return this.bhejo(path, async (req, res) => {
       const payload = req.body;
       if (!payload || payload.jsonrpc !== '2.0' || typeof payload.method !== 'string') {
         this._sendJSON(res, {
           jsonrpc: '2.0',
-          error: { code: -32600, message: 'Invalid JSON-RPC 2.0 request' },
+          error: { code: -32600, message: 'Galat JSON-RPC 2.0 request' },
           id: payload?.id ?? null,
         }, 400);
         return;
@@ -37,7 +37,7 @@ export class ChaiServer {
       if (!fn) {
         this._sendJSON(res, {
           jsonrpc: '2.0',
-          error: { code: -32601, message: `Method not found: ${payload.method}` },
+          error: { code: -32601, message: `Kaam nahi mila: ${payload.method}` },
           id: payload.id ?? null,
         }, 404);
         return;
@@ -56,7 +56,7 @@ export class ChaiServer {
   }
 
   /** Built-in sliding-window rate limiter middleware */
-  rateLimit({ max = 60, windowMs = 60_000 } = {}) {
+  seemaaLagao({ max = 60, windowMs = 60_000 } = {}) {
     return this.pehle((req, res) => {
       const key = req.headers['x-forwarded-for'] ?? 'local';
       const now = Date.now();
@@ -67,34 +67,34 @@ export class ChaiServer {
       }
       bucket.count++;
       if (bucket.count > max) {
-        this._sendJSON(res, { error: 'Too many requests — thoda ruk jao bhai!' }, 429);
+        this._sendJSON(res, { error: 'Bahut zyada requests — thoda ruk jao bhai!' }, 429);
         return false;
       }
       return true;
     });
   }
 
-  /** Mount built-in GET /metrics endpoint */
-  enableMetrics(path = '/metrics') {
-    return this.get(path, () => ({
-      uptimeSeconds: Math.round((Date.now() - this.metrics.startedAt) / 1000),
-      requests: this.metrics.requests,
-      errors: this.metrics.errors,
-      rpcMethods: Array.from(this.rpcMethods.keys()),
-      routes: this.routes.length,
+  /** Mount built-in metrics endpoint (default /ginti) */
+  gintiChaluKaro(path = '/ginti') {
+    return this.laao(path, () => ({
+      chalteHueSeconds: Math.round((Date.now() - this.ginti.startedAt) / 1000),
+      requests: this.ginti.requests,
+      errors: this.ginti.errors,
+      rpcKaam: Array.from(this.rpcMethods.keys()),
+      raste: this.routes.length,
     }));
   }
 
   /** Register a Server-Sent Events (SSE) live stream endpoint */
-  stream(path, handler) {
-    return this.get(path, async (req, res) => {
+  dhaar(path, handler) {
+    return this.laao(path, async (req, res) => {
       res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
       res.setHeader('Cache-Control', 'no-cache');
       res.setHeader('Connection', 'keep-alive');
-      const send = (event, data) => {
+      const bhejoEvent = (event, data) => {
         res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
       };
-      await handler(send, req, res);
+      await handler(bhejoEvent, req, res);
       if (!res.writableEnded) res.end();
     });
   }
@@ -106,7 +106,7 @@ export class ChaiServer {
   }
 
   /** Enable CORS headers cleanly */
-  cors(origin = '*') {
+  sabkoAllow(origin = '*') {
     return this.pehle((req, res) => {
       res.setHeader('Access-Control-Allow-Origin', origin);
       res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS');
@@ -140,10 +140,11 @@ export class ChaiServer {
     return this;
   }
 
-  get(pattern, handler) { return this.rasta('GET', pattern, handler); }
-  post(pattern, handler) { return this.rasta('POST', pattern, handler); }
-  put(pattern, handler) { return this.rasta('PUT', pattern, handler); }
-  delete(pattern, handler) { return this.rasta('DELETE', pattern, handler); }
+  // Hinglish HTTP method helpers
+  laao(pattern, handler) { return this.rasta('GET', pattern, handler); }
+  bhejo(pattern, handler) { return this.rasta('POST', pattern, handler); }
+  badloRasta(pattern, handler) { return this.rasta('PUT', pattern, handler); }
+  hataao(pattern, handler) { return this.rasta('DELETE', pattern, handler); }
 
   /** Provider-agnostic LLM helper (Anthropic, OpenAI, OpenRouter, Gemini, Ollama/LM Studio) */
   async puchho(prompt, env = process.env) {
@@ -198,7 +199,7 @@ export class ChaiServer {
     return new Promise((resolve) => {
       this.server = http.createServer(async (rawReq, res) => {
         try {
-          this.metrics.requests++;
+          this.ginti.requests++;
           this._applySecurityHeaders(res);
           res.setHeader('X-Request-Id', crypto.randomUUID());
           const url = new URL(rawReq.url, `http://${this.host}:${this.port}`);
@@ -229,8 +230,8 @@ export class ChaiServer {
             this._sendJSON(res, result, 200);
           }
         } catch (err) {
-          this.metrics.errors++;
-          this._sendJSON(res, { error: 'Server error', message: err.message }, 500);
+          this.ginti.errors++;
+          this._sendJSON(res, { error: 'Server galti', message: err.message }, 500);
         }
       });
 

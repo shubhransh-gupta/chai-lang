@@ -217,11 +217,11 @@ test('chai ship builds secured Web, iOS, Android & JS from one command', () => {
   fs.rmSync(outDir, { recursive: true, force: true });
 });
 
-test('ChaiServer handles routes, params, middleware, security headers & 404s', async () => {
-  const app = new ChaiServer({ port: 0 }).cors();
+test('ChaiServer handles Hinglish REST routes, params, middleware, security headers & 404s', async () => {
+  const app = new ChaiServer({ port: 0 }).sabkoAllow();
   let mwRan = false;
   app.pehle(() => { mwRan = true; });
-  app.get('/chai/:flavour', (req) => ({ flavour: req.params.flavour, price: 20 }));
+  app.laao('/chai/:flavour', (req) => ({ flavour: req.params.flavour, daam: 20 }));
 
   await app.chaluKaro();
   try {
@@ -229,7 +229,7 @@ test('ChaiServer handles routes, params, middleware, security headers & 404s', a
     assert.equal(res.status, 200);
     assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
     assert.equal(res.headers.get('x-frame-options'), 'DENY');
-    assert.deepEqual(await res.json(), { flavour: 'masala', price: 20 });
+    assert.deepEqual(await res.json(), { flavour: 'masala', daam: 20 });
     assert.equal(mwRan, true);
 
     const notFound = await fetch(`http://127.0.0.1:${app.port}/nope`);
@@ -239,35 +239,35 @@ test('ChaiServer handles routes, params, middleware, security headers & 404s', a
   }
 });
 
-test('ChaiServer supports JSON-RPC 2.0, Request ID, metrics & rate limiting', async () => {
+test('ChaiServer supports Hinglish JSON-RPC 2.0 (bulao/rpcChaluKaro), ginti & seemaaLagao', async () => {
   const app = new ChaiServer({ port: 0 })
-    .rateLimit({ max: 5, windowMs: 10_000 })
-    .rpc('chai.bill', ({ cups = 1, price = 20 }) => ({ total: cups * price }))
-    .enableRPC('/rpc')
-    .enableMetrics('/metrics');
+    .seemaaLagao({ max: 5, windowMs: 10_000 })
+    .bulao('chai.hisaab', ({ cups = 1, daam = 20 }) => ({ kul: cups * daam }))
+    .rpcChaluKaro('/rpc')
+    .gintiChaluKaro('/ginti');
 
   await app.chaluKaro();
   try {
     const rpcRes = await fetch(`http://127.0.0.1:${app.port}/rpc`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ jsonrpc: '2.0', method: 'chai.bill', params: { cups: 3 }, id: 42 }),
+      body: JSON.stringify({ jsonrpc: '2.0', method: 'chai.hisaab', params: { cups: 3 }, id: 42 }),
     });
     assert.equal(rpcRes.status, 200);
     assert.ok(rpcRes.headers.get('x-request-id'));
-    assert.deepEqual(await rpcRes.json(), { jsonrpc: '2.0', result: { total: 60 }, id: 42 });
+    assert.deepEqual(await rpcRes.json(), { jsonrpc: '2.0', result: { kul: 60 }, id: 42 });
 
     const missing = await fetch(`http://127.0.0.1:${app.port}/rpc`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ jsonrpc: '2.0', method: 'unknown.fn', id: 7 }),
+      body: JSON.stringify({ jsonrpc: '2.0', method: 'anjana.kaam', id: 7 }),
     });
     assert.equal(missing.status, 404);
 
-    const metricsRes = await fetch(`http://127.0.0.1:${app.port}/metrics`);
-    const metrics = await metricsRes.json();
-    assert.ok(metrics.requests >= 3);
-    assert.deepEqual(metrics.rpcMethods, ['chai.bill']);
+    const gintiRes = await fetch(`http://127.0.0.1:${app.port}/ginti`);
+    const ginti = await gintiRes.json();
+    assert.ok(ginti.requests >= 3);
+    assert.deepEqual(ginti.rpcKaam, ['chai.hisaab']);
   } finally {
     await app.bandKaro();
   }

@@ -9,21 +9,21 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-// App Lifecycle Delegate
-interface AppLifecycleDelegate {
+// App Jeevan Niyam (Lifecycle Interface)
+interface AppJeevanNiyam {
     fun appShuruHua() {}
-    fun appActiveHua() {}
-    fun appBackgroundGaya() {}
+    fun appSaamneAaya() {}
+    fun appPeecheGaya() {}
     fun appBandHua() {}
     fun memoryKamHai() {}
 }
 
-// Reactive Multi-Subscriber Pub/Sub
-class ChaiPublisher<T> {
-    private val subscribers = mutableListOf<(T) -> Unit>()
-    fun suno(handler: (T) -> Unit) { subscribers.add(handler) }
-    fun bhejo(value: T) { subscribers.forEach { it(value) } }
-    fun subscriberCount(): Int = subscribers.size
+// ChaiPrasar (Reactive Multi-Subscriber Pub/Sub)
+class ChaiPrasar<T> {
+    private val sunneWale = mutableListOf<(T) -> Unit>()
+    fun suno(handler: (T) -> Unit) { sunneWale.add(handler) }
+    fun bhejo(value: T) { sunneWale.forEach { it(value) } }
+    fun sunneWaleGinti(): Int = sunneWale.size
 }
 
 // Local Key-Value Storage
@@ -49,7 +49,7 @@ fun ChaiAajuBaju(
 }
 
 @Composable
-fun ChaiCard(content: @Composable ColumnScope.() -> Unit) {
+fun ChaiDabba(content: @Composable ColumnScope.() -> Unit) {
     Surface(
         shape = RoundedCornerShape(14.dp),
         color = Color(0xFF1E1510)
@@ -63,12 +63,12 @@ fun ChaiCard(content: @Composable ColumnScope.() -> Unit) {
 }
 
 @Composable
-fun ChaiText(value: String) {
+fun ChaiShabd(value: String) {
     Text(text = value)
 }
 
 @Composable
-fun ChaiButton(label: String, onClick: () -> Unit) {
+fun ChaiDabaao(label: String, onClick: () -> Unit) {
     Button(
         onClick = onClick,
         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE07B39))

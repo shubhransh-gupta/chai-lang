@@ -80,13 +80,13 @@ impl TypeChecker {
             "dabba",
             "text",
             "button",
-            "backgroundMein",
-            "mainMein",
+            "peecheChalaao",
+            "mukhyaMeinChalaao",
             "rakhoData",
             "laoData",
             "puchho",
-            "ChaiPublisher",
-            "AppLifecycleDelegate",
+            "ChaiPrasar",
+            "AppJeevanNiyam",
         ] {
             globals.insert(
                 builtin.to_string(),

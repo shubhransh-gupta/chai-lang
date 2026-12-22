@@ -2,54 +2,54 @@ import Foundation
 import Dispatch
 import SwiftUI
 
-// MARK: - App Lifecycle Delegate
+// MARK: - App Jeevan Niyam (Lifecycle Protocol)
 
-public protocol AppLifecycleDelegate: AnyObject {
+public protocol AppJeevanNiyam: AnyObject {
     func appShuruHua()
-    func appActiveHua()
-    func appBackgroundGaya()
+    func appSaamneAaya()
+    func appPeecheGaya()
     func appBandHua()
     func memoryKamHai()
 }
 
-public extension AppLifecycleDelegate {
+public extension AppJeevanNiyam {
     func appShuruHua() {}
-    func appActiveHua() {}
-    func appBackgroundGaya() {}
+    func appSaamneAaya() {}
+    func appPeecheGaya() {}
     func appBandHua() {}
     func memoryKamHai() {}
 }
 
-// MARK: - Reactive Multi-Subscriber Pub/Sub
+// MARK: - ChaiPrasar (Reactive Multi-Subscriber Pub/Sub)
 
-public final class ChaiPublisher<T> {
-    private var subscribers: [(T) -> Void] = []
+public final class ChaiPrasar<T> {
+    private var sunneWale: [(T) -> Void] = []
 
     public init() {}
 
     public func suno(_ handler: @escaping (T) -> Void) {
-        subscribers.append(handler)
+        sunneWale.append(handler)
     }
 
     public func bhejo(_ value: T) {
-        for sub in subscribers {
+        for sub in sunneWale {
             sub(value)
         }
     }
 
-    public func subscriberCount() -> Int {
-        subscribers.count
+    public func sunneWaleGinti() -> Int {
+        sunneWale.count
     }
 }
 
-// MARK: - GCD / Threading Helpers
+// MARK: - Threading / GCD Helpers
 
-public func backgroundMein(_ work: @escaping () -> Void) {
-    DispatchQueue.global(qos: .userInitiated).async(execute: work)
+public func peecheChalaao(_ kaam: @escaping () -> Void) {
+    DispatchQueue.global(qos: .userInitiated).async(execute: kaam)
 }
 
-public func mainMein(_ work: @escaping () -> Void) {
-    DispatchQueue.main.async(execute: work)
+public func mukhyaMeinChalaao(_ kaam: @escaping () -> Void) {
+    DispatchQueue.main.async(execute: kaam)
 }
 
 // MARK: - Local Key-Value Storage
@@ -92,7 +92,7 @@ public struct ChaiAajuBaju<Content: View>: View {
     }
 }
 
-public struct ChaiCard<Content: View>: View {
+public struct ChaiDabba<Content: View>: View {
     private let content: () -> Content
 
     public init(@ViewBuilder content: @escaping () -> Content) {
@@ -107,7 +107,7 @@ public struct ChaiCard<Content: View>: View {
     }
 }
 
-public struct ChaiText: View {
+public struct ChaiShabd: View {
     private let value: String
 
     public init(_ value: String) {
@@ -119,7 +119,7 @@ public struct ChaiText: View {
     }
 }
 
-public struct ChaiButton: View {
+public struct ChaiDabaao: View {
     private let label: String
     private let action: () -> Void
 
