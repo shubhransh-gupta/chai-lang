@@ -114,12 +114,12 @@
 
         <div class="group-title">UI Components</div>
         <a href="#layout">ChaiUparNeeche &amp; ChaiAajuBaju</a>
-        <a href="#card-text-btn">ChaiCard, ChaiText, ChaiButton</a>
+        <a href="#card-text-btn">ChaiDabba, ChaiShabd, ChaiDabaao</a>
 
         <div class="group-title">App &amp; System APIs</div>
         <a href="#lifecycle">App Lifecycle Delegate</a>
-        <a href="#pubsub">ChaiPublisher (Pub/Sub)</a>
-        <a href="#threading">backgroundMein &amp; mainMein</a>
+        <a href="#pubsub">ChaiPrasar (Pub/Sub)</a>
+        <a href="#threading">peecheChalaao &amp; mukhyaMeinChalaao</a>
         <a href="#storage">rakhoData &amp; laoData</a>
 
         <div class="group-title">Full Stack</div>
@@ -156,52 +156,52 @@
           <p>Places items one below another (top to bottom) with clean even spacing (default <code>12</code>). Use it for screens, forms, and lists.</p>
           <pre><code>// iOS (SwiftUI)
 ChaiUparNeeche(spacing: 12) {
-    ChaiText("Masala Chai")
-    ChaiText("Rs. 20")
+    ChaiShabd("Masala Chai")
+    ChaiShabd("Rs. 20")
 }
 
 // Android (Jetpack Compose)
 ChaiUparNeeche(spacing = 12.dp) {
-    ChaiText("Masala Chai")
-    ChaiText("Rs. 20")
+    ChaiShabd("Masala Chai")
+    ChaiShabd("Rs. 20")
 }
 
 // Web (HTML / JS)
-ChaiUparNeeche([ChaiText("Masala Chai"), ChaiText("Rs. 20")], 12);</code></pre>
+ChaiUparNeeche([ChaiShabd("Masala Chai"), ChaiShabd("Rs. 20")], 12);</code></pre>
 
           <h3><code>ChaiAajuBaju</code> (Horizontal Row)</h3>
           <p>Places items side by side (left to right). Perfect for button bars, tags, and summary rows.</p>
           <pre><code>// iOS
 ChaiAajuBaju(spacing: 12) {
-    ChaiButton("Order") { print("Ordered!") }
-    ChaiButton("Cancel") { print("Cancelled!") }
+    ChaiDabaao("Order") { print("Ordered!") }
+    ChaiDabaao("Cancel") { print("Cancelled!") }
 }
 
 // Web
 ChaiAajuBaju([
-  ChaiButton("Order", () => console.log("Ordered!")),
-  ChaiButton("Cancel", () => console.log("Cancelled!"))
+  ChaiDabaao("Order", () => console.log("Ordered!")),
+  ChaiDabaao("Cancel", () => console.log("Cancelled!"))
 ]);</code></pre>
         </section>
 
         <section id="card-text-btn">
-          <h2><code>ChaiCard</code>, <code>ChaiText</code> &amp; <code>ChaiButton</code></h2>
-          <p><strong><code>ChaiCard</code>:</strong> Wraps content in a rounded, padded dark-roast Chai card.<br />
-          <strong><code>ChaiText(value)</code>:</strong> Renders clean readable text.<br />
-          <strong><code>ChaiButton(label, action)</code>:</strong> Renders a warm amber primary button and runs your code when tapped or clicked.</p>
+          <h2><code>ChaiDabba</code>, <code>ChaiShabd</code> &amp; <code>ChaiDabaao</code></h2>
+          <p><strong><code>ChaiDabba</code>:</strong> Wraps content in a rounded, padded dark-roast Chai card.<br />
+          <strong><code>ChaiShabd(value)</code>:</strong> Renders clean readable text.<br />
+          <strong><code>ChaiDabaao(label, action)</code>:</strong> Renders a warm amber primary button and runs your code when tapped or clicked.</p>
           <pre><code>// iOS
-ChaiCard {
+ChaiDabba {
     ChaiUparNeeche {
-        ChaiText("Cutting Chai Counter")
-        ChaiButton("Ek aur Chai!") { cups += 1 }
+        ChaiShabd("Cutting Chai Counter")
+        ChaiDabaao("Ek aur Chai!") { cups += 1 }
     }
 }
 
 // Web
-const card = ChaiCard([
+const card = ChaiDabba([
   ChaiUparNeeche([
-    ChaiText("Cutting Chai Counter"),
-    ChaiButton("Ek aur Chai!", () => alert("Added 1 cup!"))
+    ChaiShabd("Cutting Chai Counter"),
+    ChaiDabaao("Ek aur Chai!", () => alert("Added 1 cup!"))
   ])
 ]);
 document.getElementById("root").appendChild(card);</code></pre>
@@ -216,14 +216,14 @@ document.getElementById("root").appendChild(card);</code></pre>
             </thead>
             <tbody>
               <tr><td><code>appShuruHua()</code></td><td>App just launched</td><td>didFinishLaunching</td><td>onCreate</td><td>On register</td></tr>
-              <tr><td><code>appActiveHua()</code></td><td>User returned to app</td><td>didBecomeActive</td><td>onResume</td><td>Tab visible</td></tr>
-              <tr><td><code>appBackgroundGaya()</code></td><td>User switched away</td><td>didEnterBackground</td><td>onPause / onStop</td><td>Tab hidden</td></tr>
+              <tr><td><code>appSaamneAaya()</code></td><td>User returned to app</td><td>didBecomeActive</td><td>onResume</td><td>Tab visible</td></tr>
+              <tr><td><code>appPeecheGaya()</code></td><td>User switched away</td><td>didEnterBackground</td><td>onPause / onStop</td><td>Tab hidden</td></tr>
               <tr><td><code>memoryKamHai()</code></td><td>Device memory is low</td><td>didReceiveMemoryWarning</td><td>onTrimMemory</td><td>Manual hook</td></tr>
               <tr><td><code>appBandHua()</code></td><td>App is closing</td><td>willTerminate</td><td>onDestroy</td><td>beforeunload</td></tr>
             </tbody>
           </table>
-          <pre><code>class MyDelegate: AppLifecycleDelegate {
-    kaam appBackgroundGaya() {
+          <pre><code>class MyDelegate: AppJeevanNiyam {
+    kaam appPeecheGaya() {
         rakhoData(key: "lastState", value: "background")
     }
     kaam memoryKamHai() {
@@ -233,28 +233,28 @@ document.getElementById("root").appendChild(card);</code></pre>
         </section>
 
         <section id="pubsub">
-          <h2><code>ChaiPublisher</code> (Multi-Subscriber Pub/Sub)</h2>
+          <h2><code>ChaiPrasar</code> (Multi-Subscriber Pub/Sub)</h2>
           <p>Broadcast a single event to <strong>multiple subscribers</strong> at once — great for shopping carts, live order status, and notifications.</p>
           <ul>
             <li><code>suno(handler)</code> — Subscribe to receive future events.</li>
             <li><code>bhejo(value)</code> — Send an event to every connected subscriber.</li>
-            <li><code>subscriberCount()</code> — Returns how many listeners are subscribed.</li>
+            <li><code>sunneWaleGinti()</code> — Returns how many listeners are subscribed.</li>
           </ul>
-          <pre><code>const orders = new ChaiPublisher();
+          <pre><code>const orders = new ChaiPrasar();
 orders.suno((msg) => console.log("Header:", msg));
 orders.suno((msg) => console.log("Toast:", msg));
 
 orders.bhejo("Masala Chai ready!");
-console.log(orders.subscriberCount()); // 2</code></pre>
+console.log(orders.sunneWaleGinti()); // 2</code></pre>
         </section>
 
         <section id="threading">
-          <h2><code>backgroundMein</code> &amp; <code>mainMein</code></h2>
-          <p>Keep your app smooth and stutter-free: run heavy work on a background thread with <code>backgroundMein</code>, then update the UI safely back on the main thread with <code>mainMein</code>.</p>
+          <h2><code>peecheChalaao</code> &amp; <code>mukhyaMeinChalaao</code></h2>
+          <p>Keep your app smooth and stutter-free: run heavy work on a background thread with <code>peecheChalaao</code>, then update the UI safely back on the main thread with <code>mukhyaMeinChalaao</code>.</p>
           <pre><code>// iOS (uses DispatchQueue.global &amp; DispatchQueue.main)
-backgroundMein {
+peecheChalaao {
     let data = "Loaded 500 chai orders"
-    mainMein {
+    mukhyaMeinChalaao {
         print("UI updated:", data)
     }
 }</code></pre>
@@ -284,12 +284,12 @@ server(3000) {
 }</code></pre>
           <pre><code>&lt;div id="root"&gt;&lt;/div&gt;
 &lt;script type="module"&gt;
-  import { ChaiCard, ChaiUparNeeche, ChaiText, ChaiButton } from './chaiui.js';
+  import { ChaiDabba, ChaiUparNeeche, ChaiShabd, ChaiDabaao } from './chaiui.js';
   const menu = await fetch('http://localhost:3000/menu').then(r =&gt; r.json());
-  const ui = ChaiCard([
+  const ui = ChaiDabba([
     ChaiUparNeeche([
-      ChaiText("Menu: " + menu.items.join(", ")),
-      ChaiButton("Order Now", () =&gt; alert("Chai on the way!"))
+      ChaiShabd("Menu: " + menu.items.join(", ")),
+      ChaiDabaao("Order Now", () =&gt; alert("Chai on the way!"))
     ])
   ]);
   document.getElementById("root").appendChild(ui);
@@ -299,7 +299,7 @@ server(3000) {
     </div>
 
     <footer>
-      ChaiUI &bull; iOS, Android &amp; Web &bull; Built by <a href="https://github.com/shubhransh-gupta">Shubhransh Gupta</a> &amp; Sayana Chand.K &bull; MIT License
+      ChaiUI &bull; iOS, Android &amp; Web &bull; Built by <a href="https://github.com/shubhransh-gupta">Shubhransh Gupta</a> &bull; MIT License
     </footer>
   </div>
 </body>

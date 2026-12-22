@@ -24,20 +24,20 @@ uparNeeche {
 ```swift
 // iOS (import ChaiUI)
 ChaiUparNeeche(spacing: 12) {
-    ChaiText("Masala Chai")
-    ChaiText("Rs. 20")
+    ChaiShabd("Masala Chai")
+    ChaiShabd("Rs. 20")
 }
 ```
 ```kotlin
 // Android (import dev.chai.ui.*)
 ChaiUparNeeche(spacing = 12.dp) {
-    ChaiText("Masala Chai")
-    ChaiText("Rs. 20")
+    ChaiShabd("Masala Chai")
+    ChaiShabd("Rs. 20")
 }
 ```
 ```js
 // Web (import from './chaiui.js')
-ChaiUparNeeche([ChaiText("Masala Chai"), ChaiText("Rs. 20")], 12);
+ChaiUparNeeche([ChaiShabd("Masala Chai"), ChaiShabd("Rs. 20")], 12);
 ```
 
 ### `ChaiAajuBaju` (Horizontal Row)
@@ -46,26 +46,26 @@ ChaiUparNeeche([ChaiText("Masala Chai"), ChaiText("Rs. 20")], 12);
 ```swift
 // iOS
 ChaiAajuBaju(spacing: 12) {
-    ChaiButton("Order") { print("Ordered!") }
-    ChaiButton("Cancel") { print("Cancelled!") }
+    ChaiDabaao("Order") { print("Ordered!") }
+    ChaiDabaao("Cancel") { print("Cancelled!") }
 }
 ```
 ```js
 // Web
 ChaiAajuBaju([
-  ChaiButton("Order", () => console.log("Ordered!")),
-  ChaiButton("Cancel", () => console.log("Cancelled!"))
+  ChaiDabaao("Order", () => console.log("Ordered!")),
+  ChaiDabaao("Cancel", () => console.log("Cancelled!"))
 ]);
 ```
 
-### `ChaiCard` (Container Card)
+### `ChaiDabba` (Container Card)
 **What it does:** Wraps any group of elements inside a warm, rounded Chai-themed card with padding.
 
 ```swift
-ChaiCard {
+ChaiDabba {
     ChaiUparNeeche {
-        ChaiText("Special Cutting Chai")
-        ChaiButton("Add to Cup") { print("Added!") }
+        ChaiShabd("Special Cutting Chai")
+        ChaiDabaao("Add to Cup") { print("Added!") }
     }
 }
 ```
@@ -74,39 +74,39 @@ ChaiCard {
 
 ## 2. Basic UI Controls
 
-### `ChaiText(value)`
+### `ChaiShabd(value)`
 **What it does:** Displays a line of readable text on screen.
 
 ```swift
-ChaiText("Namaste Dost!")
+ChaiShabd("Namaste Dost!")
 ```
 
-### `ChaiButton(label, action)`
+### `ChaiDabaao(label, action)`
 **What it does:** Displays a styled button in Chai's amber theme and runs your action when tapped or clicked.
 
 ```swift
-ChaiButton("Ek aur Chai!") {
+ChaiDabaao("Ek aur Chai!") {
     cups += 1
 }
 ```
 
 ---
 
-## 3. App Lifecycle (`AppLifecycleDelegate` / `registerAppLifecycle`)
+## 3. App Lifecycle (`AppJeevanNiyam` / `jeevanJodo`)
 
 **What it does:** Notifies your code whenever the app opens, comes back to screen, goes to the background, runs low on memory, or closes.
 
 | Method | Simple English Meaning |
 | --- | --- |
 | `appShuruHua()` | App has just started |
-| `appActiveHua()` | User opened / returned to the app |
-| `appBackgroundGaya()` | User switched away or minimized the tab/app |
+| `appSaamneAaya()` | User opened / returned to the app |
+| `appPeecheGaya()` | User switched away or minimized the tab/app |
 | `memoryKamHai()` | OS warns memory is low — free caches |
 | `appBandHua()` | App or browser tab is closing |
 
 ```chai
-class MyAppDelegate: AppLifecycleDelegate {
-    kaam appBackgroundGaya() {
+class MyAppDelegate: AppJeevanNiyam {
+    kaam appPeecheGaya() {
         rakhoData(key: "lastState", value: "background")
     }
     kaam memoryKamHai() {
@@ -117,34 +117,34 @@ class MyAppDelegate: AppLifecycleDelegate {
 
 ---
 
-## 4. Multi-Subscriber Pub/Sub (`ChaiPublisher`)
+## 4. Multi-Subscriber Pub/Sub (`ChaiPrasar`)
 
 **What it does:** Lets one part of your app broadcast an update (`bhejo`) to **many listeners** (`suno`) at the same time — perfect for live carts, notifications, and counters.
 
 - `suno(handler)` — Subscribe a new listener.
 - `bhejo(value)` — Send an event to every subscriber.
-- `subscriberCount()` — Check how many listeners are connected.
+- `sunneWaleGinti()` — Check how many listeners are connected.
 
 ```js
 // Works the same way on iOS, Android, and Web!
-const orderUpdates = new ChaiPublisher();
+const orderUpdates = new ChaiPrasar();
 orderUpdates.suno((msg) => console.log("Screen 1:", msg));
 orderUpdates.suno((msg) => console.log("Notification:", msg));
 
 orderUpdates.bhejo("Masala Chai ready!");
-console.log(orderUpdates.subscriberCount()); // 2
+console.log(orderUpdates.sunneWaleGinti()); // 2
 ```
 
 ---
 
-## 5. Threading & Concurrency (`backgroundMein` / `mainMein`)
+## 5. Threading & Concurrency (`peecheChalaao` / `mukhyaMeinChalaao`)
 
-**What it does:** Keeps your UI smooth by running heavy work off the main thread (`backgroundMein`) and updating the UI safely back on the main thread (`mainMein`).
+**What it does:** Keeps your UI smooth by running heavy work off the main thread (`peecheChalaao`) and updating the UI safely back on the main thread (`mukhyaMeinChalaao`).
 
 ```swift
-backgroundMein {
+peecheChalaao {
     let result = "Heavy API work finished!"
-    mainMein {
+    mukhyaMeinChalaao {
         print("Update UI safely:", result)
     }
 }
@@ -188,12 +188,12 @@ And render the web page directly using **`frameworks/web/chaiui.js`**:
 ```html
 <div id="root"></div>
 <script type="module">
-  import { ChaiCard, ChaiUparNeeche, ChaiText, ChaiButton } from './chaiui.js';
+  import { ChaiDabba, ChaiUparNeeche, ChaiShabd, ChaiDabaao } from './chaiui.js';
   const menu = await fetch('http://localhost:3000/menu').then(r => r.json());
-  const ui = ChaiCard([
+  const ui = ChaiDabba([
     ChaiUparNeeche([
-      ChaiText("Chai Menu: " + menu.items.join(", ")),
-      ChaiButton("Order Masala Chai", () => alert("Order placed!"))
+      ChaiShabd("Chai Menu: " + menu.items.join(", ")),
+      ChaiDabaao("Order Masala Chai", () => alert("Order placed!"))
     ])
   ]);
   document.getElementById('root').appendChild(ui);

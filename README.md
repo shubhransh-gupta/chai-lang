@@ -163,12 +163,15 @@ vsce login chai-lang && vsce publish
 ## 📚 Documentation & Daily Brew
 
 - **[Full Website Documentation](https://shubhransh-gupta.github.io/chai-lang/docs.html)** — Simple English, wider layout, visual diagrams, complete examples
+- **[ChaiUI APIs (Website)](https://shubhransh-gupta.github.io/chai-lang/chaiui.html)** — Pure Hinglish UI, lifecycle, Pub/Sub & storage across iOS, Android & Web
+- **[Deep-Dive Guide (Website)](https://shubhransh-gupta.github.io/chai-lang/deep-dive.html)** — Web, Backend, RPC, iOS, Android, Compile-Time `.md` & Chai 2040
+- **[Chai 2040 Features](docs/CHAI_2040_FEATURES.md)** & **[Hinglish API Map](docs/HINGLISH_API_MAP.md)**
 - **[Language Cheat Sheet](docs/LANGUAGE_GUIDE.md)** — Keyword reference table
 - **[Daily Chai Journal](docs/daily/INDEX.md)** — Brewed daily via Helios & Gemini AI
 
 ## ☕ Credits
 
-Created by **Shubhransh Gupta** (`@shubhransh-gupta`) with foundational concept credit to **Sayana Chand.K** (`@schand-k`).
+Created by **Shubhransh Gupta** (`@shubhransh-gupta`).
 
 ## License
 

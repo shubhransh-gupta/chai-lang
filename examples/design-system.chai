@@ -59,7 +59,7 @@ parda DesignSystemShowcase {
                         heading("Identity & Progress")
                         aajuBaju {
                             avatar("", "Shubhransh Gupta", 44)
-                            avatar("", "Sayana Chand", 44)
+                            avatar("", "Chai Dev", 44)
                             icon("cup", 26)
                             icon("sparkle", 24)
                         }
