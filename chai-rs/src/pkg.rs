@@ -206,8 +206,9 @@ ignored = "1.0.0"
         assert!(added.contains("chaiui = \"0.5.0\""));
         let updated = insert_dependency_toml(&added, "chaiui", "0.6.0");
         assert!(updated.contains("chaiui = \"0.6.0\""));
-        assert!(!updated.contains("chaiui = \"0.5.0\""));
-        let lock = format_lockfile(&parse_dependencies(&updated));
+        let deps = parse_dependencies(&updated);
+        assert_eq!(deps, vec![("chaiui".to_string(), "0.6.0".to_string())]);
+        let lock = format_lockfile(&deps);
         assert!(lock.contains("[[package]]"));
         assert!(lock.contains("name = \"chaiui\""));
         assert!(lock.contains("version = \"0.6.0\""));
