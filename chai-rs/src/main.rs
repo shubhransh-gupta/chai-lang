@@ -20,14 +20,17 @@ fn print_help() {
         "Chai v0.5.0 (Native Rust Compiler)
 
 Usage:
-  chai check <file.chai>                         Syntax & static type-check a Chai file
+  chai check <file.chai>                         Syntax & Hinglish type-check a Chai file
+  chai run <file.chai>                           Compile (cached) & run a .chai file natively
+  chai test <file.chai|spec.md>                  Verify a .chai file or compile/check a .md test spec
   chai ir <file.chai>                            Emit optimized Chai IR + optimizer stats
-  chai md <spec.md> [-t chai|swift|kotlin|ir]    Compile a Markdown (.md) spec directly (zero AI cost)
+  chai md <spec.md|dir> [-t chai|swift|kotlin|ir] [-o out_dir]  Compile Markdown spec(s) directly
+  chai schema <spec.md>                          Generate SQLite DDL + Chai model from a .md spec
   chai build <file.chai> -t <swift|kotlin|ast>   Transpile to target language
   chai compile <file.chai> [-o <binary>]         Compile to native machine-code binary
   chai init <ios|android> <dir> [file.chai]      Scaffold runnable Xcode or Android Gradle project
   chai lsp                                       Start stdio JSON-RPC 2.0 Language Server
-  chai pkg <init|list> [name]                    Create chai.toml manifest or list dependencies
+  chai pkg <init|list|add|install> [args...]     Manage chai.toml & deterministic chai.lock
   chai help                                      Show this help"
     );
 }
@@ -202,20 +205,32 @@ fn main() {
             let module = ir::lower_and_optimize(&program);
             print!("{}", ir::format_ir(&module));
         }
-        "md" => {
+        "run" => {
             let file = args.get(2).unwrap_or_else(|| {
-                eprintln!("Usage: chai md <spec.md> [-t chai|swift|kotlin|ir]");
+                eprintln!("Usage: chai run <file.chai>");
                 process::exit(1);
             });
-            let target = get_flag(&args[2..], &["-t", "--target"]).unwrap_or_else(|| "chai".into());
-            let markdown = fs::read_to_string(file).unwrap_or_else(|e| {
-                eprintln!("Error reading {file}: {e}");
+            let bin = env::temp_dir().join(format!("chai_run_{}", process::id()));
+            compile_native(file, Some(bin.display().to_string()));
+            let status = Command::new(&bin)
+                .status()
+                .expect("Failed to execute compiled Chai binary");
+            let _ = fs::remove_file(&bin);
+            if !status.success() {
+                process::exit(status.code().unwrap_or(1));
+            }
+        }
+        "test" => {
+            let file = args.get(2).unwrap_or_else(|| {
+                eprintln!("Usage: chai test <file.chai|spec.md>");
                 process::exit(1);
             });
-            let chai_src = md::compile_md_to_chai(&markdown);
-            if target == "chai" {
-                print!("{chai_src}");
-            } else {
+            if file.ends_with(".md") {
+                let md_src = fs::read_to_string(file).unwrap_or_else(|e| {
+                    eprintln!("Error reading {file}: {e}");
+                    process::exit(1);
+                });
+                let chai_src = md::compile_md_to_chai(&md_src);
                 let tokens = lexer::tokenize(&chai_src).unwrap_or_else(|e| {
                     eprintln!("LexerError: {e}");
                     process::exit(1);
@@ -224,13 +239,88 @@ fn main() {
                     eprintln!("ParseError: {e}");
                     process::exit(1);
                 });
-                match target.as_str() {
-                    "swift" => print!("{}", codegen::swift::generate_swift(&program)),
-                    "kotlin" => print!("{}", codegen::kotlin::generate_kotlin(&program)),
-                    "ir" => print!("{}", ir::format_ir(&ir::lower_and_optimize(&program))),
-                    other => {
-                        eprintln!("Unknown md target '{other}'. Use: chai, swift, kotlin, ir");
+                let mut tc = typecheck::TypeChecker::new();
+                if let Err(errs) = tc.check_program(&program) {
+                    for e in errs {
+                        eprintln!("TypeError: {e}");
+                    }
+                    process::exit(1);
+                }
+                println!("PASS: {file} compiled & type-checked cleanly!");
+            } else {
+                let (_, program) = read_chai(file);
+                let mut tc = typecheck::TypeChecker::new();
+                if let Err(errs) = tc.check_program(&program) {
+                    for e in errs {
+                        eprintln!("TypeError: {e}");
+                    }
+                    process::exit(1);
+                }
+                println!("PASS: {file} checks clean!");
+            }
+        }
+        "schema" => {
+            let file = args.get(2).unwrap_or_else(|| {
+                eprintln!("Usage: chai schema <spec.md>");
+                process::exit(1);
+            });
+            let md_src = fs::read_to_string(file).unwrap_or_else(|e| {
+                eprintln!("Error reading {file}: {e}");
+                process::exit(1);
+            });
+            print!("{}", md::generate_schema_sql(&md_src));
+        }
+        "md" => {
+            let file = args.get(2).unwrap_or_else(|| {
+                eprintln!("Usage: chai md <spec.md|dir> [-t chai|swift|kotlin|ir] [-o out_dir]");
+                process::exit(1);
+            });
+            let target = get_flag(&args[2..], &["-t", "--target"]).unwrap_or_else(|| "chai".into());
+            let out_dir = get_flag(&args[2..], &["-o", "--out"]);
+            let input_path = Path::new(file);
+            if input_path.is_dir() {
+                let dest = out_dir.unwrap_or_else(|| "generated".into());
+                let dest_path = Path::new(&dest);
+                fs::create_dir_all(dest_path).expect("create md output dir");
+                let mut count = 0usize;
+                for entry in fs::read_dir(input_path).expect("read md dir").flatten() {
+                    let p = entry.path();
+                    if p.extension().and_then(|e| e.to_str()) == Some("md") {
+                        let md_src = fs::read_to_string(&p).unwrap_or_default();
+                        let chai_src = md::compile_md_to_chai(&md_src);
+                        let stem = p.file_stem().and_then(|s| s.to_str()).unwrap_or("spec");
+                        let out_file = dest_path.join(format!("{stem}.chai"));
+                        fs::write(&out_file, chai_src).expect("write generated .chai");
+                        println!("Compiled {} -> {}", p.display(), out_file.display());
+                        count += 1;
+                    }
+                }
+                println!("Sahi hai! Compiled {count} Markdown spec(s) into {dest}/");
+            } else {
+                let markdown = fs::read_to_string(file).unwrap_or_else(|e| {
+                    eprintln!("Error reading {file}: {e}");
+                    process::exit(1);
+                });
+                let chai_src = md::compile_md_to_chai(&markdown);
+                if target == "chai" {
+                    print!("{chai_src}");
+                } else {
+                    let tokens = lexer::tokenize(&chai_src).unwrap_or_else(|e| {
+                        eprintln!("LexerError: {e}");
                         process::exit(1);
+                    });
+                    let program = parser::parse(&tokens).unwrap_or_else(|e| {
+                        eprintln!("ParseError: {e}");
+                        process::exit(1);
+                    });
+                    match target.as_str() {
+                        "swift" => print!("{}", codegen::swift::generate_swift(&program)),
+                        "kotlin" => print!("{}", codegen::kotlin::generate_kotlin(&program)),
+                        "ir" => print!("{}", ir::format_ir(&ir::lower_and_optimize(&program))),
+                        other => {
+                            eprintln!("Unknown md target '{other}'. Use: chai, swift, kotlin, ir");
+                            process::exit(1);
+                        }
                     }
                 }
             }
@@ -316,8 +406,31 @@ fn main() {
                         process::exit(1);
                     }
                 },
+                "add" => {
+                    let name = args.get(3).unwrap_or_else(|| {
+                        eprintln!("Usage: chai pkg add <name> [version]");
+                        process::exit(1);
+                    });
+                    let version = args.get(4).map(String::as_str).unwrap_or("0.5.0");
+                    match pkg::add_dependency(&cwd, name, version) {
+                        Ok(()) => println!("Sahi hai! Added {name} = \"{version}\" to chai.toml"),
+                        Err(err) => {
+                            eprintln!("PkgError: {err}");
+                            process::exit(1);
+                        }
+                    }
+                }
+                "install" => match pkg::install_and_lock(&cwd) {
+                    Ok((path, count)) => {
+                        println!("Sahi hai! Locked {count} dependenc(y/ies) in {path}");
+                    }
+                    Err(err) => {
+                        eprintln!("PkgError: {err}");
+                        process::exit(1);
+                    }
+                },
                 other => {
-                    eprintln!("Unknown pkg command '{other}'. Use: init or list");
+                    eprintln!("Unknown pkg command '{other}'. Use: init, list, add, or install");
                     process::exit(1);
                 }
             }
