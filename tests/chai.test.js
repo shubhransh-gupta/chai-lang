@@ -203,3 +203,15 @@ test('agent provider detection supports Anthropic, OpenAI, OpenRouter, Gemini, l
   assert.equal(detectProvider({ CHAI_LOCAL_LLM_URL: 'http://localhost:11434/v1/chat/completions' }), 'local');
   assert.equal(detectProvider({ OPENAI_API_KEY: 'x', CHAI_AI_PROVIDER: 'ollama' }), 'ollama');
 });
+
+test('chai ship builds secured Web, iOS, Android & JS from one command', () => {
+  const outDir = path.resolve('/tmp/chai_ship_test');
+  fs.rmSync(outDir, { recursive: true, force: true });
+  execFileSync('node', ['src/cli.js', 'ship', 'examples/chai-counter.chai', '-o', outDir], { encoding: 'utf8' });
+  const html = fs.readFileSync(path.join(outDir, 'web/index.html'), 'utf8');
+  assert.match(html, /Content-Security-Policy/);
+  assert.ok(fs.existsSync(path.join(outDir, 'ios/ChaiCounter.swift')));
+  assert.ok(fs.existsSync(path.join(outDir, 'android/ChaiCounter.kt')));
+  assert.ok(fs.existsSync(path.join(outDir, 'js/chai-counter.js')));
+  fs.rmSync(outDir, { recursive: true, force: true });
+});

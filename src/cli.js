@@ -20,6 +20,7 @@ Usage:
   chai run <file.chai>                              Run a Chai file directly
   chai compile <file.chai> [-o <binary>]            Compile to a native binary
   chai build <file.chai> --target <t> [-o <out>]    Compile to target language
+  chai ship <file.chai> [-o <dir>]                  One command: ship Web + iOS + Android + JS at once
   chai agent <spec.md> [-o <dir>]                   Generate .chai & targets from a feature .md spec
   chai init <ios|android> <dir> [file.chai]         Scaffold a runnable iOS or Android app project
   chai check <file.chai>                            Syntax-check a Chai file
@@ -81,6 +82,32 @@ function compileNative(source, filePath, outPath) {
 try {
   if (!command || command === 'help' || command === '--help' || command === '-h') {
     printHelp();
+    process.exit(0);
+  }
+
+  if (command === 'ship') {
+    const { resolved, source } = readSource(args[1]);
+    const outRoot = path.resolve(getFlag(['--out', '-o']) ?? 'dist');
+    const name = path.basename(resolved, path.extname(resolved));
+    const ast = compile(source, 'ast');
+    const screen = ast.body.find((s) => s.type === 'PardaDecl')?.name ?? name;
+
+    const webDir = path.join(outRoot, 'web');
+    const iosDir = path.join(outRoot, 'ios');
+    const androidDir = path.join(outRoot, 'android');
+    const jsDir = path.join(outRoot, 'js');
+    [webDir, iosDir, androidDir, jsDir].forEach((d) => fs.mkdirSync(d, { recursive: true }));
+
+    fs.writeFileSync(path.join(webDir, 'index.html'), compile(source, 'html', { title: name, mode: 'browser' }), 'utf8');
+    fs.writeFileSync(path.join(iosDir, `${screen}.swift`), compile(source, 'swift'), 'utf8');
+    fs.writeFileSync(path.join(androidDir, `${screen}.kt`), compile(source, 'kotlin'), 'utf8');
+    fs.writeFileSync(path.join(jsDir, `${name}.js`), compile(source, 'js', { mode: 'script' }), 'utf8');
+
+    console.log(`Shipped ${path.basename(resolved)} to all platforms -> ${outRoot}`);
+    console.log(`  Web (secured HTML):   ${path.join(webDir, 'index.html')}`);
+    console.log(`  iOS (SwiftUI):        ${path.join(iosDir, `${screen}.swift`)}`);
+    console.log(`  Android (Compose):    ${path.join(androidDir, `${screen}.kt`)}`);
+    console.log(`  JS (Runtime):         ${path.join(jsDir, `${name}.js`)}`);
     process.exit(0);
   }
 
