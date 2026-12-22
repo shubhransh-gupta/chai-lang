@@ -136,10 +136,25 @@ fn init_project(platform: &str, dir: &str, file_path: Option<&str>) {
             .unwrap();
             fs::write(
                 pkg_dir.join("MainActivity.kt"),
-                format!("package dev.chai.app\n\nimport android.os.Bundle\nimport androidx.activity.ComponentActivity\nimport androidx.activity.compose.setContent\nimport androidx.compose.material3.MaterialTheme\n\nclass MainActivity : ComponentActivity() {{\n    override fun onCreate(savedInstanceState: Bundle?) {{\n        super.onCreate(savedInstanceState)\n        setContent {{ MaterialTheme {{ {screen}() }} }}\n    }}\n}}\n"),
+                format!("package dev.chai.app\n\nimport android.os.Bundle\nimport androidx.activity.ComponentActivity\nimport androidx.activity.compose.setContent\nimport androidx.compose.material3.MaterialTheme\nimport androidx.compose.material3.Surface\n\nclass MainActivity : ComponentActivity() {{\n    override fun onCreate(savedInstanceState: Bundle?) {{\n        super.onCreate(savedInstanceState)\n        setContent {{ MaterialTheme {{ Surface {{ {screen}() }} }} }}\n    }}\n}}\n"),
             )
             .unwrap();
-            println!("Scaffolded Android Jetpack Compose project at {}", root.display());
+            fs::write(
+                root.join("settings.gradle.kts"),
+                "pluginManagement {\n    repositories { google(); mavenCentral(); gradlePluginPortal() }\n}\ndependencyResolutionManagement {\n    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)\n    repositories { google(); mavenCentral() }\n}\nrootProject.name = \"ChaiApp\"\ninclude(\":app\")\n",
+            )
+            .unwrap();
+            fs::write(
+                root.join("app/build.gradle.kts"),
+                "plugins {\n    id(\"com.android.application\") version \"8.5.0\"\n    id(\"org.jetbrains.kotlin.android\") version \"2.0.0\"\n    id(\"org.jetbrains.kotlin.plugin.compose\") version \"2.0.0\"\n}\n\nandroid {\n    namespace = \"dev.chai.app\"\n    compileSdk = 35\n\n    defaultConfig {\n        applicationId = \"dev.chai.app\"\n        minSdk = 24\n        targetSdk = 35\n        versionCode = 1\n        versionName = \"0.2.0\"\n    }\n\n    buildFeatures { compose = true }\n    compileOptions {\n        sourceCompatibility = JavaVersion.VERSION_17\n        targetCompatibility = JavaVersion.VERSION_17\n    }\n    kotlinOptions { jvmTarget = \"17\" }\n}\n\ndependencies {\n    implementation(platform(\"androidx.compose:compose-bom:2024.09.00\"))\n    implementation(\"androidx.activity:activity-compose:1.9.2\")\n    implementation(\"androidx.compose.material3:material3\")\n    implementation(\"androidx.compose.ui:ui\")\n}\n",
+            )
+            .unwrap();
+            fs::write(
+                root.join("app/src/main/AndroidManifest.xml"),
+                "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\">\n    <application android:label=\"ChaiApp\">\n        <activity android:name=\".MainActivity\" android:exported=\"true\">\n            <intent-filter>\n                <action android:name=\"android.intent.action.MAIN\" />\n                <category android:name=\"android.intent.category.LAUNCHER\" />\n            </intent-filter>\n        </activity>\n    </application>\n</manifest>\n",
+            )
+            .unwrap();
+            println!("Scaffolded complete Android Gradle project at {}", root.display());
         }
         _ => {
             eprintln!("Unknown platform '{platform}'. Use: ios or android");
