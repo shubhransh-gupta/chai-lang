@@ -3,56 +3,63 @@
 </p>
 
 <p align="center">
-  <a href="https://shubhransh-gupta.github.io/chai-lang/"><img src="https://img.shields.io/badge/Website-Live_Site-e07b39?style=flat-square" alt="Website" /></a>
-  <a href="https://shubhransh-gupta.github.io/chai-lang/docs.html"><img src="https://img.shields.io/badge/Docs-Full_Guide-d4a359?style=flat-square" alt="Full Documentation" /></a>
-  <a href="chai-rs/"><img src="https://img.shields.io/badge/Compiler-Rust-1e1510?style=flat-square" alt="Rust Compiler" /></a>
+  <a href="https://github.com/shubhransh-gupta/chai-lang/releases/tag/v0.5.0"><img src="https://img.shields.io/badge/Release-v0.5.0-e07b39?style=flat-square" alt="Release v0.5.0" /></a>
+  <a href="https://shubhransh-gupta.github.io/chai-lang/"><img src="https://img.shields.io/badge/Website-Live_Site-d4a359?style=flat-square" alt="Website" /></a>
+  <a href="https://shubhransh-gupta.github.io/chai-lang/playground.html"><img src="https://img.shields.io/badge/Playground-Try_in_Browser-86c79a?style=flat-square" alt="Playground" /></a>
   <a href="https://github.com/shubhransh-gupta/chai-lang/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/shubhransh-gupta/chai-lang/ci.yml?style=flat-square&label=CI" alt="CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-22c55e?style=flat-square" alt="MIT License" /></a>
 </p>
 
 <p align="center">
   ☕ <strong>Ek garma-garam, compiled, everyday Hinglish programming language.</strong><br/>
-  Write clean <code>.chai</code> files once — Chai's native Rust compiler builds them into <strong>native binaries</strong>, <strong>iOS (Xcode / SwiftUI)</strong>, <strong>Android (Gradle / Jetpack Compose)</strong>, and <strong>Web apps</strong>.
+  Write clean <code>.chai</code> files once — Chai's zero-dependency Rust compiler builds them into <strong>native binaries</strong>, <strong>iOS (SwiftUI)</strong>, <strong>Android (Jetpack Compose)</strong>, <strong>Web (Wasm + ChaiUI)</strong>, and <strong>high-speed HTTP/JSON-RPC servers</strong>.
 </p>
 
 <p align="center">
-  <a href="https://shubhransh-gupta.github.io/chai-lang/">Website</a> &nbsp;·&nbsp;
+  <a href="https://shubhransh-gupta.github.io/chai-lang/#download">Download v0.5.0</a> &nbsp;·&nbsp;
+  <a href="https://shubhransh-gupta.github.io/chai-lang/playground.html">Playground</a> &nbsp;·&nbsp;
   <a href="https://shubhransh-gupta.github.io/chai-lang/docs.html">Full Docs</a> &nbsp;·&nbsp;
-  <a href="samples/">.chai Sample Apps</a> &nbsp;·&nbsp;
-  <a href="specs/">Agent .md Specs</a> &nbsp;·&nbsp;
+  <a href="samples/chai-tapri/">ChaiTapri Demo</a> &nbsp;·&nbsp;
   <a href="docs/daily/INDEX.md">Daily Chai Journal</a>
 </p>
 
 ---
 
-## ☕ How Chai Works
+## 🚀 Download & Install (`v0.5.0`)
 
-```text
-  Your App (written in .chai files)
-              │
-              ▼
-  Chai Compiler (chai-rs — written in Rust)
-              │
-   ┌──────────┼──────────┬──────────┐
-   ▼          ▼          ▼          ▼
- Native     iOS        Android     Web / LLM
- Binary   (Xcode)     (Gradle)      Backend
-```
+| Method | Platform | Command / Link |
+| --- | --- | --- |
+| **curl** | macOS `arm64`, Linux `x86_64` | `curl -fsSL https://raw.githubusercontent.com/shubhransh-gupta/chai-lang/release/scripts/install.sh \| bash` |
+| **Homebrew** | macOS `arm64` | `brew install --formula https://raw.githubusercontent.com/shubhransh-gupta/chai-lang/release/packaging/homebrew/chai.rb` |
+| **GitHub Packages** | Node / CLI | `npm install @shubhransh-gupta/chai-lang@0.5.0 --registry=https://npm.pkg.github.com` |
+| **Direct Binary** | macOS `arm64` (281 KB) | [`chai-macos-arm64.tar.gz`](https://github.com/shubhransh-gupta/chai-lang/releases/download/v0.5.0/chai-macos-arm64.tar.gz) |
+| **Direct Binary** | Linux `x86_64` (304 KB) | [`chai-linux-x86_64.tar.gz`](https://github.com/shubhransh-gupta/chai-lang/releases/download/v0.5.0/chai-linux-x86_64.tar.gz) |
+| **Direct Binary** | Windows `x86_64` (252 KB) | [`chai-windows-x86_64.zip`](https://github.com/shubhransh-gupta/chai-lang/releases/download/v0.5.0/chai-windows-x86_64.zip) |
 
-You **write `.chai` source files** — never Swift or Kotlin by hand. The compiler automatically translates your `.chai` app into the native project for whichever platform you pick.
+All release assets live on **[Releases → v0.5.0](https://github.com/shubhransh-gupta/chai-lang/releases/tag/v0.5.0)**.
 
 ---
 
-## 🔥 Language Highlights
+## ⚡ Why Chai v0.5.0 Stands Out
 
-- **☕ Everyday Hinglish syntax** — Natural words like `pakka`, `badlo`, `kaam`, `agar`, `warna`, `wapas`, `likho`.
-- **⚡ Native Rust compiler (`chai-rs/`)** — Zero external crates, tiny **444 KB** release binary.
-- **🧹 ARC & clean memory** — `kamzor` (weak), `binaMalik` (unowned), and `aakhir` (defer cleanup).
-- **🧵 Concurrency & GCD** — `saath kaam` (`async`) and `intezar` (`await`) with Dispatch/GCD support.
-- **🛡️ Optionals & safety** — `Text?`, `khali`, `??`, `?.`, and `pakkaDekh` early-exit checks.
-- **📱 Declarative cross-platform UI** — `parda` & `dikhao` compile directly to iOS, Android, and Web UI.
-- **🤖 Agent-friendly `.md` specs** — Describe a feature in Markdown (`specs/`) and run `chai agent` with **Anthropic, OpenAI, OpenRouter, Gemini, local/offline models (Ollama / LM Studio)**, or zero-key fallback.
-- **🫖 LLM-ready backend** — Built-in `puchho(prompt)` async helper inside `server` blocks.
+- **☕ Everyday Hinglish syntax** — `pakka`, `badlo`, `kaam`, `agar`, `warna`, `wapas`, `likho`, `parda`, `dikhao`.
+- **🦀 Zero-dependency Rust stack** — Three native crates: `chai-rs` (compiler), `chaiserver-rs` (HTTP/JSON-RPC 2.0 server), and `chai-wasm` (WebAssembly signal engine).
+- **💬 Friendly Hinglish diagnostics** — Reassigning a `pakka` constant tells you: *"Arre! immutable 'pakka' constant 'x' ko dobara assign nahi kar sakte — Kya aap 'badlo x' likhna chahte the?"*
+- **🧠 Pure-Rust LSP (`chai lsp`)** — Built-in stdio JSON-RPC 2.0 Language Server with live diagnostics and Hinglish keyword completion.
+- **📦 Lightweight package manager (`chai pkg`)** — Initialize `chai.toml` manifests and inspect dependencies with zero external tooling.
+- **🌐 Try without installing** — Interactive **[Browser Playground](https://shubhransh-gupta.github.io/chai-lang/playground.html)** with live **Run / Swift / Kotlin / AST** tabs.
+- **🧹 ARC, Concurrency & Safety** — `kamzor` (weak), `binaMalik` (unowned), `aakhir` (defer), `saath kaam` / `intezar` (async/await), optionals (`Text?`, `khali`, `??`, `pakkaDekh`).
+- **📄 Compile-time `.md` specs** — Turn Markdown specs into `.chai`, Swift, Kotlin, or IR via `chai md` (zero AI cost) or `chai agent` with Anthropic, OpenAI, OpenRouter, Gemini, or local/offline models.
+
+### Measured Benchmarks (Apple Silicon)
+
+| Metric | Result |
+| --- | --- |
+| `chai-macos-arm64.tar.gz` release archive | **281 KB** |
+| `ChaiServer` keep-alive throughput (1,000 req, 20 concurrent) | **15,178 req/sec** (`p50 1.07 ms`, `p95 1.55 ms`) |
+| Live `.chai` docs bundle (`site/chai-live-docs.html`) | **16.07 KB raw / 5.10 KB gzip** |
+| `fib(35)` native binary (`-O`) vs Node VM | **5.1× faster** (`0.33s` vs `1.69s`) |
+| Cached rebuild (`.chai-cache/`) | **0.00s** |
 
 ---
 
@@ -89,50 +96,30 @@ parda ChaiCounter {
 
 ---
 
-## 📱 `.chai`-First Sample Apps (iOS & Android)
+## 🧰 CLI Cheat Sheet
 
-Every sample project is written **100% in `.chai` files** — run `./build.sh` inside the folder and the Chai compiler generates the full Xcode (iOS) or Gradle (Android) project automatically!
-
-| Sample Project | Source `.chai` Files | How to Build |
-| --- | --- | --- |
-| **iOS App** ([`samples/ios-chai-counter/`](samples/ios-chai-counter/)) | `app/Models.chai`, `app/ChaiCounter.chai` | `cd samples/ios-chai-counter && ./build.sh` → generates Xcode SwiftUI app in `build/` |
-| **Android App** ([`samples/android-chai-counter/`](samples/android-chai-counter/)) | `app/Models.chai`, `app/ChaiCounter.chai` | `cd samples/android-chai-counter && ./build.sh` → generates Android Gradle Compose app in `build/` |
+```bash
+chai check <file.chai>                         # Syntax & Hinglish type diagnostics
+chai ir <file.chai>                            # Optimized Chai IR + stats
+chai md <spec.md> [-t chai|swift|kotlin|ir]    # Compile Markdown specs directly
+chai build <file.chai> -t <swift|kotlin|ast>   # Transpile to target platform
+chai compile <file.chai> [-o <binary>]         # Native machine-code binary (cached)
+chai init <ios|android> <dir> [file.chai]      # Scaffold Xcode or Android Gradle project
+chai lsp                                       # Start stdio JSON-RPC 2.0 Language Server
+chai pkg init|list [name]                      # Manage chai.toml manifest
+```
 
 ---
 
-## 🚀 Install Chai (`v0.5.0`)
+## 📱 Flagship & `.chai`-First Sample Apps
 
-```bash
-# 1. One-line curl installer (macOS arm64 & Linux x86_64)
-curl -fsSL https://raw.githubusercontent.com/shubhransh-gupta/chai-lang/release/scripts/install.sh | bash
+Every sample is written in pure **`.chai`** — never Swift or Kotlin by hand.
 
-# 2. Homebrew (macOS)
-brew install --formula https://raw.githubusercontent.com/shubhransh-gupta/chai-lang/release/packaging/homebrew/chai.rb
-
-# 3. Direct download from GitHub Releases (macOS arm64, Linux x86_64, Windows x86_64)
-#    https://github.com/shubhransh-gupta/chai-lang/releases/tag/v0.5.0
-tar -xzf chai-macos-arm64.tar.gz
-sudo mv chai /usr/local/bin/chai
-```
-
-## 🚀 Getting Started
-
-```bash
-# Build the native Rust compiler
-cd chai-rs
-cargo test
-cargo build --release
-
-# Check & compile a .chai file to a native binary
-./target/release/chai check   ../examples/hello.chai
-./target/release/chai compile ../examples/concurrency.chai -o ../dist/concurrency
-
-# Or build straight from any .chai-first sample app
-cd ../samples/ios-chai-counter && ./build.sh
-```
-
-> Want to run `.chai` files instantly without Rust installed? The zero-dependency Node CLI also works:
-> `node src/cli.js run examples/hello.chai`
+| Sample Project | What It Shows | How to Build |
+| --- | --- | --- |
+| **[ChaiTapri](samples/chai-tapri/)** | Mini Swiggy/Zomato-style ordering app (`Models.chai`, `TapriApp.chai`, `backend/api.chai`, `chai.toml`) | `cd samples/chai-tapri && ./build.sh` |
+| **[iOS Counter](samples/ios-chai-counter/)** | Declarative iOS SwiftUI app generated from `.chai` | `cd samples/ios-chai-counter && ./build.sh` |
+| **[Android Counter](samples/android-chai-counter/)** | Declarative Android Jetpack Compose app generated from `.chai` | `cd samples/android-chai-counter && ./build.sh` |
 
 ---
 
@@ -143,9 +130,6 @@ cd ../samples/ios-chai-counter && ./build.sh
 npm install -g @vscode/vsce
 cd vscode-chai && vsce package
 code --install-extension chai-lang-0.1.0.vsix
-
-# Publish live to VS Code Marketplace (requires publisher PAT)
-vsce login chai-lang && vsce publish
 ```
 
 ### GitHub Action (`action.yml`)
@@ -160,13 +144,13 @@ vsce login chai-lang && vsce publish
 
 ---
 
-## 📚 Documentation & Daily Brew
+## 📚 Documentation
 
-- **[Full Website Documentation](https://shubhransh-gupta.github.io/chai-lang/docs.html)** — Simple English, wider layout, visual diagrams, complete examples
-- **[ChaiUI APIs (Website)](https://shubhransh-gupta.github.io/chai-lang/chaiui.html)** — Pure Hinglish UI, lifecycle, Pub/Sub & storage across iOS, Android & Web
-- **[Deep-Dive Guide (Website)](https://shubhransh-gupta.github.io/chai-lang/deep-dive.html)** — Web, Backend, RPC, iOS, Android, Compile-Time `.md` & Chai 2040
-- **[Chai 2040 Features](docs/CHAI_2040_FEATURES.md)** & **[Hinglish API Map](docs/HINGLISH_API_MAP.md)**
-- **[Language Cheat Sheet](docs/LANGUAGE_GUIDE.md)** — Keyword reference table
+- **[Interactive Playground](https://shubhransh-gupta.github.io/chai-lang/playground.html)** — Run `.chai` & inspect Swift/Kotlin/AST in browser
+- **[Full Website Documentation](https://shubhransh-gupta.github.io/chai-lang/docs.html)** — Simple English, visual diagrams, complete examples
+- **[ChaiUI Complete Kit](https://shubhransh-gupta.github.io/chai-lang/chaiui.html)** — 40+ cross-platform Hinglish UI components & APIs
+- **[Deep-Dive Guide](https://shubhransh-gupta.github.io/chai-lang/deep-dive.html)** — Web, Backend, RPC, iOS, Android, Compile-Time `.md` & Chai 2040
+- **[Chai 2040 Features](docs/CHAI_2040_FEATURES.md)** & **[Enterprise Scale Blueprint](docs/ENTERPRISE_SCALE_BLUEPRINT.md)**
 - **[Daily Chai Journal](docs/daily/INDEX.md)** — Brewed daily via Helios & Gemini AI
 
 ## ☕ Credits
