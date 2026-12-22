@@ -1,0 +1,11 @@
+# Helios configuration for Chai (.chai) daily documentation cadence
+author: "shubhransh-gupta"
+timezone: "Asia/Kolkata"
+log_dir: "docs/daily"
+topics:
+  - swift
+  - kotlin
+  - compiler
+  - programming-languages
+  - india
+max_items: 5
