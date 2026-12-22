@@ -205,20 +205,33 @@ export function generateSwift(ast) {
   function emitUIExpr(expr) {
     if (expr.type === 'CallExpr' && expr.callee.type === 'Identifier') {
       const name = expr.callee.name;
-      const viewMap = { uparNeeche: 'VStack', aajuBaju: 'HStack', dabba: 'VStack', text: 'Text', button: 'Button' };
-      if (name === 'uparNeeche' || name === 'aajuBaju' || name === 'dabba') {
+      const stackMap = {
+        uparNeeche: 'VStack', aajuBaju: 'HStack', dabba: 'VStack',
+        container: 'VStack', hero: 'VStack', navbar: 'HStack',
+        tabRow: 'HStack', codeWindow: 'VStack', grid: 'LazyVGrid(columns: [GridItem(.adaptive(minimum: 260))])',
+        card: 'VStack', section: 'VStack', footer: 'VStack',
+      };
+      if (stackMap[name]) {
         indent++;
         const inner = expr.trailingClosure
           ? expr.trailingClosure.body.statements.map((s) => `${pad()}${emitUIStmt(s)}`).join('\n')
           : '';
         indent--;
-        return `${viewMap[name]} {\n${inner}\n${pad()}}`;
+        return `${stackMap[name]} {\n${inner}\n${pad()}}`;
       }
-      if (name === 'text') {
+      if (['text', 'badge', 'title', 'heading', 'subtitle', 'codeBlock'].includes(name)) {
         const arg = expr.args[0] ? emitExpr(expr.args[0].value) : '""';
+        if (name === 'title') return `Text(${arg}).font(.largeTitle)`;
+        if (name === 'heading') return `Text(${arg}).font(.title2)`;
+        if (name === 'codeBlock') return `Text(${arg}).font(.system(.body, design: .monospaced))`;
         return `Text(${arg})`;
       }
-      if (name === 'button') {
+      if (name === 'link') {
+        const label = expr.args[0] ? emitExpr(expr.args[0].value) : '""';
+        const href = expr.args[1] ? emitExpr(expr.args[1].value) : '"https://github.com/shubhransh-gupta/chai-lang"';
+        return `Link(${label}, destination: URL(string: ${href})!)`;
+      }
+      if (name === 'button' || name === 'tabButton') {
         const label = expr.args[0] ? emitExpr(expr.args[0].value) : '"Button"';
         const body = expr.trailingClosure ? emitBlock(expr.trailingClosure.body) : '{}';
         return `Button(${label}) ${body}`;

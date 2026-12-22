@@ -44,6 +44,25 @@ jobs:
           cargo test
           cargo build --release
 
+  chai-wasm:
+    name: WebAssembly Engine (chai-wasm)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust + wasm32 target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Test & build wasm32 binary
+        working-directory: chai-wasm
+        run: |
+          cargo test
+          cargo build --target wasm32-unknown-unknown --release
+          ls -lh target/wasm32-unknown-unknown/release/chai_wasm.wasm
+
   tooling-tests:
     name: Tooling & Sample Tests
     runs-on: macos-latest

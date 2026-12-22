@@ -3,56 +3,145 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'; base-uri 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>chai-docs-app</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; }
+    :root {
+      --bg: #140e0a;
+      --surface: #1e1510;
+      --code-bg: #0d0906;
+      --border: rgba(244, 189, 130, 0.14);
+      --border-strong: rgba(244, 189, 130, 0.32);
+      --text: #f7efe6;
+      --muted: #b8a390;
+      --chai: #e07b39;
+      --chai-hover: #eb8c4c;
+      --cardamom: #d4a359;
+      --cream: #fff4e6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-      padding: 24px;
-      background: #0f172a;
-      color: #f8fafc;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
-    .badge {
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #ff9f6e;
-      background: rgba(255, 107, 53, 0.14);
-      padding: 4px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 107, 53, 0.35);
+    .chai-container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .chai-nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 24px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 16px;
     }
-    #app {
-      min-width: 280px;
-      padding: 28px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      text-align: center;
+    .chai-logo {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 28px; color: var(--cream); text-decoration: none;
+      letter-spacing: -0.01em; display: inline-flex; align-items: baseline; gap: 8px;
     }
+    .chai-logo span { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: var(--chai); }
+    .chai-nav-links { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+    .chai-link {
+      color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500;
+      transition: color 0.15s ease;
+    }
+    .chai-link:hover { color: var(--cream); }
+    .chai-hero { padding: 72px 0 48px; text-align: center; }
+    .chai-eyebrow {
+      display: inline-block; font-size: 12px; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--cardamom); padding: 6px 14px; border-radius: 999px;
+      border: 1px solid var(--border); background: rgba(212, 163, 89, 0.08);
+      margin-bottom: 22px;
+    }
+    .chai-title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(42px, 6.5vw, 72px);
+      line-height: 1.06; font-weight: 400; color: var(--cream);
+      max-width: 820px; margin: 0 auto 20px;
+    }
+    .chai-heading {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(28px, 4vw, 38px);
+      line-height: 1.15; font-weight: 400; color: var(--cream);
+      margin-bottom: 12px;
+    }
+    .chai-subtitle {
+      color: var(--muted); font-size: 18px; max-width: 660px;
+      margin: 0 auto 28px;
+    }
+    .chai-text { color: var(--muted); font-size: 14.5px; line-height: 1.65; }
+    .chai-vstack { display: flex; flex-direction: column; gap: 12px; }
+    .chai-hstack { display: flex; flex-direction: row; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; }
+    .chai-code-window {
+      margin: 36px auto 0; max-width: 880px; text-align: left;
+      background: var(--code-bg); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .chai-tabs {
+      display: flex; gap: 6px; padding: 12px 14px; flex-wrap: wrap;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+    }
+    .chai-tab {
+      background: transparent; border: 1px solid transparent; color: var(--muted);
+      font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12.5px;
+      padding: 7px 14px; border-radius: 7px; cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .chai-tab:hover { color: var(--cream); background: rgba(255, 255, 255, 0.04); }
+    .chai-tab.active {
+      background: rgba(224, 123, 57, 0.18); color: var(--cream);
+      border-color: rgba(224, 123, 57, 0.4);
+    }
+    .chai-pre {
+      padding: 24px; overflow-x: auto; white-space: pre-wrap; word-break: break-word;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13.5px; line-height: 1.7; color: #f3e6d8;
+    }
+    .chai-section { padding: 64px 0; border-top: 1px solid var(--border); }
+    .chai-section > .chai-heading { text-align: center; margin-bottom: 36px; }
+    .chai-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px; text-align: left;
+    }
+    .chai-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px;
+      display: flex; flex-direction: column; gap: 8px;
+      transition: border-color 0.15s ease;
+    }
+    .chai-card:hover { border-color: var(--border-strong); }
+    .chai-card .chai-heading { font-size: 24px; margin-bottom: 4px; }
+    .chai-btn {
+      padding: 12px 24px; border-radius: 10px; font-size: 15px; font-weight: 600;
+      cursor: pointer; border: 1px solid transparent;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .chai-btn-primary { background: var(--chai); color: #140e0a; }
+    .chai-btn-primary:hover { transform: translateY(-1px); background: var(--chai-hover); }
+    .chai-btn-secondary { background: var(--surface); color: var(--cream); border-color: var(--border); }
+    .chai-btn-secondary:hover { border-color: var(--border-strong); }
+    .chai-footer {
+      padding: 36px 0; border-top: 1px solid var(--border);
+      text-align: center; color: var(--muted); font-size: 14px;
+      display: flex; flex-direction: column; gap: 10px; align-items: center;
+    }
+    .chai-footer .chai-hstack { gap: 18px; }
     #console {
-      width: min(640px, 100%);
-      padding: 16px;
-      border-radius: 12px;
-      background: #020617;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 13px;
-      color: #a7f3d0;
-      white-space: pre-wrap;
-      min-height: 48px;
+      max-width: 880px; margin: 24px auto 40px; padding: 16px 20px;
+      border-radius: 12px; background: var(--code-bg);
+      border: 1px solid var(--border);
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 13px; color: #9bc19a; white-space: pre-wrap;
     }
   </style>
 </head>
 <body>
-  <div class="badge">Built with Chai (.chai) — Hinglish Language</div>
   <div id="app"></div>
   <pre id="console"></pre>
   <script>
@@ -83,48 +172,96 @@ const __boliUI = {
   triggerRerun() { if (this.__rerun) this.__rerun(); },
   root(el) { this.__container = el; return document.createDocumentFragment(); },
   append(node) { if (this.__container && node) this.__container.appendChild(node); },
-  uparNeeche(children) {
-    const d = document.createElement('div');
-    d.style.display = 'flex'; d.style.flexDirection = 'column'; d.style.gap = '12px'; d.style.alignItems = 'center';
-    children.filter(Boolean).forEach(c => d.appendChild(c));
-    return d;
+  __el(tag, cls, children) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (children) children.filter(Boolean).forEach(c => el.appendChild(c));
+    return el;
   },
-  aajuBaju(children) {
-    const d = document.createElement('div');
-    d.style.display = 'flex'; d.style.flexDirection = 'row'; d.style.gap = '12px'; d.style.alignItems = 'center';
-    children.filter(Boolean).forEach(c => d.appendChild(c));
-    return d;
+  container(children) { return this.__el('div', 'chai-container', children); },
+  navbar(brand, ext, children) {
+    const nav = this.__el('nav', 'chai-nav');
+    const logo = this.__el('a', 'chai-logo');
+    logo.href = 'index.html';
+    logo.textContent = String(brand);
+    const span = document.createElement('span');
+    span.textContent = String(ext);
+    logo.appendChild(span);
+    const links = this.__el('div', 'chai-nav-links', children);
+    nav.appendChild(logo);
+    nav.appendChild(links);
+    return nav;
   },
-  dabba(children) {
-    const d = document.createElement('div');
-    d.style.padding = '16px'; d.style.borderRadius = '12px'; d.style.background = 'rgba(255,255,255,0.06)';
-    children.filter(Boolean).forEach(c => d.appendChild(c));
-    return d;
+  hero(children) { return this.__el('section', 'chai-hero', children); },
+  section(children) { return this.__el('section', 'chai-section', children); },
+  footer(children) { return this.__el('footer', 'chai-footer', children); },
+  tabRow(children) { return this.__el('div', 'chai-tabs', children); },
+  codeWindow(children) { return this.__el('div', 'chai-code-window', children); },
+  grid(children) { return this.__el('div', 'chai-grid', children); },
+  card(children) { return this.__el('div', 'chai-card', children); },
+  uparNeeche(children) { return this.__el('div', 'chai-vstack', children); },
+  aajuBaju(children) { return this.__el('div', 'chai-hstack', children); },
+  dabba(children) { return this.__el('div', 'chai-card', children); },
+  badge(content) {
+    const el = this.__el('div', 'chai-eyebrow');
+    el.textContent = String(content);
+    return el;
+  },
+  title(content) {
+    const el = this.__el('h1', 'chai-title');
+    el.textContent = String(content);
+    return el;
+  },
+  heading(content) {
+    const el = this.__el('h2', 'chai-heading');
+    el.textContent = String(content);
+    return el;
+  },
+  subtitle(content) {
+    const el = this.__el('p', 'chai-subtitle');
+    el.textContent = String(content);
+    return el;
   },
   text(content) {
-    const p = document.createElement('p');
-    p.textContent = String(content);
-    p.style.margin = '0'; p.style.fontSize = '18px';
-    return p;
+    const el = this.__el('p', 'chai-text');
+    el.textContent = String(content);
+    return el;
   },
-  button(label, onClick) {
-    const b = document.createElement('button');
+  codeBlock(content) {
+    const pre = this.__el('pre', 'chai-pre');
+    pre.textContent = String(content);
+    return pre;
+  },
+  link(label, href) {
+    const a = this.__el('a', 'chai-link');
+    a.href = String(href);
+    a.textContent = String(label);
+    return a;
+  },
+  tabButton(label, isActive, onClick) {
+    const b = this.__el('button', isActive ? 'chai-tab active' : 'chai-tab');
+    b.type = 'button';
     b.textContent = String(label);
-    b.style.padding = '10px 20px'; b.style.borderRadius = '10px'; b.style.border = 'none';
-    b.style.background = '#ff6b35'; b.style.color = '#fff'; b.style.fontWeight = '600'; b.style.cursor = 'pointer';
+    b.addEventListener('click', onClick);
+    return b;
+  },
+  button(label, onClick, variant = 'primary') {
+    const b = this.__el('button', variant === 'secondary' ? 'chai-btn chai-btn-secondary' : 'chai-btn chai-btn-primary');
+    b.type = 'button';
+    b.textContent = String(label);
     b.addEventListener('click', onClick);
     return b;
   }
 };
 
 function ChaiLiveDocs(__mountEl) {
-  let heading = "1. Variables & Optionals";
-  let line1 = "pakka naam: Text = \"Shubhransh\"  (constant)";
-  let line2 = "badlo cups: Int = 2  (mutable)";
-  let line3 = "badlo nick: Text? = khali  (optional with ??)";
+  let activeTab = 1;
+  let docTitle = "Variables, Constants & Optionals";
+  let docNote = "Immutable by default with pakka, mutable with badlo, and null-safe optionals via ? and ??.";
+  let snippet = "pakka naam: Text = \"Shubhransh\"\nbadlo cups: Int = 2\nbadlo nick: Text? = khali\n\nlikho(\"Namaste \\(nick ?? naam)!\")\nlikho(\"Order: \\(cups) cutting chai\")";
   function __render() {
     const __root = __boliUI.root(__mountEl);
-    __boliUI.append(__boliUI.uparNeeche([__boliUI.text("Chai (.chai) — Interactive Live Docs"), __boliUI.text("This entire page was written & compiled from site/chai-docs-app.chai!"), __boliUI.aajuBaju([__boliUI.button("1. Variables", () => { heading = "1. Variables & Optionals"; line1 = "pakka naam: Text = \"Shubhransh\"  (constant)"; line2 = "badlo cups: Int = 2  (mutable)"; line3 = "badlo nick: Text? = khali  (optional with ??)"; __boliUI.triggerRerun(); }), __boliUI.button("2. ARC & Safety", () => { heading = "2. ARC, Defer & Guard"; line1 = "kamzor badlo owner: Person? = khali  (ARC weak)"; line2 = "aakhir { likho(\"Counter saaf!\") }  (defer cleanup)"; line3 = "pakkaDekh cups > 0 warna { wapas }  (guard)"; __boliUI.triggerRerun(); }), __boliUI.button("3. ChaiUI", () => { heading = "3. ChaiUI Framework"; line1 = "ChaiUparNeeche / ChaiAajuBaju / ChaiCard"; line2 = "ChaiPublisher: suno() + bhejo()  (Pub/Sub)"; line3 = "rakhoData() + laoData()  (Local Storage)"; __boliUI.triggerRerun(); }), __boliUI.button("4. AI & Backend", () => { heading = "4. Backend & Multi-Provider Agents"; line1 = "server(3000) { rasta GET \"/ask\"(req) { ... } }"; line2 = "Anthropic, OpenAI, OpenRouter, Gemini, Ollama/LM Studio"; line3 = "Zero-key offline fallback included"; __boliUI.triggerRerun(); })]), __boliUI.dabba([__boliUI.uparNeeche([__boliUI.text(heading), __boliUI.text(line1), __boliUI.text(line2), __boliUI.text(line3)])])]));
+    __boliUI.append(__boliUI.container([__boliUI.navbar("Chai", ".chai", [__boliUI.link("Home", "index.html"), __boliUI.link("Docs", "docs.html"), __boliUI.link("ChaiUI", "chaiui.html"), __boliUI.link("Deep Dive", "deep-dive.html"), __boliUI.link("GitHub", "https://github.com/shubhransh-gupta/chai-lang")]), __boliUI.hero([__boliUI.badge("Compiled from site/chai-docs-app.chai • Zero Hand-Written HTML"), __boliUI.title("Interactive Live Docs, built in Chai."), __boliUI.subtitle("Every navbar, tab, card, and code window on this page is declared in everyday Hinglish and compiled straight by Chai's own compiler."), __boliUI.codeWindow([__boliUI.tabRow([__boliUI.tabButton("variables.chai", (activeTab == 1), () => { activeTab = 1; docTitle = "Variables, Constants & Optionals"; docNote = "Immutable by default with pakka, mutable with badlo, and null-safe optionals via ? and ??."; snippet = "pakka naam: Text = \"Shubhransh\"\nbadlo cups: Int = 2\nbadlo nick: Text? = khali\n\nlikho(\"Namaste \\(nick ?? naam)!\")\nlikho(\"Order: \\(cups) cutting chai\")"; __boliUI.triggerRerun(); }), __boliUI.tabButton("arc_safety.chai", (activeTab == 2), () => { activeTab = 2; docTitle = "ARC, Defer & Guard Safety"; docNote = "Break reference cycles with kamzor (weak), guarantee cleanup with aakhir (defer), and exit early with pakkaDekh (guard)."; snippet = "class Cup {\n    pakka flavour: Text\n    kamzor badlo owner: Person? = khali\n}\n\nkaam serveChai(cups: Int) {\n    aakhir { likho(\"Counter saaf ho gaya!\") }\n    pakkaDekh cups > 0 warna { wapas }\n    likho(\"\\(cups) Masala Chai ready!\")\n}"; __boliUI.triggerRerun(); }), __boliUI.tabButton("concurrency.chai", (activeTab == 3), () => { activeTab = 3; docTitle = "Structured Concurrency"; docNote = "Write clean async/await with saath kaam and intezar, backed by native Dispatch/GCD threads."; snippet = "saath kaam fetchMenu() -> Text {\n    wapas \"Masala, Adrak, Cutting Chai\"\n}\n\nsaath kaam showMenu() {\n    pakka menu = intezar fetchMenu()\n    likho(\"Aaj ka menu: \\(menu)\")\n}"; __boliUI.triggerRerun(); }), __boliUI.tabButton("chai_ui.chai", (activeTab == 4), () => { activeTab = 4; docTitle = "Declarative UI Design System"; docNote = "Build marketing-grade web apps, SwiftUI views, and Jetpack Compose screens from the same parda declaration."; snippet = "parda HomeScreen {\n    badlo cups: Int = 0\n    dikhao {\n        container {\n            hero {\n                badge(\"Made for India\")\n                title(\"Hello from Chai\")\n                button(\"Ek aur Chai!\") { cups = cups + 1 }\n            }\n        }\n    }\n}"; __boliUI.triggerRerun(); }), __boliUI.tabButton("server_llm.chai", (activeTab == 5), () => { activeTab = 5; docTitle = "ChaiServer & Built-in LLM Helper"; docNote = "Ship HTTP APIs and AI endpoints in a few lines with server, rasta, and intezar puchho(prompt)."; snippet = "server(3000) {\n    rasta GET \"/ask\"(req) {\n        pakka sawal = req.query.q ?? \"Chai kya hai?\"\n        pakka jawab = intezar puchho(sawal)\n        wapas [\"sawal\": sawal, \"jawab\": jawab]\n    }\n}"; __boliUI.triggerRerun(); }), __boliUI.tabButton("agent_spec.md", (activeTab == 6), () => { activeTab = 6; docTitle = "Agent-Friendly .md Specs"; docNote = "Classify any feature in Markdown and run chai agent to generate .chai, SwiftUI, Compose, and HTML."; snippet = "---\ntitle: Profile Screen\nclassification: ui\ntargets: [swift, kotlin, html]\n---\n\n# Profile Screen\n## Fields\n- naam: Text = \"Shubhransh\"\n- chaiCups: Int = 42"; __boliUI.triggerRerun(); })]), __boliUI.card([__boliUI.heading(docTitle), __boliUI.text(docNote)]), __boliUI.codeBlock(snippet)])]), __boliUI.section([__boliUI.heading("New UI APIs added to Chai for this release"), __boliUI.grid([__boliUI.card([__boliUI.heading("Layout Primitives"), __boliUI.text("container, hero, section, grid, card, tabRow, codeWindow, navbar, and footer now compile natively to Web, SwiftUI, and Jetpack Compose."), __boliUI.link("Explore ChaiUI docs →", "chaiui.html")]), __boliUI.card([__boliUI.heading("Editorial Typography"), __boliUI.text("badge, title, heading, subtitle, codeBlock, and link give Chai apps a cohesive marketing-grade visual hierarchy out of the box."), __boliUI.link("Read full docs →", "docs.html")]), __boliUI.card([__boliUI.heading("Reactive Tabs & Variants"), __boliUI.text("tabButton(label, isActive) highlights the active route/tab automatically, and button supports primary & secondary theme variants."), __boliUI.link("View source on GitHub →", "https://github.com/shubhransh-gupta/chai-lang/blob/release/site/chai-docs-app.chai")])])]), __boliUI.footer([__boliUI.text("Built 100% with Chai (.chai) — Compiled directly into static HTML with zero hand-coded markup."), __boliUI.aajuBaju([__boliUI.link("Marketing Home", "index.html"), __boliUI.link("Full Documentation", "docs.html"), __boliUI.link("Deep Dive", "deep-dive.html"), __boliUI.link("GitHub Repository", "https://github.com/shubhransh-gupta/chai-lang")])])]));
     return __root;
   }
   const __rerun = () => { if (__mountEl) { __mountEl.innerHTML = ''; __mountEl.appendChild(__render()); } };

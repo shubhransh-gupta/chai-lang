@@ -1,49 +1,105 @@
 // Chai Live Docs App — Written 100% in Chai (.chai)!
-// Compiled directly into site/chai-live-docs.html by Chai's own compiler:
-//   npm run build:site
+// Matches the exact design system of site/index.html using Chai's native declarative UI APIs:
+//   container, navbar, hero, badge, title, subtitle, codeWindow, tabRow, tabButton, codeBlock,
+//   section, heading, grid, card, link, footer
+// Rebuild with: npm run build:site
 
 parda ChaiLiveDocs {
-    badlo heading: Text = "1. Variables & Optionals"
-    badlo line1: Text = "pakka naam: Text = \"Shubhransh\"  (constant)"
-    badlo line2: Text = "badlo cups: Int = 2  (mutable)"
-    badlo line3: Text = "badlo nick: Text? = khali  (optional with ??)"
+    badlo activeTab: Int = 1
+    badlo docTitle: Text = "Variables, Constants & Optionals"
+    badlo docNote: Text = "Immutable by default with pakka, mutable with badlo, and null-safe optionals via ? and ??."
+    badlo snippet: Text = "pakka naam: Text = \"Shubhransh\"\nbadlo cups: Int = 2\nbadlo nick: Text? = khali\n\nlikho(\"Namaste \\(nick ?? naam)!\")\nlikho(\"Order: \\(cups) cutting chai\")"
 
     dikhao {
-        uparNeeche {
-            text("Chai (.chai) — Interactive Live Docs")
-            text("This entire page was written & compiled from site/chai-docs-app.chai!")
-            aajuBaju {
-                button("1. Variables") {
-                    heading = "1. Variables & Optionals"
-                    line1 = "pakka naam: Text = \"Shubhransh\"  (constant)"
-                    line2 = "badlo cups: Int = 2  (mutable)"
-                    line3 = "badlo nick: Text? = khali  (optional with ??)"
-                }
-                button("2. ARC & Safety") {
-                    heading = "2. ARC, Defer & Guard"
-                    line1 = "kamzor badlo owner: Person? = khali  (ARC weak)"
-                    line2 = "aakhir { likho(\"Counter saaf!\") }  (defer cleanup)"
-                    line3 = "pakkaDekh cups > 0 warna { wapas }  (guard)"
-                }
-                button("3. ChaiUI") {
-                    heading = "3. ChaiUI Framework"
-                    line1 = "ChaiUparNeeche / ChaiAajuBaju / ChaiCard"
-                    line2 = "ChaiPublisher: suno() + bhejo()  (Pub/Sub)"
-                    line3 = "rakhoData() + laoData()  (Local Storage)"
-                }
-                button("4. AI & Backend") {
-                    heading = "4. Backend & Multi-Provider Agents"
-                    line1 = "server(3000) { rasta GET \"/ask\"(req) { ... } }"
-                    line2 = "Anthropic, OpenAI, OpenRouter, Gemini, Ollama/LM Studio"
-                    line3 = "Zero-key offline fallback included"
+        container {
+            navbar("Chai", ".chai") {
+                link("Home", "index.html")
+                link("Docs", "docs.html")
+                link("ChaiUI", "chaiui.html")
+                link("Deep Dive", "deep-dive.html")
+                link("GitHub", "https://github.com/shubhransh-gupta/chai-lang")
+            }
+
+            hero {
+                badge("Compiled from site/chai-docs-app.chai • Zero Hand-Written HTML")
+                title("Interactive Live Docs, built in Chai.")
+                subtitle("Every navbar, tab, card, and code window on this page is declared in everyday Hinglish and compiled straight by Chai's own compiler.")
+
+                codeWindow {
+                    tabRow {
+                        tabButton("variables.chai", activeTab == 1) {
+                            activeTab = 1
+                            docTitle = "Variables, Constants & Optionals"
+                            docNote = "Immutable by default with pakka, mutable with badlo, and null-safe optionals via ? and ??."
+                            snippet = "pakka naam: Text = \"Shubhransh\"\nbadlo cups: Int = 2\nbadlo nick: Text? = khali\n\nlikho(\"Namaste \\(nick ?? naam)!\")\nlikho(\"Order: \\(cups) cutting chai\")"
+                        }
+                        tabButton("arc_safety.chai", activeTab == 2) {
+                            activeTab = 2
+                            docTitle = "ARC, Defer & Guard Safety"
+                            docNote = "Break reference cycles with kamzor (weak), guarantee cleanup with aakhir (defer), and exit early with pakkaDekh (guard)."
+                            snippet = "class Cup {\n    pakka flavour: Text\n    kamzor badlo owner: Person? = khali\n}\n\nkaam serveChai(cups: Int) {\n    aakhir { likho(\"Counter saaf ho gaya!\") }\n    pakkaDekh cups > 0 warna { wapas }\n    likho(\"\\(cups) Masala Chai ready!\")\n}"
+                        }
+                        tabButton("concurrency.chai", activeTab == 3) {
+                            activeTab = 3
+                            docTitle = "Structured Concurrency"
+                            docNote = "Write clean async/await with saath kaam and intezar, backed by native Dispatch/GCD threads."
+                            snippet = "saath kaam fetchMenu() -> Text {\n    wapas \"Masala, Adrak, Cutting Chai\"\n}\n\nsaath kaam showMenu() {\n    pakka menu = intezar fetchMenu()\n    likho(\"Aaj ka menu: \\(menu)\")\n}"
+                        }
+                        tabButton("chai_ui.chai", activeTab == 4) {
+                            activeTab = 4
+                            docTitle = "Declarative UI Design System"
+                            docNote = "Build marketing-grade web apps, SwiftUI views, and Jetpack Compose screens from the same parda declaration."
+                            snippet = "parda HomeScreen {\n    badlo cups: Int = 0\n    dikhao {\n        container {\n            hero {\n                badge(\"Made for India\")\n                title(\"Hello from Chai\")\n                button(\"Ek aur Chai!\") { cups = cups + 1 }\n            }\n        }\n    }\n}"
+                        }
+                        tabButton("server_llm.chai", activeTab == 5) {
+                            activeTab = 5
+                            docTitle = "ChaiServer & Built-in LLM Helper"
+                            docNote = "Ship HTTP APIs and AI endpoints in a few lines with server, rasta, and intezar puchho(prompt)."
+                            snippet = "server(3000) {\n    rasta GET \"/ask\"(req) {\n        pakka sawal = req.query.q ?? \"Chai kya hai?\"\n        pakka jawab = intezar puchho(sawal)\n        wapas [\"sawal\": sawal, \"jawab\": jawab]\n    }\n}"
+                        }
+                        tabButton("agent_spec.md", activeTab == 6) {
+                            activeTab = 6
+                            docTitle = "Agent-Friendly .md Specs"
+                            docNote = "Classify any feature in Markdown and run chai agent to generate .chai, SwiftUI, Compose, and HTML."
+                            snippet = "---\ntitle: Profile Screen\nclassification: ui\ntargets: [swift, kotlin, html]\n---\n\n# Profile Screen\n## Fields\n- naam: Text = \"Shubhransh\"\n- chaiCups: Int = 42"
+                        }
+                    }
+                    card {
+                        heading(docTitle)
+                        text(docNote)
+                    }
+                    codeBlock(snippet)
                 }
             }
-            dabba {
-                uparNeeche {
-                    text(heading)
-                    text(line1)
-                    text(line2)
-                    text(line3)
+
+            section {
+                heading("New UI APIs added to Chai for this release")
+                grid {
+                    card {
+                        heading("Layout Primitives")
+                        text("container, hero, section, grid, card, tabRow, codeWindow, navbar, and footer now compile natively to Web, SwiftUI, and Jetpack Compose.")
+                        link("Explore ChaiUI docs →", "chaiui.html")
+                    }
+                    card {
+                        heading("Editorial Typography")
+                        text("badge, title, heading, subtitle, codeBlock, and link give Chai apps a cohesive marketing-grade visual hierarchy out of the box.")
+                        link("Read full docs →", "docs.html")
+                    }
+                    card {
+                        heading("Reactive Tabs & Variants")
+                        text("tabButton(label, isActive) highlights the active route/tab automatically, and button supports primary & secondary theme variants.")
+                        link("View source on GitHub →", "https://github.com/shubhransh-gupta/chai-lang/blob/release/site/chai-docs-app.chai")
+                    }
+                }
+            }
+
+            footer {
+                text("Built 100% with Chai (.chai) — Compiled directly into static HTML with zero hand-coded markup.")
+                aajuBaju {
+                    link("Marketing Home", "index.html")
+                    link("Full Documentation", "docs.html")
+                    link("Deep Dive", "deep-dive.html")
+                    link("GitHub Repository", "https://github.com/shubhransh-gupta/chai-lang")
                 }
             }
         }
