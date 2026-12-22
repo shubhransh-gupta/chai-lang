@@ -65,7 +65,7 @@ All release assets live on **[Releases → v0.5.0](https://github.com/shubhransh
 
 ## 🫖 Quick Taste of `.chai`
 
-```chai
+```swift
 pakka naam: Text = "Shubhransh"
 badlo cups: Int = 2
 
