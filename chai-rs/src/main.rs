@@ -3,6 +3,7 @@ mod cache;
 mod codegen;
 mod ir;
 mod lexer;
+mod md;
 mod parser;
 mod tokens;
 mod typecheck;
@@ -19,6 +20,7 @@ fn print_help() {
 Usage:
   chai check <file.chai>                         Syntax & static type-check a Chai file
   chai ir <file.chai>                            Emit optimized Chai IR + optimizer stats
+  chai md <spec.md> [-t chai|swift|kotlin|ir]    Compile a Markdown (.md) spec directly (zero AI cost)
   chai build <file.chai> -t <swift|kotlin|ast>   Transpile to target language
   chai compile <file.chai> [-o <binary>]         Compile to native machine-code binary
   chai init <ios|android> <dir> [file.chai]      Scaffold runnable Xcode or Android Gradle project
@@ -196,6 +198,39 @@ fn main() {
             let module = ir::lower_and_optimize(&program);
             print!("{}", ir::format_ir(&module));
         }
+        "md" => {
+            let file = args.get(2).unwrap_or_else(|| {
+                eprintln!("Usage: chai md <spec.md> [-t chai|swift|kotlin|ir]");
+                process::exit(1);
+            });
+            let target = get_flag(&args[2..], &["-t", "--target"]).unwrap_or_else(|| "chai".into());
+            let markdown = fs::read_to_string(file).unwrap_or_else(|e| {
+                eprintln!("Error reading {file}: {e}");
+                process::exit(1);
+            });
+            let chai_src = md::compile_md_to_chai(&markdown);
+            if target == "chai" {
+                print!("{chai_src}");
+            } else {
+                let tokens = lexer::tokenize(&chai_src).unwrap_or_else(|e| {
+                    eprintln!("LexerError: {e}");
+                    process::exit(1);
+                });
+                let program = parser::parse(&tokens).unwrap_or_else(|e| {
+                    eprintln!("ParseError: {e}");
+                    process::exit(1);
+                });
+                match target.as_str() {
+                    "swift" => print!("{}", codegen::swift::generate_swift(&program)),
+                    "kotlin" => print!("{}", codegen::kotlin::generate_kotlin(&program)),
+                    "ir" => print!("{}", ir::format_ir(&ir::lower_and_optimize(&program))),
+                    other => {
+                        eprintln!("Unknown md target '{other}'. Use: chai, swift, kotlin, ir");
+                        process::exit(1);
+                    }
+                }
+            }
+        }
         "compile" => {
             let file = args.get(2).unwrap_or_else(|| {
                 eprintln!("Usage: chai compile <file.chai> [-o <binary>]");
@@ -347,5 +382,17 @@ pakka unreachable: Int = 999
                 alloc: ir::IrAlloc::Stack
             } if name == "total"
         ));
+    }
+
+    #[test]
+    fn compiles_markdown_spec_directly_to_chai_and_swift() {
+        let md_src = "---\ntitle: Profile Screen\nclassification: ui\n---\n# Profile Screen\n## Fields\n- naam: Text = \"Aarav\"\n- cups: Int = 2\n## Actions\n- Order\n";
+        let chai = md::compile_md_to_chai(md_src);
+        assert!(chai.contains("parda ProfileScreen"));
+        assert!(chai.contains("badlo naam: Text = \"Aarav\""));
+        let tokens = lexer::tokenize(&chai).unwrap();
+        let ast = parser::parse(&tokens).unwrap();
+        let swift = codegen::swift::generate_swift(&ast);
+        assert!(swift.contains("struct ProfileScreen: View"));
     }
 }
