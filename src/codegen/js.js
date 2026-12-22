@@ -225,7 +225,25 @@ export function generateJS(ast, options = {}) {
     'container', 'navbar', 'hero', 'tabRow', 'codeWindow', 'grid',
     'card', 'section', 'footer', 'badge', 'title', 'heading',
     'subtitle', 'codeBlock', 'link', 'tabButton',
+    'theme', 'spacer', 'divider',
+    'toggle', 'slider', 'select', 'avatar', 'chip', 'progress', 'image', 'icon',
+    'alert', 'toast', 'modal', 'skeleton', 'emptyState',
+    'table', 'stat', 'accordion', 'callout', 'breadcrumbs', 'copyButton',
+    'split', 'zstack', 'scroll',
   ];
+
+  function emitChildren(expr) {
+    return expr.trailingClosure
+      ? expr.trailingClosure.body.statements.map((s) =>
+          s.type === 'ExprStmt' ? emitUIExpr(s.expr) : `(() => { ${emitStmt(s)} })()`
+        ).join(', ')
+      : '';
+  }
+
+  function emitHandler(expr, extraArgs = '') {
+    if (!expr.trailingClosure) return `(${extraArgs}) => {}`;
+    return `(${extraArgs}) => { ${expr.trailingClosure.body.statements.map(emitStmt).join(' ')} __boliUI.triggerRerun(); }`;
+  }
 
   function emitUIStmt(stmt) {
     if (stmt.type === 'ExprStmt' && stmt.expr.type === 'CallExpr' && stmt.expr.callee.type === 'Identifier') {
@@ -240,50 +258,42 @@ export function generateJS(ast, options = {}) {
   function emitUIExpr(expr) {
     if (expr.type === 'CallExpr' && expr.callee.type === 'Identifier') {
       const name = expr.callee.name;
-      const containerNodes = ['uparNeeche', 'aajuBaju', 'dabba', 'container', 'hero', 'tabRow', 'codeWindow', 'grid', 'card', 'section', 'footer'];
-      if (containerNodes.includes(name)) {
-        const children = expr.trailingClosure
-          ? expr.trailingClosure.body.statements.map((s) =>
-              s.type === 'ExprStmt' ? emitUIExpr(s.expr) : `(() => { ${emitStmt(s)} })()`
-            ).join(', ')
-          : '';
-        return `__boliUI.${name}([${children}])`;
+      const arg = (i, def = '""') => (expr.args[i] ? emitExpr(expr.args[i].value) : def);
+
+      const containerNodes = [
+        'uparNeeche', 'aajuBaju', 'dabba', 'container', 'hero',
+        'tabRow', 'codeWindow', 'grid', 'card', 'section', 'footer',
+        'split', 'zstack', 'scroll',
+      ];
+      if (containerNodes.includes(name)) return `__boliUI.${name}([${emitChildren(expr)}])`;
+      if (name === 'navbar') return `__boliUI.navbar(${arg(0, '"Chai"')}, ${arg(1, '".chai"')}, [${emitChildren(expr)}])`;
+      if (['text', 'badge', 'title', 'heading', 'subtitle', 'codeBlock', 'copyButton', 'toast'].includes(name)) {
+        return `__boliUI.${name}(${arg(0)})`;
       }
-      if (name === 'navbar') {
-        const brand = expr.args[0] ? emitExpr(expr.args[0].value) : '"Chai"';
-        const ext = expr.args[1] ? emitExpr(expr.args[1].value) : '".chai"';
-        const children = expr.trailingClosure
-          ? expr.trailingClosure.body.statements.map((s) =>
-              s.type === 'ExprStmt' ? emitUIExpr(s.expr) : `(() => { ${emitStmt(s)} })()`
-            ).join(', ')
-          : '';
-        return `__boliUI.navbar(${brand}, ${ext}, [${children}])`;
-      }
-      if (['text', 'badge', 'title', 'heading', 'subtitle', 'codeBlock'].includes(name)) {
-        const arg = expr.args[0] ? emitExpr(expr.args[0].value) : '""';
-        return `__boliUI.${name}(${arg})`;
-      }
-      if (name === 'link') {
-        const label = expr.args[0] ? emitExpr(expr.args[0].value) : '""';
-        const href = expr.args[1] ? emitExpr(expr.args[1].value) : '"#"';
-        return `__boliUI.link(${label}, ${href})`;
-      }
-      if (name === 'tabButton') {
-        const label = expr.args[0] ? emitExpr(expr.args[0].value) : '"Tab"';
-        const active = expr.args[1] ? emitExpr(expr.args[1].value) : 'false';
-        const handler = expr.trailingClosure
-          ? `() => { ${expr.trailingClosure.body.statements.map(emitStmt).join(' ')} __boliUI.triggerRerun(); }`
-          : '() => {}';
-        return `__boliUI.tabButton(${label}, ${active}, ${handler})`;
-      }
-      if (name === 'button') {
-        const label = expr.args[0] ? emitExpr(expr.args[0].value) : '"Button"';
-        const variant = expr.args[1] ? emitExpr(expr.args[1].value) : '"primary"';
-        const handler = expr.trailingClosure
-          ? `() => { ${expr.trailingClosure.body.statements.map(emitStmt).join(' ')} __boliUI.triggerRerun(); }`
-          : '() => {}';
-        return `__boliUI.button(${label}, ${handler}, ${variant})`;
-      }
+      if (name === 'theme') return `__boliUI.theme(${arg(0, '"chaiDark"')})`;
+      if (name === 'spacer') return `__boliUI.spacer(${arg(0, '16')})`;
+      if (name === 'divider') return `__boliUI.divider()`;
+      if (name === 'link') return `__boliUI.link(${arg(0)}, ${arg(1, '"#"')})`;
+      if (name === 'tabButton') return `__boliUI.tabButton(${arg(0, '"Tab"')}, ${arg(1, 'false')}, ${emitHandler(expr)})`;
+      if (name === 'button') return `__boliUI.button(${arg(0, '"Button"')}, ${emitHandler(expr)}, ${arg(1, '"primary"')})`;
+      if (name === 'input') return `__boliUI.input(${arg(0, '"Type here..."')}, ${arg(1, '""')}, ${emitHandler(expr, '__val')})`;
+      if (name === 'toggle') return `__boliUI.toggle(${arg(0, '"Toggle"')}, ${arg(1, 'false')}, ${emitHandler(expr, '__val')})`;
+      if (name === 'slider') return `__boliUI.slider(${arg(0, '50')}, ${arg(1, '0')}, ${arg(2, '100')}, ${emitHandler(expr, '__val')})`;
+      if (name === 'select') return `__boliUI.select(${arg(0, '[]')}, ${arg(1, '""')}, ${emitHandler(expr, '__val')})`;
+      if (name === 'avatar') return `__boliUI.avatar(${arg(0, '""')}, ${arg(1, '"C"')}, ${arg(2, '40')})`;
+      if (name === 'chip') return `__boliUI.chip(${arg(0, '"Tag"')}, ${arg(1, '"default"')})`;
+      if (name === 'progress') return `__boliUI.progress(${arg(0, '0')}, ${arg(1, '100')})`;
+      if (name === 'image') return `__boliUI.image(${arg(0, '""')}, ${arg(1, '""')}, ${arg(2, '12')})`;
+      if (name === 'icon') return `__boliUI.icon(${arg(0, '"cup"')}, ${arg(1, '20')})`;
+      if (name === 'alert') return `__boliUI.alert(${arg(0, '"Notice"')}, ${arg(1, '""')}, ${arg(2, '"info"')})`;
+      if (name === 'modal') return `__boliUI.modal(${arg(0, 'false')}, [${emitChildren(expr)}], ${emitHandler(expr)})`;
+      if (name === 'skeleton') return `__boliUI.skeleton(${arg(0, '3')})`;
+      if (name === 'emptyState') return `__boliUI.emptyState(${arg(0, '"Nothing here"')}, ${arg(1, '""')})`;
+      if (name === 'table') return `__boliUI.table(${arg(0, '[]')}, ${arg(1, '[]')})`;
+      if (name === 'stat') return `__boliUI.stat(${arg(0, '"Metric"')}, ${arg(1, '"0"')}, ${arg(2, '""')})`;
+      if (name === 'accordion') return `__boliUI.accordion(${arg(0, '"Details"')}, [${emitChildren(expr)}])`;
+      if (name === 'callout') return `__boliUI.callout(${arg(0, '"info"')}, ${arg(1, '""')})`;
+      if (name === 'breadcrumbs') return `__boliUI.breadcrumbs(${arg(0, '[]')})`;
     }
     return emitExpr(expr);
   }
@@ -522,7 +532,154 @@ const __boliUI = {
     b.textContent = String(label);
     b.addEventListener('click', onClick);
     return b;
-  }
+  },
+  theme(preset) { document.body.dataset.theme = String(preset || 'chaiDark'); return null; },
+  spacer(size = 16) { const d = this.__el('div', 'chai-spacer'); d.style.height = Number(size) + 'px'; return d; },
+  divider() { return this.__el('hr', 'chai-divider'); },
+  input(placeholder, value, onChange) {
+    const el = this.__el('input', 'chai-input');
+    el.type = 'text'; el.placeholder = String(placeholder); el.value = String(value ?? '');
+    el.addEventListener('input', (e) => { if (onChange) onChange(e.target.value); });
+    return el;
+  },
+  toggle(label, isOn, onChange) {
+    const wrap = this.__el('label', 'chai-toggle');
+    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = Boolean(isOn);
+    cb.addEventListener('change', (e) => { if (onChange) onChange(e.target.checked); });
+    const track = this.__el('span', 'chai-toggle-track');
+    const txt = document.createElement('span'); txt.textContent = String(label);
+    wrap.append(cb, track, txt);
+    return wrap;
+  },
+  slider(value, min, max, onChange) {
+    const el = this.__el('input', 'chai-slider');
+    el.type = 'range'; el.min = String(min); el.max = String(max); el.value = String(value);
+    el.addEventListener('input', (e) => { if (onChange) onChange(Number(e.target.value)); });
+    return el;
+  },
+  select(options, selected, onChange) {
+    const el = this.__el('select', 'chai-select');
+    (Array.isArray(options) ? options : []).forEach((opt) => {
+      const o = document.createElement('option'); o.value = String(opt); o.textContent = String(opt);
+      if (String(opt) === String(selected)) o.selected = true;
+      el.appendChild(o);
+    });
+    el.addEventListener('change', (e) => { if (onChange) onChange(e.target.value); });
+    return el;
+  },
+  avatar(src, name, size = 40) {
+    const s = Number(size) || 40;
+    if (src) {
+      const img = this.__el('img', 'chai-avatar');
+      img.src = String(src); img.alt = String(name || '');
+      img.style.width = s + 'px'; img.style.height = s + 'px';
+      return img;
+    }
+    const initials = String(name || 'C').split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase();
+    const d = this.__el('div', 'chai-avatar chai-avatar-fallback');
+    d.textContent = initials; d.style.width = s + 'px'; d.style.height = s + 'px'; d.style.fontSize = Math.round(s * 0.38) + 'px';
+    return d;
+  },
+  chip(label, variant = 'default') { const sp = this.__el('span', 'chai-chip chai-chip-' + String(variant)); sp.textContent = String(label); return sp; },
+  progress(value, max = 100) {
+    const wrap = this.__el('div', 'chai-progress');
+    const bar = this.__el('div', 'chai-progress-bar');
+    bar.style.width = Math.max(0, Math.min(100, (Number(value) / (Number(max) || 100)) * 100)) + '%';
+    wrap.appendChild(bar); return wrap;
+  },
+  image(src, alt, radius = 12) {
+    const img = this.__el('img', 'chai-image');
+    img.src = String(src); img.alt = String(alt || ''); img.loading = 'lazy'; img.style.borderRadius = Number(radius) + 'px';
+    return img;
+  },
+  icon(name, size = 20) {
+    const map = { cup: '☕', check: '✓', warn: '⚠', info: 'ℹ', code: '</>', star: '★', bolt: '⚡', shield: '🛡', sparkle: '✦' };
+    const sp = this.__el('span', 'chai-icon'); sp.textContent = map[String(name)] ?? String(name); sp.style.fontSize = Number(size) + 'px';
+    return sp;
+  },
+  alert(title, message, kind = 'info') {
+    const box = this.__el('div', 'chai-alert chai-alert-' + String(kind));
+    const h = this.__el('strong'); h.textContent = String(title);
+    const p = document.createElement('span'); p.textContent = String(message);
+    box.append(h, p); return box;
+  },
+  toast(message) { const el = this.__el('div', 'chai-toast'); el.textContent = String(message); return el; },
+  modal(isOpen, children, onClose) {
+    if (!isOpen) return null;
+    const ov = this.__el('div', 'chai-modal-overlay');
+    const dlg = this.__el('div', 'chai-modal', children);
+    ov.addEventListener('click', (e) => { if (e.target === ov && onClose) onClose(); });
+    ov.appendChild(dlg); return ov;
+  },
+  skeleton(lines = 3) {
+    const wrap = this.__el('div', 'chai-skeleton-group');
+    for (let i = 0; i < Number(lines); i++) {
+      const l = this.__el('div', 'chai-skeleton');
+      if (i === Number(lines) - 1) l.style.width = '68%';
+      wrap.appendChild(l);
+    }
+    return wrap;
+  },
+  emptyState(title, subtitle) {
+    const box = this.__el('div', 'chai-empty');
+    const h = this.__el('div', 'chai-heading'); h.textContent = String(title);
+    const p = this.__el('p', 'chai-text'); p.textContent = String(subtitle);
+    box.append(h, p); return box;
+  },
+  table(headers, rows) {
+    const wrap = this.__el('div', 'chai-table-wrap');
+    const t = this.__el('table', 'chai-table');
+    const thead = document.createElement('thead'); const htr = document.createElement('tr');
+    (Array.isArray(headers) ? headers : []).forEach((h) => { const th = document.createElement('th'); th.textContent = String(h); htr.appendChild(th); });
+    thead.appendChild(htr);
+    const tbody = document.createElement('tbody');
+    (Array.isArray(rows) ? rows : []).forEach((r) => {
+      const tr = document.createElement('tr');
+      (Array.isArray(r) ? r : []).forEach((cell) => { const td = document.createElement('td'); td.textContent = String(cell); tr.appendChild(td); });
+      tbody.appendChild(tr);
+    });
+    t.append(thead, tbody); wrap.appendChild(t); return wrap;
+  },
+  stat(label, value, delta = '') {
+    const box = this.__el('div', 'chai-card chai-stat');
+    const l = this.__el('span', 'chai-stat-label'); l.textContent = String(label);
+    const v = this.__el('div', 'chai-stat-value'); v.textContent = String(value);
+    box.append(l, v);
+    if (delta) { const d = this.__el('span', 'chai-stat-delta'); d.textContent = String(delta); box.appendChild(d); }
+    return box;
+  },
+  accordion(title, children) {
+    const d = this.__el('details', 'chai-accordion');
+    const s = document.createElement('summary'); s.textContent = String(title);
+    const body = this.__el('div', 'chai-accordion-body', children);
+    d.append(s, body); return d;
+  },
+  callout(kind, text) {
+    const box = this.__el('div', 'chai-callout chai-callout-' + String(kind || 'info'));
+    const tag = this.__el('span', 'chai-callout-tag'); tag.textContent = String(kind || 'info').toUpperCase();
+    const p = this.__el('p', 'chai-text'); p.textContent = String(text);
+    box.append(tag, p); return box;
+  },
+  breadcrumbs(items) {
+    const nav = this.__el('nav', 'chai-breadcrumbs');
+    (Array.isArray(items) ? items : []).forEach((it, idx) => {
+      const sp = document.createElement('span'); sp.textContent = String(it); nav.appendChild(sp);
+      if (idx < items.length - 1) { const sep = this.__el('span', 'chai-crumb-sep'); sep.textContent = '/'; nav.appendChild(sep); }
+    });
+    return nav;
+  },
+  copyButton(text) {
+    const b = this.__el('button', 'chai-copy-btn'); b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', () => {
+      if (navigator.clipboard) navigator.clipboard.writeText(String(text)).catch(() => {});
+      b.textContent = 'Copied!';
+      setTimeout(() => { b.textContent = 'Copy'; }, 1400);
+    });
+    return b;
+  },
+  split(children) { return this.__el('div', 'chai-split', children); },
+  zstack(children) { return this.__el('div', 'chai-zstack', children); },
+  scroll(children) { return this.__el('div', 'chai-scroll', children); }
 };`;
   }
   return base;

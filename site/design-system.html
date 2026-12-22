@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'; base-uri 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>design-system</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #140e0a;
+      --surface: #1e1510;
+      --code-bg: #0d0906;
+      --border: rgba(244, 189, 130, 0.14);
+      --border-strong: rgba(244, 189, 130, 0.32);
+      --text: #f7efe6;
+      --muted: #b8a390;
+      --chai: #e07b39;
+      --chai-hover: #eb8c4c;
+      --cardamom: #d4a359;
+      --cream: #fff4e6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    .chai-container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .chai-nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 24px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 16px;
+    }
+    .chai-logo {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 28px; color: var(--cream); text-decoration: none;
+      letter-spacing: -0.01em; display: inline-flex; align-items: baseline; gap: 8px;
+    }
+    .chai-logo span { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: var(--chai); }
+    .chai-nav-links { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+    .chai-link {
+      color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500;
+      transition: color 0.15s ease;
+    }
+    .chai-link:hover { color: var(--cream); }
+    .chai-hero { padding: 72px 0 48px; text-align: center; }
+    .chai-eyebrow {
+      display: inline-block; font-size: 12px; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--cardamom); padding: 6px 14px; border-radius: 999px;
+      border: 1px solid var(--border); background: rgba(212, 163, 89, 0.08);
+      margin-bottom: 22px;
+    }
+    .chai-title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(42px, 6.5vw, 72px);
+      line-height: 1.06; font-weight: 400; color: var(--cream);
+      max-width: 820px; margin: 0 auto 20px;
+    }
+    .chai-heading {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(28px, 4vw, 38px);
+      line-height: 1.15; font-weight: 400; color: var(--cream);
+      margin-bottom: 12px;
+    }
+    .chai-subtitle {
+      color: var(--muted); font-size: 18px; max-width: 660px;
+      margin: 0 auto 28px;
+    }
+    .chai-text { color: var(--muted); font-size: 14.5px; line-height: 1.65; }
+    .chai-vstack { display: flex; flex-direction: column; gap: 12px; }
+    .chai-hstack { display: flex; flex-direction: row; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; }
+    .chai-code-window {
+      margin: 36px auto 0; max-width: 880px; text-align: left;
+      background: var(--code-bg); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .chai-tabs {
+      display: flex; gap: 6px; padding: 12px 14px; flex-wrap: wrap;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+    }
+    .chai-tab {
+      background: transparent; border: 1px solid transparent; color: var(--muted);
+      font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12.5px;
+      padding: 7px 14px; border-radius: 7px; cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .chai-tab:hover { color: var(--cream); background: rgba(255, 255, 255, 0.04); }
+    .chai-tab.active {
+      background: rgba(224, 123, 57, 0.18); color: var(--cream);
+      border-color: rgba(224, 123, 57, 0.4);
+    }
+    .chai-pre {
+      padding: 24px; overflow-x: auto; white-space: pre-wrap; word-break: break-word;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13.5px; line-height: 1.7; color: #f3e6d8;
+    }
+    .chai-section { padding: 64px 0; border-top: 1px solid var(--border); }
+    .chai-section > .chai-heading { text-align: center; margin-bottom: 36px; }
+    .chai-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px; text-align: left;
+    }
+    .chai-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px;
+      display: flex; flex-direction: column; gap: 8px;
+      transition: border-color 0.15s ease;
+    }
+    .chai-card:hover { border-color: var(--border-strong); }
+    .chai-card .chai-heading { font-size: 24px; margin-bottom: 4px; }
+    .chai-btn {
+      padding: 12px 24px; border-radius: 10px; font-size: 15px; font-weight: 600;
+      cursor: pointer; border: 1px solid transparent;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .chai-btn-primary { background: var(--chai); color: #140e0a; }
+    .chai-btn-primary:hover { transform: translateY(-1px); background: var(--chai-hover); }
+    .chai-btn-secondary { background: var(--surface); color: var(--cream); border-color: var(--border); }
+    .chai-btn-secondary:hover { border-color: var(--border-strong); }
+    .chai-footer {
+      padding: 36px 0; border-top: 1px solid var(--border);
+      text-align: center; color: var(--muted); font-size: 14px;
+      display: flex; flex-direction: column; gap: 10px; align-items: center;
+    }
+    .chai-footer .chai-hstack { gap: 18px; }
+
+    /* Theme Presets */
+    body[data-theme="chaiCream"] { --bg: #faf3ea; --surface: #fff8f0; --code-bg: #1e1510; --border: rgba(90, 52, 30, 0.16); --text: #2a180d; --muted: #6e5240; --cream: #1e1510; }
+    body[data-theme="minimalLight"] { --bg: #ffffff; --surface: #f7f7f8; --code-bg: #111827; --border: rgba(0, 0, 0, 0.1); --text: #111827; --muted: #6b7280; --cream: #111827; --chai: #ea580c; }
+
+    /* Rhythm */
+    .chai-spacer { width: 100%; flex-shrink: 0; }
+    .chai-divider { border: none; border-top: 1px solid var(--border); width: 100%; margin: 12px 0; }
+
+    /* Core UI Components */
+    .chai-input, .chai-select {
+      width: 100%; padding: 10px 14px; border-radius: 10px; font-size: 14.5px;
+      background: var(--code-bg); color: var(--text); border: 1px solid var(--border);
+      outline: none; transition: border-color 0.15s ease;
+    }
+    .chai-input:focus, .chai-select:focus { border-color: var(--chai); }
+    .chai-toggle { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; color: var(--text); }
+    .chai-toggle input { display: none; }
+    .chai-toggle-track {
+      width: 40px; height: 22px; border-radius: 999px; background: rgba(255,255,255,0.14);
+      position: relative; transition: background 0.15s ease; border: 1px solid var(--border);
+    }
+    .chai-toggle-track::after {
+      content: ''; width: 16px; height: 16px; border-radius: 50%; background: var(--cream);
+      position: absolute; top: 2px; left: 2px; transition: transform 0.15s ease;
+    }
+    .chai-toggle input:checked + .chai-toggle-track { background: var(--chai); }
+    .chai-toggle input:checked + .chai-toggle-track::after { transform: translateX(18px); }
+    .chai-slider { width: 100%; accent-color: var(--chai); cursor: pointer; }
+    .chai-avatar { border-radius: 50%; object-fit: cover; border: 1px solid var(--border); }
+    .chai-avatar-fallback {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(224, 123, 57, 0.2); color: var(--cream); font-weight: 600;
+    }
+    .chai-chip {
+      display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.05); color: var(--muted);
+    }
+    .chai-chip-accent { background: rgba(224, 123, 57, 0.18); color: var(--chai); border-color: rgba(224, 123, 57, 0.35); }
+    .chai-chip-success { background: rgba(34, 197, 94, 0.14); color: #86efac; border-color: rgba(34, 197, 94, 0.35); }
+    .chai-progress { width: 100%; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
+    .chai-progress-bar { height: 100%; background: var(--chai); border-radius: 999px; transition: width 0.25s ease; }
+    .chai-image { max-width: 100%; height: auto; border: 1px solid var(--border); }
+    .chai-icon { display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+
+    /* Feedback & Overlays */
+    .chai-alert {
+      padding: 14px 18px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface); display: flex; flex-direction: column; gap: 4px; text-align: left;
+    }
+    .chai-alert strong { color: var(--cream); font-size: 14px; }
+    .chai-alert span { color: var(--muted); font-size: 13.5px; }
+    .chai-alert-success { border-color: rgba(34, 197, 94, 0.35); background: rgba(34, 197, 94, 0.08); }
+    .chai-alert-warning { border-color: rgba(212, 163, 89, 0.45); background: rgba(212, 163, 89, 0.1); }
+    .chai-alert-danger { border-color: rgba(239, 68, 68, 0.4); background: rgba(239, 68, 68, 0.08); }
+    .chai-toast {
+      display: inline-block; padding: 10px 18px; border-radius: 999px; font-size: 13.5px;
+      background: var(--surface); color: var(--cream); border: 1px solid var(--border-strong);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    }
+    .chai-modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.68); display: flex;
+      align-items: center; justify-content: center; padding: 20px; z-index: 50;
+    }
+    .chai-modal {
+      width: min(520px, 100%); background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 16px; padding: 28px; box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    }
+    .chai-skeleton-group { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+    .chai-skeleton {
+      height: 14px; border-radius: 6px; width: 100%;
+      background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0.05) 75%);
+      background-size: 200% 100%; animation: chaiShimmer 1.4s infinite;
+    }
+    @keyframes chaiShimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    .chai-empty {
+      padding: 40px 24px; border: 1px dashed var(--border-strong);
+      border-radius: 14px; text-align: center;
+    }
+
+    /* Data Display & Docs */
+    .chai-table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    .chai-table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
+    .chai-table th {
+      padding: 12px 14px; background: var(--surface); color: var(--cardamom);
+      font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em;
+      border-bottom: 1px solid var(--border);
+    }
+    .chai-table td { padding: 11px 14px; border-bottom: 1px solid var(--border); color: var(--text); }
+    .chai-table tr:last-child td { border-bottom: none; }
+    .chai-stat-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .chai-stat-value { font-family: 'Instrument Serif', Georgia, serif; font-size: 40px; color: var(--cream); line-height: 1.1; }
+    .chai-stat-delta { font-size: 12.5px; color: #86efac; font-weight: 600; }
+    .chai-accordion {
+      width: 100%; border: 1px solid var(--border); border-radius: 12px;
+      background: var(--surface); overflow: hidden; text-align: left;
+    }
+    .chai-accordion summary { padding: 14px 18px; cursor: pointer; font-weight: 600; color: var(--cream); font-size: 14.5px; }
+    .chai-accordion-body { padding: 0 18px 16px; border-top: 1px solid var(--border); padding-top: 12px; }
+    .chai-callout {
+      padding: 14px 18px; border-left: 3px solid var(--cardamom);
+      background: rgba(212, 163, 89, 0.08); border-radius: 0 10px 10px 0; text-align: left;
+    }
+    .chai-callout-tip { border-left-color: #22c55e; background: rgba(34, 197, 94, 0.08); }
+    .chai-callout-warning { border-left-color: var(--chai); background: rgba(224, 123, 57, 0.1); }
+    .chai-callout-danger { border-left-color: #ef4444; background: rgba(239, 68, 68, 0.08); }
+    .chai-callout-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--cardamom); display: block; margin-bottom: 4px; }
+    .chai-breadcrumbs { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+    .chai-crumb-sep { opacity: 0.45; }
+    .chai-copy-btn {
+      padding: 5px 12px; border-radius: 7px; font-size: 12px; font-weight: 600;
+      background: rgba(255,255,255,0.06); color: var(--cream); border: 1px solid var(--border); cursor: pointer;
+    }
+    .chai-copy-btn:hover { border-color: var(--chai); color: var(--chai); }
+
+    /* Composition Layouts */
+    .chai-split { display: grid; grid-template-columns: 240px 1fr; gap: 28px; align-items: start; width: 100%; }
+    @media (max-width: 820px) { .chai-split { grid-template-columns: 1fr; } }
+    .chai-zstack { position: relative; display: inline-grid; }
+    .chai-zstack > * { grid-area: 1 / 1; }
+    .chai-scroll { overflow-x: auto; overflow-y: auto; max-height: 480px; }
+    #console {
+      max-width: 880px; margin: 24px auto 40px; padding: 16px 20px;
+      border-radius: 12px; background: var(--code-bg);
+      border: 1px solid var(--border);
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 13px; color: #9bc19a; white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <pre id="console"></pre>
+  <script>
+    const __consoleEl = document.getElementById('console');
+    const __logs = [];
+    globalThis.__boliPrint = (line) => {
+      __logs.push(line);
+      __consoleEl.textContent = __logs.join('\n');
+      console.log(line);
+    };
+    // Chai Runtime v0.1
+function likho(...args) {
+  if (typeof globalThis.__boliPrint === 'function') {
+    globalThis.__boliPrint(args.map(a => typeof a === 'object' && a !== null ? JSON.stringify(a) : String(a)).join(' '));
+  } else {
+    console.log(...args);
+  }
+}
+function __boliRange(start, end, inclusive) {
+  const out = [];
+  for (let i = start; inclusive ? i <= end : i < end; i++) out.push(i);
+  return out;
+}
+const __boliUI = {
+  __rerun: null,
+  __container: null,
+  setRerun(fn) { this.__rerun = fn; },
+  triggerRerun() { if (this.__rerun) this.__rerun(); },
+  root(el) { this.__container = el; return document.createDocumentFragment(); },
+  append(node) { if (this.__container && node) this.__container.appendChild(node); },
+  __el(tag, cls, children) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (children) children.filter(Boolean).forEach(c => el.appendChild(c));
+    return el;
+  },
+  container(children) { return this.__el('div', 'chai-container', children); },
+  navbar(brand, ext, children) {
+    const nav = this.__el('nav', 'chai-nav');
+    const logo = this.__el('a', 'chai-logo');
+    logo.href = 'index.html';
+    logo.textContent = String(brand);
+    const span = document.createElement('span');
+    span.textContent = String(ext);
+    logo.appendChild(span);
+    const links = this.__el('div', 'chai-nav-links', children);
+    nav.appendChild(logo);
+    nav.appendChild(links);
+    return nav;
+  },
+  hero(children) { return this.__el('section', 'chai-hero', children); },
+  section(children) { return this.__el('section', 'chai-section', children); },
+  footer(children) { return this.__el('footer', 'chai-footer', children); },
+  tabRow(children) { return this.__el('div', 'chai-tabs', children); },
+  codeWindow(children) { return this.__el('div', 'chai-code-window', children); },
+  grid(children) { return this.__el('div', 'chai-grid', children); },
+  card(children) { return this.__el('div', 'chai-card', children); },
+  uparNeeche(children) { return this.__el('div', 'chai-vstack', children); },
+  aajuBaju(children) { return this.__el('div', 'chai-hstack', children); },
+  dabba(children) { return this.__el('div', 'chai-card', children); },
+  badge(content) {
+    const el = this.__el('div', 'chai-eyebrow');
+    el.textContent = String(content);
+    return el;
+  },
+  title(content) {
+    const el = this.__el('h1', 'chai-title');
+    el.textContent = String(content);
+    return el;
+  },
+  heading(content) {
+    const el = this.__el('h2', 'chai-heading');
+    el.textContent = String(content);
+    return el;
+  },
+  subtitle(content) {
+    const el = this.__el('p', 'chai-subtitle');
+    el.textContent = String(content);
+    return el;
+  },
+  text(content) {
+    const el = this.__el('p', 'chai-text');
+    el.textContent = String(content);
+    return el;
+  },
+  codeBlock(content) {
+    const pre = this.__el('pre', 'chai-pre');
+    pre.textContent = String(content);
+    return pre;
+  },
+  link(label, href) {
+    const a = this.__el('a', 'chai-link');
+    a.href = String(href);
+    a.textContent = String(label);
+    return a;
+  },
+  tabButton(label, isActive, onClick) {
+    const b = this.__el('button', isActive ? 'chai-tab active' : 'chai-tab');
+    b.type = 'button';
+    b.textContent = String(label);
+    b.addEventListener('click', onClick);
+    return b;
+  },
+  button(label, onClick, variant = 'primary') {
+    const b = this.__el('button', variant === 'secondary' ? 'chai-btn chai-btn-secondary' : 'chai-btn chai-btn-primary');
+    b.type = 'button';
+    b.textContent = String(label);
+    b.addEventListener('click', onClick);
+    return b;
+  },
+  theme(preset) { document.body.dataset.theme = String(preset || 'chaiDark'); return null; },
+  spacer(size = 16) { const d = this.__el('div', 'chai-spacer'); d.style.height = Number(size) + 'px'; return d; },
+  divider() { return this.__el('hr', 'chai-divider'); },
+  input(placeholder, value, onChange) {
+    const el = this.__el('input', 'chai-input');
+    el.type = 'text'; el.placeholder = String(placeholder); el.value = String(value ?? '');
+    el.addEventListener('input', (e) => { if (onChange) onChange(e.target.value); });
+    return el;
+  },
+  toggle(label, isOn, onChange) {
+    const wrap = this.__el('label', 'chai-toggle');
+    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = Boolean(isOn);
+    cb.addEventListener('change', (e) => { if (onChange) onChange(e.target.checked); });
+    const track = this.__el('span', 'chai-toggle-track');
+    const txt = document.createElement('span'); txt.textContent = String(label);
+    wrap.append(cb, track, txt);
+    return wrap;
+  },
+  slider(value, min, max, onChange) {
+    const el = this.__el('input', 'chai-slider');
+    el.type = 'range'; el.min = String(min); el.max = String(max); el.value = String(value);
+    el.addEventListener('input', (e) => { if (onChange) onChange(Number(e.target.value)); });
+    return el;
+  },
+  select(options, selected, onChange) {
+    const el = this.__el('select', 'chai-select');
+    (Array.isArray(options) ? options : []).forEach((opt) => {
+      const o = document.createElement('option'); o.value = String(opt); o.textContent = String(opt);
+      if (String(opt) === String(selected)) o.selected = true;
+      el.appendChild(o);
+    });
+    el.addEventListener('change', (e) => { if (onChange) onChange(e.target.value); });
+    return el;
+  },
+  avatar(src, name, size = 40) {
+    const s = Number(size) || 40;
+    if (src) {
+      const img = this.__el('img', 'chai-avatar');
+      img.src = String(src); img.alt = String(name || '');
+      img.style.width = s + 'px'; img.style.height = s + 'px';
+      return img;
+    }
+    const initials = String(name || 'C').split(/s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase();
+    const d = this.__el('div', 'chai-avatar chai-avatar-fallback');
+    d.textContent = initials; d.style.width = s + 'px'; d.style.height = s + 'px'; d.style.fontSize = Math.round(s * 0.38) + 'px';
+    return d;
+  },
+  chip(label, variant = 'default') { const sp = this.__el('span', 'chai-chip chai-chip-' + String(variant)); sp.textContent = String(label); return sp; },
+  progress(value, max = 100) {
+    const wrap = this.__el('div', 'chai-progress');
+    const bar = this.__el('div', 'chai-progress-bar');
+    bar.style.width = Math.max(0, Math.min(100, (Number(value) / (Number(max) || 100)) * 100)) + '%';
+    wrap.appendChild(bar); return wrap;
+  },
+  image(src, alt, radius = 12) {
+    const img = this.__el('img', 'chai-image');
+    img.src = String(src); img.alt = String(alt || ''); img.loading = 'lazy'; img.style.borderRadius = Number(radius) + 'px';
+    return img;
+  },
+  icon(name, size = 20) {
+    const map = { cup: '☕', check: '✓', warn: '⚠', info: 'ℹ', code: '</>', star: '★', bolt: '⚡', shield: '🛡', sparkle: '✦' };
+    const sp = this.__el('span', 'chai-icon'); sp.textContent = map[String(name)] ?? String(name); sp.style.fontSize = Number(size) + 'px';
+    return sp;
+  },
+  alert(title, message, kind = 'info') {
+    const box = this.__el('div', 'chai-alert chai-alert-' + String(kind));
+    const h = this.__el('strong'); h.textContent = String(title);
+    const p = document.createElement('span'); p.textContent = String(message);
+    box.append(h, p); return box;
+  },
+  toast(message) { const el = this.__el('div', 'chai-toast'); el.textContent = String(message); return el; },
+  modal(isOpen, children, onClose) {
+    if (!isOpen) return null;
+    const ov = this.__el('div', 'chai-modal-overlay');
+    const dlg = this.__el('div', 'chai-modal', children);
+    ov.addEventListener('click', (e) => { if (e.target === ov && onClose) onClose(); });
+    ov.appendChild(dlg); return ov;
+  },
+  skeleton(lines = 3) {
+    const wrap = this.__el('div', 'chai-skeleton-group');
+    for (let i = 0; i < Number(lines); i++) {
+      const l = this.__el('div', 'chai-skeleton');
+      if (i === Number(lines) - 1) l.style.width = '68%';
+      wrap.appendChild(l);
+    }
+    return wrap;
+  },
+  emptyState(title, subtitle) {
+    const box = this.__el('div', 'chai-empty');
+    const h = this.__el('div', 'chai-heading'); h.textContent = String(title);
+    const p = this.__el('p', 'chai-text'); p.textContent = String(subtitle);
+    box.append(h, p); return box;
+  },
+  table(headers, rows) {
+    const wrap = this.__el('div', 'chai-table-wrap');
+    const t = this.__el('table', 'chai-table');
+    const thead = document.createElement('thead'); const htr = document.createElement('tr');
+    (Array.isArray(headers) ? headers : []).forEach((h) => { const th = document.createElement('th'); th.textContent = String(h); htr.appendChild(th); });
+    thead.appendChild(htr);
+    const tbody = document.createElement('tbody');
+    (Array.isArray(rows) ? rows : []).forEach((r) => {
+      const tr = document.createElement('tr');
+      (Array.isArray(r) ? r : []).forEach((cell) => { const td = document.createElement('td'); td.textContent = String(cell); tr.appendChild(td); });
+      tbody.appendChild(tr);
+    });
+    t.append(thead, tbody); wrap.appendChild(t); return wrap;
+  },
+  stat(label, value, delta = '') {
+    const box = this.__el('div', 'chai-card chai-stat');
+    const l = this.__el('span', 'chai-stat-label'); l.textContent = String(label);
+    const v = this.__el('div', 'chai-stat-value'); v.textContent = String(value);
+    box.append(l, v);
+    if (delta) { const d = this.__el('span', 'chai-stat-delta'); d.textContent = String(delta); box.appendChild(d); }
+    return box;
+  },
+  accordion(title, children) {
+    const d = this.__el('details', 'chai-accordion');
+    const s = document.createElement('summary'); s.textContent = String(title);
+    const body = this.__el('div', 'chai-accordion-body', children);
+    d.append(s, body); return d;
+  },
+  callout(kind, text) {
+    const box = this.__el('div', 'chai-callout chai-callout-' + String(kind || 'info'));
+    const tag = this.__el('span', 'chai-callout-tag'); tag.textContent = String(kind || 'info').toUpperCase();
+    const p = this.__el('p', 'chai-text'); p.textContent = String(text);
+    box.append(tag, p); return box;
+  },
+  breadcrumbs(items) {
+    const nav = this.__el('nav', 'chai-breadcrumbs');
+    (Array.isArray(items) ? items : []).forEach((it, idx) => {
+      const sp = document.createElement('span'); sp.textContent = String(it); nav.appendChild(sp);
+      if (idx < items.length - 1) { const sep = this.__el('span', 'chai-crumb-sep'); sep.textContent = '/'; nav.appendChild(sep); }
+    });
+    return nav;
+  },
+  copyButton(text) {
+    const b = this.__el('button', 'chai-copy-btn'); b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', () => {
+      if (navigator.clipboard) navigator.clipboard.writeText(String(text)).catch(() => {});
+      b.textContent = 'Copied!';
+      setTimeout(() => { b.textContent = 'Copy'; }, 1400);
+    });
+    return b;
+  },
+  split(children) { return this.__el('div', 'chai-split', children); },
+  zstack(children) { return this.__el('div', 'chai-zstack', children); },
+  scroll(children) { return this.__el('div', 'chai-scroll', children); }
+};
+
+function DesignSystemShowcase(__mountEl) {
+  let name = "Shubhransh";
+  let darkMode = true;
+  let cups = 3;
+  let flavour = "Masala";
+  function __render() {
+    const __root = __boliUI.root(__mountEl);
+    __boliUI.append(__boliUI.container([__boliUI.navbar("Chai", ".chai", [__boliUI.link("Home", "index.html"), __boliUI.link("Live Docs", "chai-live-docs.html"), __boliUI.link("Docs", "docs.html"), __boliUI.link("GitHub", "https://github.com/shubhransh-gupta/chai-lang")]), __boliUI.hero([__boliUI.breadcrumbs(["Home", "ChaiUI", "Design System"]), __boliUI.spacer(8), __boliUI.badge("Experimental Component Library • 25+ Native APIs"), __boliUI.title("Every component you need, declared in Chai."), __boliUI.subtitle("One unified API compiling cleanly to Web/HTML, SwiftUI (iOS), and Jetpack Compose (Android)."), __boliUI.aajuBaju([__boliUI.chip("Tokens & Themes", "accent"), __boliUI.chip("Forms & Controls", "success"), __boliUI.chip("Overlays & Feedback", "default"), __boliUI.chip("Docs & Data", "accent")])]), __boliUI.section([__boliUI.heading("Stats & Feedback"), __boliUI.grid([__boliUI.stat("Design APIs", "26+", "Web • iOS • Android"), __boliUI.stat("Runtime Deps", "0", "Pure compiler output"), __boliUI.stat("Brand Themes", "3", "Dark • Cream • Light")]), __boliUI.spacer(16), __boliUI.callout("tip", "Use callout(\"tip\", ...) inside documentation pages to highlight best practices cleanly."), __boliUI.spacer(12), __boliUI.alert("Build Complete", "Your .chai design system compiled cleanly with zero errors.", "success")]), __boliUI.divider(), __boliUI.section([__boliUI.heading("Core Interactive Controls"), __boliUI.grid([__boliUI.card([__boliUI.heading("Inputs & Toggles"), __boliUI.input("Your name...", name, (__val) => {}), __boliUI.toggle("Dark roast mode", darkMode, (__val) => {}), __boliUI.slider(cups, 1, 10, (__val) => {}), __boliUI.select(["Masala", "Adrak", "Cutting", "Elaichi"], flavour, (__val) => {})]), __boliUI.card([__boliUI.heading("Identity & Progress"), __boliUI.aajuBaju([__boliUI.avatar("", "Shubhransh Gupta", 44), __boliUI.avatar("", "Sayana Chand", 44), __boliUI.icon("cup", 26), __boliUI.icon("sparkle", 24)]), __boliUI.spacer(8), __boliUI.progress(72, 100), __boliUI.spacer(8), __boliUI.copyButton("node src/cli.js build examples/design-system.chai -t html")])])]), __boliUI.section([__boliUI.heading("Data Tables, Accordions & States"), __boliUI.table(["API", "Web / HTML", "SwiftUI", "Compose"], [["input", "<input>", "TextField", "OutlinedTextField"], ["toggle", "checkbox switch", "Toggle", "Switch"], ["callout", "tinted banner", "Text", "Text"], ["accordion", "<details>", "DisclosureGroup", "Column"], ["split", "CSS Grid sidebar", "HStack", "Row"]]), __boliUI.spacer(16), __boliUI.accordion("How do themes work across platforms?", [__boliUI.text("Call theme(\"chaiDark\"), theme(\"chaiCream\"), or theme(\"minimalLight\") inside any parda screen to switch design tokens globally.")]), __boliUI.spacer(12), __boliUI.accordion("Skeleton & Empty State preview", [__boliUI.skeleton(3), __boliUI.spacer(12), __boliUI.emptyState("No orders yet", "Order your first cutting chai to see it appear here.")])]), __boliUI.footer([__boliUI.text("Built 100% with Chai (.chai) — Experimental Design System"), __boliUI.aajuBaju([__boliUI.link("Marketing Home", "index.html"), __boliUI.link("Live Docs", "chai-live-docs.html"), __boliUI.link("GitHub", "https://github.com/shubhransh-gupta/chai-lang")])])]));
+    return __root;
+  }
+  const __rerun = () => { if (__mountEl) { __mountEl.innerHTML = ''; __mountEl.appendChild(__render()); } };
+  __boliUI.setRerun(__rerun);
+  if (__mountEl) __rerun();
+  return { render: __render };
+}
+    DesignSystemShowcase(document.getElementById('app'));
+    if (__logs.length === 0) __consoleEl.style.display = 'none';
+    
+  </script>
+</body>
+</html>

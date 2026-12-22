@@ -205,11 +205,13 @@ export function generateSwift(ast) {
   function emitUIExpr(expr) {
     if (expr.type === 'CallExpr' && expr.callee.type === 'Identifier') {
       const name = expr.callee.name;
+      const arg = (i, def = '""') => (expr.args[i] ? emitExpr(expr.args[i].value) : def);
       const stackMap = {
         uparNeeche: 'VStack', aajuBaju: 'HStack', dabba: 'VStack',
         container: 'VStack', hero: 'VStack', navbar: 'HStack',
         tabRow: 'HStack', codeWindow: 'VStack', grid: 'LazyVGrid(columns: [GridItem(.adaptive(minimum: 260))])',
         card: 'VStack', section: 'VStack', footer: 'VStack',
+        split: 'HStack', zstack: 'ZStack', scroll: 'ScrollView',
       };
       if (stackMap[name]) {
         indent++;
@@ -219,22 +221,53 @@ export function generateSwift(ast) {
         indent--;
         return `${stackMap[name]} {\n${inner}\n${pad()}}`;
       }
-      if (['text', 'badge', 'title', 'heading', 'subtitle', 'codeBlock'].includes(name)) {
-        const arg = expr.args[0] ? emitExpr(expr.args[0].value) : '""';
-        if (name === 'title') return `Text(${arg}).font(.largeTitle)`;
-        if (name === 'heading') return `Text(${arg}).font(.title2)`;
-        if (name === 'codeBlock') return `Text(${arg}).font(.system(.body, design: .monospaced))`;
-        return `Text(${arg})`;
+      if (name === 'accordion') {
+        indent++;
+        const inner = expr.trailingClosure
+          ? expr.trailingClosure.body.statements.map((s) => `${pad()}${emitUIStmt(s)}`).join('\n')
+          : '';
+        indent--;
+        return `DisclosureGroup(${arg(0, '"Details"')}) {\n${inner}\n${pad()}}`;
       }
+      if (name === 'modal') {
+        indent++;
+        const inner = expr.trailingClosure
+          ? expr.trailingClosure.body.statements.map((s) => `${pad()}${emitUIStmt(s)}`).join('\n')
+          : '';
+        indent--;
+        return `/* modal */\n${pad()}Group {\n${inner}\n${pad()}}`;
+      }
+      if (['text', 'badge', 'title', 'heading', 'subtitle', 'codeBlock', 'chip', 'callout', 'toast'].includes(name)) {
+        const val = name === 'callout' ? arg(1) : arg(0);
+        if (name === 'title') return `Text(${val}).font(.largeTitle)`;
+        if (name === 'heading') return `Text(${val}).font(.title2)`;
+        if (name === 'codeBlock') return `Text(${val}).font(.system(.body, design: .monospaced))`;
+        return `Text(${val})`;
+      }
+      if (name === 'spacer') return 'Spacer()';
+      if (name === 'divider') return 'Divider()';
+      if (name === 'theme') return `// theme preset: ${arg(0)}`;
+      if (name === 'input') return `TextField(${arg(0)}, text: .constant(${arg(1)}))`;
+      if (name === 'toggle') return `Toggle(${arg(0)}, isOn: .constant(${arg(1, 'false')}))`;
+      if (name === 'slider') return `Slider(value: .constant(Double(${arg(0, '50')})), in: Double(${arg(1, '0')})...Double(${arg(2, '100')}))`;
+      if (name === 'progress') return `ProgressView(value: Double(${arg(0, '0')}), total: Double(${arg(1, '100')}))`;
+      if (name === 'image') return `AsyncImage(url: URL(string: ${arg(0)}))`;
+      if (name === 'icon') return `Image(systemName: ${arg(0, '"cup.and.saucer"')})`;
+      if (name === 'avatar') return `Text(${arg(1, '"C"')}).frame(width: ${arg(2, '40')}, height: ${arg(2, '40')}).clipShape(Circle())`;
+      if (name === 'select') return `Picker("Select", selection: .constant(${arg(1)})) { EmptyView() }`;
+      if (name === 'alert') return `Text(${arg(0)} + ": " + ${arg(1)})`;
+      if (name === 'stat') return `VStack { Text(${arg(0)}); Text(${arg(1)}).font(.title) }`;
+      if (name === 'emptyState') return `VStack { Text(${arg(0)}).font(.headline); Text(${arg(1)}) }`;
+      if (name === 'skeleton') return `ProgressView()`;
+      if (name === 'copyButton') return `Button("Copy") { /* copy ${arg(0)} */ }`;
+      if (name === 'table') return `/* table(${arg(0)}, ${arg(1)}) */ EmptyView()`;
+      if (name === 'breadcrumbs') return `/* breadcrumbs(${arg(0)}) */ EmptyView()`;
       if (name === 'link') {
-        const label = expr.args[0] ? emitExpr(expr.args[0].value) : '""';
-        const href = expr.args[1] ? emitExpr(expr.args[1].value) : '"https://github.com/shubhransh-gupta/chai-lang"';
-        return `Link(${label}, destination: URL(string: ${href})!)`;
+        return `Link(${arg(0)}, destination: URL(string: ${arg(1, '"https://github.com/shubhransh-gupta/chai-lang"')})!)`;
       }
       if (name === 'button' || name === 'tabButton') {
-        const label = expr.args[0] ? emitExpr(expr.args[0].value) : '"Button"';
         const body = expr.trailingClosure ? emitBlock(expr.trailingClosure.body) : '{}';
-        return `Button(${label}) ${body}`;
+        return `Button(${arg(0, '"Button"')}) ${body}`;
       }
     }
     return emitExpr(expr);
