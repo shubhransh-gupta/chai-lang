@@ -6,6 +6,7 @@ import vm from 'node:vm';
 import { execFileSync } from 'node:child_process';
 import { compile, tokenize, parse } from '../src/index.js';
 import { detectProvider } from '../src/agent/providers.js';
+import { ChaiServer } from '../frameworks/backend/chaiserver.js';
 
 function runChai(source) {
   const logs = [];
@@ -214,4 +215,26 @@ test('chai ship builds secured Web, iOS, Android & JS from one command', () => {
   assert.ok(fs.existsSync(path.join(outDir, 'android/ChaiCounter.kt')));
   assert.ok(fs.existsSync(path.join(outDir, 'js/chai-counter.js')));
   fs.rmSync(outDir, { recursive: true, force: true });
+});
+
+test('ChaiServer handles routes, params, middleware, security headers & 404s', async () => {
+  const app = new ChaiServer({ port: 0 }).cors();
+  let mwRan = false;
+  app.pehle(() => { mwRan = true; });
+  app.get('/chai/:flavour', (req) => ({ flavour: req.params.flavour, price: 20 }));
+
+  await app.chaluKaro();
+  try {
+    const res = await fetch(`http://127.0.0.1:${app.port}/chai/masala`);
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
+    assert.equal(res.headers.get('x-frame-options'), 'DENY');
+    assert.deepEqual(await res.json(), { flavour: 'masala', price: 20 });
+    assert.equal(mwRan, true);
+
+    const notFound = await fetch(`http://127.0.0.1:${app.port}/nope`);
+    assert.equal(notFound.status, 404);
+  } finally {
+    await app.bandKaro();
+  }
 });
