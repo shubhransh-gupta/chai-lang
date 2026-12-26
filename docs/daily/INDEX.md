@@ -2,4 +2,5 @@
 
 Automatically brewed every morning by **Helios** & **Gemini AI**.
 
+- [2026-12-26](./2026-12-26.md)
 - [2026-12-22](./2026-12-22.md)
